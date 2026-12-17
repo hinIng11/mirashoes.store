@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Quản trị — Mira.shoes Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: "#FAF6F3",
+            blush: "#F8E8EE",
+            rosebrand: "#D4829C",
+            rosedeep: "#B95E7C",
+            espresso: "#2C2122",
+            mutedbrown: "#7A6A6B",
+            line: "#ECE0DB"
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', "Georgia", "serif"],
+            sans: ['"Be Vietnam Pro"', "system-ui", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { background: #FAF6F3; color: #2C2122; font-family: "Be Vietnam Pro", system-ui, sans-serif; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="antialiased min-h-screen">
+
+  <!-- Loading Splash -->
+  <div id="authSplash" class="fixed inset-0 z-50 bg-cream flex items-center justify-center">
+    <div class="text-center space-y-3">
+      <div class="inline-block border border-espresso px-4 py-1.5 bg-white">
+        <div class="font-serif tracking-[0.22em] text-lg font-semibold">MIRA</div>
+        <div class="text-[8px] tracking-[0.24em] text-rosedeep uppercase font-semibold text-right border-t border-line pt-0.5 pl-6">admin</div>
+      </div>
+      <div class="text-xs text-mutedbrown">Đang kiểm tra đăng nhập...</div>
+    </div>
+  </div>
+
+  <!-- Login View -->
+  <div id="loginView" class="hidden min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-blush/60 via-cream to-white">
+    <div class="w-full max-w-md bg-white rounded-[28px] border border-line shadow-xl p-7 sm:p-8 space-y-6">
+      <div class="text-center space-y-2">
+        <div class="inline-block border border-espresso px-4 py-1.5 bg-cream">
+          <div class="font-serif tracking-[0.22em] text-xl font-semibold text-espresso">MIRA</div>
+          <div class="text-[8px] tracking-[0.25em] text-rosedeep uppercase font-semibold text-right border-t border-line pt-0.5 pl-7">shoes</div>
+        </div>
+        <h1 class="font-serif text-2xl font-semibold text-espresso pt-2">Đăng nhập quản trị</h1>
+        <p class="text-xs text-mutedbrown">Trang dành riêng cho chủ shop <strong>Mira.shoes</strong></p>
+      </div>
+
+      <form id="loginForm" class="space-y-4">
+        <div>
+          <label for="loginIdentifier" class="block text-xs font-semibold text-espresso mb-1.5">Tài khoản hoặc Email</label>
+          <input id="loginIdentifier" type="text" required autocomplete="username" placeholder="contact hoặc contact@mirashoes.store" class="w-full px-4 py-3 rounded-xl border border-line bg-cream text-sm focus:outline-none focus:border-rosedeep" />
+          <p class="text-[11px] text-mutedbrown mt-1">Gõ ngắn (VD: <code>contact</code>) sẽ tự nối đuôi <code>@mirashoes.store</code>.</p>
+        </div>
+
+        <div>
+          <label for="loginPassword" class="block text-xs font-semibold text-espresso mb-1.5">Mật khẩu</label>
+          <div class="relative">
+            <input id="loginPassword" type="password" required autocomplete="current-password" placeholder="Nhập mật khẩu" class="w-full px-4 py-3 pr-11 rounded-xl border border-line bg-cream text-sm focus:outline-none focus:border-rosedeep" />
+            <button type="button" id="togglePwBtn" aria-label="Hiện/Ẩn mật khẩu" class="absolute right-3 top-1/2 -translate-y-1/2 text-mutedbrown hover:text-espresso text-sm px-1">👁</button>
+          </div>
+        </div>
+
+        <div id="loginError" class="hidden text-xs text-red-700 bg-red-50 border border-red-200 rounded-xl px-3.5 py-2.5"></div>
+
+        <button id="loginSubmitBtn" type="submit" class="w-full py-3.5 rounded-full bg-espresso text-cream text-sm font-semibold hover:bg-rosedeep transition-colors shadow-sm">
+          Đăng nhập
+        </button>
+      </form>
+
+      <div class="text-center pt-2 border-t border-line">
+        <a href="index.html" class="text-xs text-mutedbrown hover:text-rosedeep">← Quay về trang bán hàng</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Authenticated Admin Shell -->
+  <div id="adminApp" class="hidden min-h-screen flex flex-col lg:flex-row">
+    <!-- Sidebar Desktop -->
+    <aside class="hidden lg:flex lg:flex-col lg:w-64 bg-white border-r border-line p-5 shrink-0 sticky top-0 h-screen justify-between">
+      <div class="space-y-7">
+        <div class="flex items-center gap-3">
+          <div class="border border-espresso px-2.5 py-1 bg-cream leading-none">
+            <div class="font-serif tracking-[0.2em] text-sm font-semibold">MIRA</div>
+            <div class="text-[7px] tracking-[0.22em] text-rosedeep uppercase font-semibold text-right border-t border-line pt-0.5 pl-4">admin</div>
+          </div>
+          <div class="leading-tight">
+            <div class="text-sm font-bold text-espresso">Mira.shoes</div>
+            <div class="text-[11px] text-mutedbrown">mirashoes.store</div>
+          </div>
+        </div>
+
+        <nav class="space-y-1.5">
+          <button data-tab="overview" class="nav-tab active w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors bg-espresso text-cream">
+            <span>📊</span><span>Tổng quan</span>
+          </button>
+          <button data-tab="orders" class="nav-tab w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors text-espresso hover:bg-blush/60">
+            <span class="flex items-center gap-3"><span>📦</span><span>Đơn hàng</span></span>
+            <span id="sidebarPendingBadge" class="hidden px-2 py-0.5 rounded-full bg-rosedeep text-white text-[10px] font-bold">0</span>
+          </button>
+          <button data-tab="products" class="nav-tab w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors text-espresso hover:bg-blush/60">
+            <span>🩰</span><span>Sản phẩm</span>
+          </button>
+          <button data-tab="settings" class="nav-tab w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors text-espresso hover:bg-blush/60">
+            <span>⚙️</span><span>Cài đặt</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="space-y-2.5 pt-4 border-t border-line">
+        <a href="index.html" target="_blank" class="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl border border-line text-xs font-semibold text-espresso hover:border-rosedeep hover:text-rosedeep transition-colors">
+          <span>↗ Xem trang bán hàng</span>
+        </a>
+        <div class="px-2 text-[11px] text-mutedbrown truncate" id="adminEmailLabel"></div>
+        <button id="logoutBtn" class="w-full py-2.5 rounded-xl bg-soft text-espresso text-xs font-semibold hover:bg-red-50 hover:text-red-600 transition-colors">
+          Đăng xuất
+        </button>
+      </div>
+    </aside>
+
+    <!-- Mobile Top Header -->
+    <header class="lg:hidden sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-line px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="border border-espresso px-2 py-0.5 bg-cream leading-none">
+          <div class="font-serif tracking-[0.18em] text-xs font-semibold">MIRA</div>
+        </div>
+        <span class="text-sm font-bold text-espresso">Quản trị shop</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="index.html" target="_blank" class="px-3 py-1.5 rounded-full border border-line text-[11px] font-medium">Web ↗</a>
+        <button id="mobileLogoutBtn" class="px-3 py-1.5 rounded-full bg-soft text-[11px] font-semibold">Thoát</button>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 p-4 sm:p-6 lg:p-8 pb-24 lg:pb-10 max-w-6xl w-full mx-auto space-y-6">
+      <!-- KPI Row (visible across tabs for quick pulse or specifically on overview) -->
+      <section id="tab-overview" class="tab-panel space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h1 class="font-serif text-2xl sm:text-3xl font-semibold text-espresso">Chào mừng trở lại, Mira.shoes 🎀</h1>
+            <p class="text-xs sm:text-sm text-mutedbrown mt-0.5">Theo dõi đơn hàng mới và cập nhật mẫu giày trực tiếp theo thời gian thực.</p>
+          </div>
+          <button id="quickAddProductBtn" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-espresso text-cream text-xs sm:text-sm font-semibold hover:bg-rosedeep transition-colors">
+            + Thêm mẫu giày mới
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <div class="bg-white rounded-2xl border border-line p-4 sm:p-5 space-y-1">
+            <div class="text-xs text-mutedbrown">Chờ xác nhận / cọc 50K</div>
+            <div id="kpiPending" class="text-2xl sm:text-3xl font-bold text-amber-600">0</div>
+          </div>
+          <div class="bg-white rounded-2xl border border-line p-4 sm:p-5 space-y-1">
+            <div class="text-xs text-mutedbrown">Đã cọc &amp; Đang giao</div>
+            <div id="kpiActive" class="text-2xl sm:text-3xl font-bold text-sky-600">0</div>
+          </div>
+          <div class="bg-white rounded-2xl border border-line p-4 sm:p-5 space-y-1">
+            <div class="text-xs text-mutedbrown">Doanh thu (trừ đơn hủy)</div>
+            <div id="kpiRevenue" class="text-xl sm:text-2xl font-bold text-rosedeep">0₫</div>
+          </div>
+          <div class="bg-white rounded-2xl border border-line p-4 sm:p-5 space-y-1">
+            <div class="text-xs text-mutedbrown">Sản phẩm đang bán</div>
+            <div id="kpiProducts" class="text-2xl sm:text-3xl font-bold text-espresso">0</div>
+          </div>
+        </div>
+
+        <!-- Seed Banner on empty DB -->
+        <div id="overviewSeedBanner" class="hidden rounded-2xl bg-blush/60 border border-pink-200 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h3 class="text-sm font-bold text-espresso">Kho sản phẩm trên Firebase đang trống</h3>
+            <p class="text-xs text-mutedbrown mt-0.5">Bấm nút bên cạnh để nạp sẵn 5 mẫu giày khởi tạo (sau đó bạn chỉ cần vào sửa giá và thay ảnh thật).</p>
+          </div>
+          <button data-seed-btn class="shrink-0 px-5 py-2.5 rounded-full bg-rosedeep text-white text-xs font-semibold hover:bg-espresso transition-colors">
+            ✨ Nạp 5 mẫu giày mặc định
+          </button>
+        </div>
+
+        <!-- Recent Orders -->
+        <div class="bg-white rounded-3xl border border-line p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-bold text-espresso">Đơn hàng gần đây</h2>
+            <button data-goto-tab="orders" class="text-xs font-semibold text-rosedeep hover:underline">Xem tất cả →</button>
+          </div>
+          <div id="overviewRecentOrders" class="space-y-2.5"></div>
+        </div>
+      </section>
+
+      <!-- ORDERS TAB -->
+      <section id="tab-orders" class="tab-panel hidden space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h1 class="font-serif text-2xl sm:text-3xl font-semibold text-espresso">Quản lý đơn hàng</h1>
+            <p class="text-xs text-mutedbrown mt-0.5">Cập nhật trạng thái theo luồng: Chờ xác nhận → Đã cọc 50K → Đang giao → Hoàn thành.</p>
+          </div>
+          <button id="exportCsvBtn" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full border border-line bg-white text-xs font-semibold text-espresso hover:border-rosedeep hover:text-rosedeep transition-colors">
+            ⬇ Xuất file Excel (CSV)
+          </button>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3">
+          <input id="orderSearchInput" type="search" placeholder="Tìm mã đơn, tên khách, SĐT..." class="flex-1 px-4 py-2.5 rounded-full border border-line bg-white text-xs sm:text-sm focus:outline-none focus:border-rosedeep" />
+          <div id="orderStatusTabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+            <button data-order-filter="all" class="o-filter active px-3.5 py-2 rounded-full text-xs font-medium whitespace-nowrap bg-espresso text-cream">Tất cả</button>
+            <button data-order-filter="cho_xac_nhan" class="o-filter px-3.5 py-2 rounded-full text-xs font-medium whitespace-nowrap bg-white border border-line">Chờ xác nhận</button>
+            <button data-order-filter="da_coc" class="o-filter px-3.5 py-2 rounded-full text-xs font-medium whitespace-nowrap bg-white border border-line">Đã cọc 50K</button>
+            <button data-order-filter="dang_giao" class="o-filter px-3.5 py-2 rounded-full text-xs font-medium whitespace-nowrap bg-white border border-line">Đang giao</button>
+            <button data-order-filter="hoan_thanh" class="o-filter px-3.5 py-2 rounded-full text-xs font-medium whitespace-nowrap bg-white border border-line">Hoàn thành</button>
+            <button data-order-filter="da_huy" class="o-filter px-3.5 py-2 rounded-full text-xs font-medium whitespace-nowrap bg-white border border-line">Đã hủy</button>
+          </div>
+        </div>
+
+        <div id="ordersList" class="space-y-3"></div>
+      </section>
+
+      <!-- PRODUCTS TAB -->
+      <section id="tab-products" class="tab-panel hidden space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h1 class="font-serif text-2xl sm:text-3xl font-semibold text-espresso">Quản lý sản phẩm</h1>
+            <p class="text-xs text-mutedbrown mt-0.5">Mọi thao tác thêm/sửa/xóa sẽ đồng bộ lên trang bán hàng mirashoes.store.</p>
+          </div>
+          <button id="openAddProductBtn" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-espresso text-cream text-xs sm:text-sm font-semibold hover:bg-rosedeep transition-colors">
+            + Thêm mẫu giày mới
+          </button>
+        </div>
+
+        <div id="productSeedBox" class="hidden rounded-2xl bg-blush/60 border border-pink-200 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="text-sm font-bold text-espresso">Chưa có sản phẩm nào trong cơ sở dữ liệu</h3>
+            <p class="text-xs text-mutedbrown mt-0.5">Nạp nhanh 5 mẫu giày bệt khởi tạo hoặc tự thêm mới từng mẫu.</p>
+          </div>
+          <button data-seed-btn class="shrink-0 px-5 py-2.5 rounded-full bg-rosedeep text-white text-xs font-semibold hover:bg-espresso transition-colors">
+            ✨ Nạp 5 mẫu giày mẫu
+          </button>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3">
+          <input id="productSearchInput" type="search" placeholder="Tìm tên hoặc mã giày..." class="flex-1 px-4 py-2.5 rounded-full border border-line bg-white text-xs sm:text-sm focus:outline-none focus:border-rosedeep" />
+          <select id="productFilterSelect" class="px-4 py-2.5 rounded-full border border-line bg-white text-xs sm:text-sm focus:outline-none focus:border-rosedeep">
+            <option value="all">Tất cả sản phẩm</option>
+            <option value="san">Hàng sẵn</option>
+            <option value="order">Order 10–15 ngày</option>
+            <option value="out">Tạm hết hàng</option>
+          </select>
+        </div>
+
+        <div id="productsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </section>
+
+      <!-- SETTINGS TAB -->
+      <section id="tab-settings" class="tab-panel hidden space-y-5">
+        <div>
+          <h1 class="font-serif text-2xl sm:text-3xl font-semibold text-espresso">Cài đặt hệ thống</h1>
+          <p class="text-xs text-mutedbrown mt-0.5">Thông tin kết nối &amp; hướng dẫn nhanh cho chủ shop.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4">
+          <div class="bg-white rounded-3xl border border-line p-5 space-y-3 text-xs sm:text-sm">
+            <h2 class="font-bold text-espresso text-base">Thông tin kết nối</h2>
+            <div class="flex justify-between py-1.5 border-b border-line/70"><span class="text-mutedbrown">Tên miền</span><strong class="font-mono">mirashoes.store</strong></div>
+            <div class="flex justify-between py-1.5 border-b border-line/70"><span class="text-mutedbrown">Firebase Project</span><strong class="font-mono">mira-shoes</strong></div>
+            <div class="flex justify-between py-1.5 border-b border-line/70"><span class="text-mutedbrown">Tài khoản đang đăng nhập</span><strong id="settingsEmail" class="truncate ml-3"></strong></div>
+            <div class="flex justify-between py-1.5"><span class="text-mutedbrown">Chế độ tải ảnh</span><strong id="settingsImgMode"></strong></div>
+          </div>
+
+          <div class="bg-white rounded-3xl border border-line p-5 space-y-3 text-xs sm:text-sm text-espresso/85 leading-relaxed">
+            <h2 class="font-bold text-espresso text-base">Mẹo vận hành nhanh</h2>
+            <ul class="list-disc pl-5 space-y-1.5">
+              <li>Bấm <strong>Chép tin xác nhận</strong> trong chi tiết đơn để dán gửi khách xác nhận đã nhận cọc 50K hoặc báo gửi hàng.</li>
+              <li>Mỗi lần hết size nào (35–39), chỉ cần bấm <strong>Sửa</strong> sản phẩm và bỏ tích size đó — khách trên web sẽ không chọn nhầm nữa.</li>
+              <li>Đặt cọc 50K, phí ship 30K, freeship đơn từ 500K và mã giảm giá được chỉnh tập trung trong file <code>firebase-config.js</code>.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-line grid grid-cols-4 px-2 py-1.5 text-[10px] font-medium">
+      <button data-tab="overview" class="m-nav-tab active flex flex-col items-center gap-0.5 py-1 text-rosedeep">
+        <span class="text-base">📊</span><span>Tổng quan</span>
+      </button>
+      <button data-tab="orders" class="m-nav-tab relative flex flex-col items-center gap-0.5 py-1 text-mutedbrown">
+        <span class="text-base">📦</span><span>Đơn hàng</span>
+        <span id="mobilePendingBadge" class="hidden absolute top-0.5 right-4 min-w-[16px] h-4 px-1 rounded-full bg-rosedeep text-white text-[9px] font-bold flex items-center justify-center">0</span>
+      </button>
+      <button data-tab="products" class="m-nav-tab flex flex-col items-center gap-0.5 py-1 text-mutedbrown">
+        <span class="text-base">🩰</span><span>Sản phẩm</span>
+      </button>
+      <button data-tab="settings" class="m-nav-tab flex flex-col items-center gap-0.5 py-1 text-mutedbrown">
+        <span class="text-base">⚙️</span><span>Cài đặt</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Add/Edit Product Modal -->
+  <div id="productModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-espresso/50 backdrop-blur-sm">
+    <div class="bg-white rounded-[28px] max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-line">
+      <div class="sticky top-0 bg-white px-6 py-4 border-b border-line flex items-center justify-between z-10">
+        <h3 id="productModalTitle" class="font-serif text-xl font-semibold text-espresso">Thêm mẫu giày mới</h3>
+        <button id="closeProductModalBtn" class="w-8 h-8 rounded-full hover:bg-blush flex items-center justify-center">✕</button>
+      </div>
+
+      <form id="productForm" class="p-6 space-y-4 text-sm">
+        <input id="pfId" type="hidden" />
+        <div class="grid sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-espresso mb-1">Mã sản phẩm</label>
+            <input id="pfCode" type="text" placeholder="VD: M06" class="w-full px-3.5 py-2.5 rounded-xl border border-line bg-cream text-sm uppercase focus:outline-none focus:border-rosedeep" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-semibold text-espresso mb-1">Tên mẫu giày *</label>
+            <input id="pfName" type="text" required placeholder="VD: Giày bệt trắng nơ lụa..." class="w-full px-3.5 py-2.5 rounded-xl border border-line bg-cream text-sm focus:outline-none focus:border-rosedeep" />
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-espresso mb-1">Giá bán (VNĐ) *</label>
+            <input id="pfPrice" type="number" min="0" required placeholder="265000" class="w-full px-3.5 py-2.5 rounded-xl border border-line bg-cream text-sm focus:outline-none focus:border-rosedeep" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-espresso mb-1">Giá gốc (tùy chọn)</label>
+            <input id="pfOriginalPrice" type="number" min="0" placeholder="320000" class="w-full px-3.5 py-2.5 rounded-xl border border-line bg-cream text-sm focus:outline-none focus:border-rosedeep" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-espresso mb-1">Phân loại</label>
+            <select id="pfStockType" class="w-full px-3.5 py-2.5 rounded-xl border border-line bg-cream text-sm focus:outline-none focus:border-rosedeep">
+              <option value="san">Hàng sẵn</option>
+              <option value="order">Order 10–15 ngày</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <div class="text-xs font-semibold text-espresso mb-1.5">Size còn hàng (35 – 39)</div>
+            <div id="pfSizes" class="flex gap-2 flex-wrap">
+              <label class="cursor-pointer"><input type="checkbox" value="35" checked class="peer sr-only"/><span class="inline-flex w-10 h-10 rounded-xl border border-line items-center justify-center text-xs font-semibold peer-checked:bg-espresso peer-checked:text-cream peer-checked:border-espresso">35</span></label>
+              <label class="cursor-pointer"><input type="checkbox" value="36" checked class="peer sr-only"/><span class="inline-flex w-10 h-10 rounded-xl border border-line items-center justify-center text-xs font-semibold peer-checked:bg-espresso peer-checked:text-cream peer-checked:border-espresso">36</span></label>
+              <label class="cursor-pointer"><input type="checkbox" value="37" checked class="peer sr-only"/><span class="inline-flex w-10 h-10 rounded-xl border border-line items-center justify-center text-xs font-semibold peer-checked:bg-espresso peer-checked:text-cream peer-checked:border-espresso">37</span></label>
+              <label class="cursor-pointer"><input type="checkbox" value="38" checked class="peer sr-only"/><span class="inline-flex w-10 h-10 rounded-xl border border-line items-center justify-center text-xs font-semibold peer-checked:bg-espresso peer-checked:text-cream peer-checked:border-espresso">38</span></label>
+              <label class="cursor-pointer"><input type="checkbox" value="39" checked class="peer sr-only"/><span class="inline-flex w-10 h-10 rounded-xl border border-line items-center justify-center text-xs font-semibold peer-checked:bg-espresso peer-checked:text-cream peer-checked:border-espresso">39</span></label>
+            </div>
+          </div>
+
+          <div>
+            <div class="text-xs font-semibold text-espresso mb-1.5">Trạng thái bán</div>
+            <label class="inline-flex items-center gap-2.5 mt-1 cursor-pointer">
+              <input id="pfInStock" type="checkbox" checked class="w-4 h-4 accent-[#B95E7C]" />
+              <span class="text-xs sm:text-sm text-espresso">Đang mở bán (bỏ tích = Tạm hết hàng)</span>
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <div class="text-xs font-semibold text-espresso mb-1.5">Nhãn / Kiểu dáng</div>
+          <div id="pfTags" class="flex flex-wrap gap-2">
+            <label class="cursor-pointer"><input type="checkbox" value="no" class="peer sr-only"/><span class="px-3 py-1.5 rounded-full border border-line text-xs font-medium peer-checked:bg-blush peer-checked:border-rosedeep">🎀 Nơ tiểu thư</span></label>
+            <label class="cursor-pointer"><input type="checkbox" value="chambi" class="peer sr-only"/><span class="px-3 py-1.5 rounded-full border border-line text-xs font-medium peer-checked:bg-blush peer-checked:border-rosedeep">Chấm bi</span></label>
+            <label class="cursor-pointer"><input type="checkbox" value="luoi" class="peer sr-only"/><span class="px-3 py-1.5 rounded-full border border-line text-xs font-medium peer-checked:bg-blush peer-checked:border-rosedeep">Lưới / Kim tuyến</span></label>
+            <label class="cursor-pointer"><input type="checkbox" value="hot" class="peer sr-only"/><span class="px-3 py-1.5 rounded-full border border-line text-xs font-medium peer-checked:bg-blush peer-checked:border-rosedeep">🔥 Bán chạy</span></label>
+            <label class="cursor-pointer"><input type="checkbox" value="new" class="peer sr-only"/><span class="px-3 py-1.5 rounded-full border border-line text-xs font-medium peer-checked:bg-blush peer-checked:border-rosedeep">✨ Mẫu mới</span></label>
+          </div>
+        </div>
+
+        <!-- Product Image Upload + URL -->
+        <div class="bg-cream rounded-2xl border border-line p-4 space-y-3">
+          <div class="flex flex-col sm:flex-row gap-4 items-start">
+            <div class="w-24 h-28 rounded-xl overflow-hidden bg-white border border-line shrink-0 flex items-center justify-center text-[10px] text-mutedbrown">
+              <img id="pfImgPreview" src="" alt="" class="hidden w-full h-full object-cover" />
+              <span id="pfImgPlaceholder">Xem trước</span>
+            </div>
+            <div class="flex-1 space-y-2 w-full">
+              <label class="block text-xs font-semibold text-espresso">Ảnh chính sản phẩm</label>
+              <div class="flex items-center gap-2 flex-wrap">
+                <label class="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-espresso text-cream text-xs font-semibold hover:bg-rosedeep transition-colors">
+                  <span>📷 Chọn ảnh từ máy / ĐT</span>
+                  <input id="pfFileInput" type="file" accept="image/*" class="hidden" />
+                </label>
+                <span id="pfUploadStatus" class="text-[11px] text-mutedbrown"></span>
+              </div>
+              <input id="pfImageUrl" type="text" placeholder="Hoặc dán link ảnh (https://...)" class="w-full px-3 py-2 rounded-xl border border-line bg-white text-xs focus:outline-none focus:border-rosedeep" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-espresso mb-1">Ảnh phụ (tùy chọn — mỗi link 1 dòng)</label>
+            <textarea id="pfGallery" rows="2" placeholder="https://..." class="w-full px-3 py-2 rounded-xl border border-line bg-white text-xs focus:outline-none focus:border-rosedeep resize-none"></textarea>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-espresso mb-1">Mô tả sản phẩm</label>
+          <textarea id="pfDesc" rows="3" placeholder="Mô tả phom dáng, cách phối đồ..." class="w-full px-3.5 py-2.5 rounded-xl border border-line bg-cream text-xs sm:text-sm focus:outline-none focus:border-rosedeep"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-espresso mb-1">Chất liệu &amp; Lưu ý</label>
+          <input id="pfMaterial" type="text" placeholder="VD: Vải lưới mềm, đế cao su êm chống trơn" class="w-full px-3.5 py-2.5 rounded-xl border border-line bg-cream text-xs sm:text-sm focus:outline-none focus:border-rosedeep" />
+        </div>
+
+        <div id="pfError" class="hidden text-xs text-red-700 bg-red-50 border border-red-200 rounded-xl px-3 py-2"></div>
+
+        <div class="flex gap-2.5 pt-2">
+          <button type="button" id="cancelProductModalBtn" class="flex-1 py-3 rounded-full border border-line text-sm font-medium hover:bg-soft transition-colors">Hủy</button>
+          <button id="saveProductBtn" type="submit" class="flex-1 py-3 rounded-full bg-espresso text-cream text-sm font-semibold hover:bg-rosedeep transition-colors">Lưu sản phẩm</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Order Detail Modal -->
+  <div id="orderModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-espresso/50 backdrop-blur-sm">
+    <div class="bg-white rounded-[28px] max-w-xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-line p-6 space-y-4">
+      <div class="flex items-start justify-between border-b border-line pb-3">
+        <div>
+          <div id="omCode" class="font-mono text-sm font-bold text-rosedeep"></div>
+          <div id="omTime" class="text-[11px] text-mutedbrown"></div>
+        </div>
+        <button id="closeOrderModalBtn" class="w-8 h-8 rounded-full hover:bg-blush flex items-center justify-center">✕</button>
+      </div>
+
+      <div id="omBody" class="space-y-4 text-xs sm:text-sm"></div>
+
+      <div class="space-y-2 pt-2 border-t border-line">
+        <label class="block text-xs font-semibold text-espresso">Trạng thái đơn hàng</label>
+        <select id="omStatusSelect" class="w-full px-3.5 py-2.5 rounded-xl border border-line bg-cream text-sm font-medium focus:outline-none focus:border-rosedeep">
+          <option value="cho_xac_nhan">Chờ xác nhận</option>
+          <option value="da_coc">Đã cọc 50K</option>
+          <option value="dang_giao">Đang giao</option>
+          <option value="hoan_thanh">Hoàn thành</option>
+          <option value="da_huy">Đã hủy</option>
+        </select>
+
+        <label class="block text-xs font-semibold text-espresso pt-1">Ghi chú nội bộ của shop</label>
+        <textarea id="omAdminNote" rows="2" placeholder="VD: Đã nhận CK cọc 50K qua MBBank lúc 14:20..." class="w-full px-3.5 py-2 rounded-xl border border-line bg-cream text-xs sm:text-sm focus:outline-none focus:border-rosedeep"></textarea>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2 pt-2">
+        <button id="omSaveBtn" class="col-span-2 py-3 rounded-full bg-espresso text-cream text-sm font-semibold hover:bg-rosedeep transition-colors">Lưu cập nhật đơn</button>
+        <button id="omCopyConfirmBtn" class="py-2.5 rounded-full bg-blush/70 text-espresso text-xs font-semibold hover:bg-blush">📋 Chép tin gửi khách</button>
+        <button id="omPrintBtn" class="py-2.5 rounded-full border border-line text-espresso text-xs font-semibold hover:bg-soft">🖨 In phiếu gửi hàng</button>
+        <button id="omDeleteBtn" class="col-span-2 py-2 text-xs text-red-500 hover:text-red-700 font-medium">Xóa đơn hàng này</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="pointer-events-none fixed bottom-20 lg:bottom-6 left-1/2 -translate-x-1/2 z-[70] opacity-0 translate-y-2 transition-all duration-300">
+    <div id="toastText" class="px-5 py-2.5 rounded-full bg-espresso text-cream text-xs sm:text-sm font-medium shadow-xl whitespace-nowrap"></div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      onSnapshot,
+      addDoc,
+      updateDoc,
+      deleteDoc,
+      doc,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    import {
+      firebaseConfig,
+      SHOP_INFO,
+      IMGBB_API_KEY,
+      ALL_SIZES,
+      ORDER_STATUSES,
+      DEFAULT_PRODUCTS,
+      formatVND,
+      escapeHtml,
+      safeUrl,
+      formatDateTime
+    } from "./firebase-config.js";
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let products = [];
+    let orders = [];
+    let orderFilter = "all";
+    let unsubProducts = null;
+    let unsubOrders = null;
+    let initialOrdersLoaded = false;
+    let activeOrderId = null;
+
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      document.getElementById("toastText").textContent = msg;
+      t.classList.remove("opacity-0", "translate-y-2");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add("opacity-0", "translate-y-2"), 2800);
+    }
+
+    function normalizeAuthError(code) {
+      switch (code) {
+        case "auth/invalid-credential":
+        case "auth/wrong-password":
+        case "auth/user-not-found":
+          return "Sai tài khoản hoặc mật khẩu. Vui lòng kiểm tra lại.";
+        case "auth/invalid-email":
+          return "Định dạng tài khoản/email không hợp lệ.";
+        case "auth/too-many-requests":
+          return "Thử sai quá nhiều lần. Vui lòng đợi ít phút rồi thử lại.";
+        case "auth/unauthorized-domain":
+          return "Tên miền này chưa được thêm vào Authorized Domains trong Firebase Authentication.";
+        case "auth/network-request-failed":
+          return "Lỗi kết nối mạng. Vui lòng thử lại.";
+        default:
+          return `Đăng nhập thất bại (${code || "không rõ lỗi"}).`;
+      }
+    }
+
+    // Auth Listener
+    onAuthStateChanged(auth, (user) => {
+      document.getElementById("authSplash").classList.add("hidden");
+      if (user) {
+        document.getElementById("loginView").classList.add("hidden");
+        document.getElementById("adminApp").classList.remove("hidden");
+        document.getElementById("adminEmailLabel").textContent = user.email;
+        document.getElementById("settingsEmail").textContent = user.email;
+        document.getElementById("settingsImgMode").textContent = IMGBB_API_KEY.trim()
+          ? "ImgBB CDN"
+          : "Tự nén ảnh JPEG (có sẵn)";
+        startRealtimeListeners();
+      } else {
+        stopRealtimeListeners();
+        document.getElementById("adminApp").classList.add("hidden");
+        document.getElementById("loginView").classList.remove("hidden");
+      }
+    });
+
+    function startRealtimeListeners() {
+      stopRealtimeListeners();
+      initialOrdersLoaded = false;
+
+      unsubProducts = onSnapshot(
+        collection(db, "products"),
+        (snap) => {
+          products = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+          products.sort((a, b) => {
+            const ta = a.createdAt?.toMillis ? a.createdAt.toMillis() : 0;
+            const tb = b.createdAt?.toMillis ? b.createdAt.toMillis() : 0;
+            return tb - ta;
+          });
+          renderKpis();
+          renderProductsGrid();
+        },
+        (err) => showToast(`Lỗi tải sản phẩm: ${err.message}`)
+      );
+
+      unsubOrders = onSnapshot(
+        collection(db, "orders"),
+        (snap) => {
+          if (initialOrdersLoaded) {
+            snap.docChanges().forEach((c) => {
+              if (c.type === "added") {
+                const od = c.doc.data();
+                showToast(`🎀 Có đơn mới: ${od.orderCode || ""}`);
+              }
+            });
+          }
+          initialOrdersLoaded = true;
+          orders = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+          orders.sort((a, b) => {
+            const ta = a.createdAt?.toMillis ? a.createdAt.toMillis() : Date.now();
+            const tb = b.createdAt?.toMillis ? b.createdAt.toMillis() : Date.now();
+            return tb - ta;
+          });
+          renderKpis();
+          renderOrdersList();
+          renderOverviewRecentOrders();
+        },
+        (err) => showToast(`Lỗi tải đơn hàng: ${err.message}`)
+      );
+    }
+
+    function stopRealtimeListeners() {
+      if (unsubProducts) { unsubProducts(); unsubProducts = null; }
+      if (unsubOrders) { unsubOrders(); unsubOrders = null; }
+    }
+
+    // Login Form
+    document.getElementById("togglePwBtn").addEventListener("click", () => {
+      const inp = document.getElementById("loginPassword");
+      inp.type = inp.type === "password" ? "text" : "password";
+    });
+
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const errBox = document.getElementById("loginError");
+      errBox.classList.add("hidden");
+      const rawId = document.getElementById("loginIdentifier").value.trim();
+      const email = rawId.includes("@") ? rawId : `${rawId}@${SHOP_INFO.adminEmailDomain}`;
+      const password = document.getElementById("loginPassword").value;
+
+      const btn = document.getElementById("loginSubmitBtn");
+      btn.disabled = true;
+      btn.textContent = "Đang đăng nhập...";
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+      } catch (err) {
+        errBox.textContent = normalizeAuthError(err.code);
+        errBox.classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Đăng nhập";
+      }
+    });
+
+    const handleLogout = () => signOut(auth);
+    document.getElementById("logoutBtn").addEventListener("click", handleLogout);
+    document.getElementById("mobileLogoutBtn").addEventListener("click", handleLogout);
+
+    // Tab Navigation
+    function switchTab(tab) {
+      document.querySelectorAll(".tab-panel").forEach((p) => p.classList.add("hidden"));
+      document.getElementById(`tab-${tab}`).classList.remove("hidden");
+
+      document.querySelectorAll(".nav-tab").forEach((b) => {
+        if (b.dataset.tab === tab) {
+          b.classList.add("bg-espresso", "text-cream");
+          b.classList.remove("text-espresso", "hover:bg-blush/60");
+        } else {
+          b.classList.remove("bg-espresso", "text-cream");
+          b.classList.add("text-espresso", "hover:bg-blush/60");
+        }
+      });
+
+      document.querySelectorAll(".m-nav-tab").forEach((b) => {
+        if (b.dataset.tab === tab) {
+          b.classList.add("text-rosedeep");
+          b.classList.remove("text-mutedbrown");
+        } else {
+          b.classList.remove("text-rosedeep");
+          b.classList.add("text-mutedbrown");
+        }
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // KPIs & Badges
+    function renderKpis() {
+      const pending = orders.filter((o) => o.status === "cho_xac_nhan").length;
+      const active = orders.filter((o) => o.status === "da_coc" || o.status === "dang_giao").length;
+      const rev = orders
+        .filter((o) => o.status !== "da_huy")
+        .reduce((sum, o) => sum + (Number(o.total) || 0), 0);
+      const selling = products.filter((p) => p.inStock !== false).length;
+
+      document.getElementById("kpiPending").textContent = pending;
+      document.getElementById("kpiActive").textContent = active;
+      document.getElementById("kpiRevenue").textContent = formatVND(rev);
+      document.getElementById("kpiProducts").textContent = `${selling}/${products.length}`;
+
+      const sbBadge = document.getElementById("sidebarPendingBadge");
+      const mbBadge = document.getElementById("mobilePendingBadge");
+      if (pending > 0) {
+        sbBadge.textContent = pending; sbBadge.classList.remove("hidden");
+        mbBadge.textContent = pending; mbBadge.classList.remove("hidden");
+      } else {
+        sbBadge.classList.add("hidden");
+        mbBadge.classList.add("hidden");
+      }
+
+      const empty = products.length === 0;
+      document.getElementById("overviewSeedBanner").classList.toggle("hidden", !empty);
+      document.getElementById("productSeedBox").classList.toggle("hidden", !empty);
+    }
+
+    function renderOverviewRecentOrders() {
+      const box = document.getElementById("overviewRecentOrders");
+      const list = orders.slice(0, 5);
+      if (!list.length) {
+        box.innerHTML = `<div class="text-center py-8 text-xs text-mutedbrown">Chưa có đơn hàng nào. Đơn khách đặt trên mirashoes.store sẽ tự nhảy về đây!</div>`;
+        return;
+      }
+      box.innerHTML = list.map((o) => {
+        const st = ORDER_STATUSES[o.status] || ORDER_STATUSES.cho_xac_nhan;
+        return `
+          <div data-open-order="${escapeHtml(o.id)}" class="cursor-pointer flex items-center justify-between gap-3 p-3 rounded-2xl border border-line bg-cream/60 hover:bg-blush/40 transition-colors">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="font-mono text-xs font-bold text-espresso">${escapeHtml(o.orderCode)}</span>
+                <span class="px-2 py-0.5 rounded-full border text-[10px] font-semibold ${st.badge}">${st.label}</span>
+              </div>
+              <div class="text-xs text-mutedbrown truncate mt-0.5">${escapeHtml(o.customerName)} • ${escapeHtml(o.customerPhone)}</div>
+            </div>
+            <div class="text-right shrink-0">
+              <div class="text-xs sm:text-sm font-bold text-rosedeep">${formatVND(o.total)}</div>
+              <div class="text-[10px] text-mutedbrown">${formatDateTime(o.createdAt)}</div>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    // Orders List
+    function renderOrdersList() {
+      const box = document.getElementById("ordersList");
+      const q = document.getElementById("orderSearchInput").value.trim().toLowerCase();
+      let list = [...orders];
+      if (orderFilter !== "all") list = list.filter((o) => o.status === orderFilter);
+      if (q) {
+        list = list.filter((o) =>
+          `${o.orderCode || ""} ${o.customerName || ""} ${o.customerPhone || ""} ${o.customerAddress || ""}`.toLowerCase().includes(q)
+        );
+      }
+
+      if (!list.length) {
+        box.innerHTML = `<div class="bg-white rounded-3xl border border-line py-14 text-center text-xs sm:text-sm text-mutedbrown">Không có đơn hàng nào khớp bộ lọc.</div>`;
+        return;
+      }
+
+      box.innerHTML = list.map((o) => {
+        const st = ORDER_STATUSES[o.status] || ORDER_STATUSES.cho_xac_nhan;
+        const itemsHtml = (o.items || []).map((it) => `
+          <div class="text-xs text-espresso/85">• ${escapeHtml(it.name)} <strong>(Size ${escapeHtml(it.size)} × ${it.quantity})</strong> — ${formatVND(it.price * it.quantity)}</div>
+        `).join("");
+
+        return `
+          <div class="bg-white rounded-2xl border border-line p-4 sm:p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-line/70">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="font-mono text-xs sm:text-sm font-bold text-espresso">${escapeHtml(o.orderCode)}</span>
+                <span class="px-2.5 py-0.5 rounded-full border text-[10px] font-semibold ${st.badge}">${st.label}</span>
+                <span class="text-[11px] text-mutedbrown">${formatDateTime(o.createdAt)}</span>
+              </div>
+              <select data-quick-status="${escapeHtml(o.id)}" class="px-2.5 py-1.5 rounded-xl border border-line bg-cream text-xs font-medium focus:outline-none focus:border-rosedeep">
+                ${Object.entries(ORDER_STATUSES).map(([k, v]) => `<option value="${k}" ${o.status === k ? "selected" : ""}>${v.label}</option>`).join("")}
+              </select>
+            </div>
+
+            <div class="grid md:grid-cols-12 gap-3 text-xs">
+              <div class="md:col-span-5 space-y-1">
+                <div class="font-semibold text-espresso">${escapeHtml(o.customerName)} — <a href="tel:${escapeHtml(o.customerPhone)}" class="text-rosedeep hover:underline">${escapeHtml(o.customerPhone)}</a></div>
+                <div class="text-mutedbrown">${escapeHtml(o.customerAddress)}</div>
+                ${o.customerNote ? `<div class="text-amber-800 bg-amber-50 px-2.5 py-1 rounded-lg inline-block">Khách ghi chú: ${escapeHtml(o.customerNote)}</div>` : ""}
+              </div>
+              <div class="md:col-span-4 space-y-1">${itemsHtml}</div>
+              <div class="md:col-span-3 md:text-right space-y-0.5">
+                <div class="text-mutedbrown">Tổng đơn: <strong class="text-espresso">${formatVND(o.total)}</strong></div>
+                <div class="text-rosedeep font-semibold">Cọc trước: ${formatVND(o.depositRequired ?? 50000)}</div>
+                <div class="text-emerald-700 font-bold">COD thu: ${formatVND(o.codRemaining)}</div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-2 border-t border-line/70">
+              <div class="text-[11px] text-mutedbrown truncate pr-2">${o.adminNote ? `📌 ${escapeHtml(o.adminNote)}` : ""}</div>
+              <button data-open-order="${escapeHtml(o.id)}" class="shrink-0 px-3.5 py-1.5 rounded-full bg-cream border border-line text-xs font-semibold hover:border-rosedeep hover:text-rosedeep transition-colors">
+                Chi tiết &amp; Xử lý
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // Order Detail Modal
+    function openOrderModal(id) {
+      const o = orders.find((x) => x.id === id);
+      if (!o) return;
+      activeOrderId = id;
+      document.getElementById("omCode").textContent = o.orderCode;
+      document.getElementById("omTime").textContent = formatDateTime(o.createdAt);
+      document.getElementById("omStatusSelect").value = o.status || "cho_xac_nhan";
+      document.getElementById("omAdminNote").value = o.adminNote || "";
+
+      const itemsList = (o.items || []).map((it) => `
+        <div class="flex justify-between gap-2 py-1 border-b border-line/50">
+          <span>${escapeHtml(it.name)} <strong>[Size ${escapeHtml(it.size)} × ${it.quantity}]</strong> (${it.stockType === "order" ? "Order" : "Sẵn"})</span>
+          <strong class="shrink-0">${formatVND(it.price * it.quantity)}</strong>
+        </div>
+      `).join("");
+
+      document.getElementById("omBody").innerHTML = `
+        <div class="bg-cream rounded-2xl p-3.5 space-y-1">
+          <div><strong>Khách hàng:</strong> ${escapeHtml(o.customerName)}</div>
+          <div><strong>SĐT:</strong> <a href="tel:${escapeHtml(o.customerPhone)}" class="text-rosedeep font-semibold">${escapeHtml(o.customerPhone)}</a></div>
+          <div><strong>Địa chỉ:</strong> ${escapeHtml(o.customerAddress)}</div>
+          ${o.customerNote ? `<div><strong>Khách nhắn:</strong> ${escapeHtml(o.customerNote)}</div>` : ""}
+        </div>
+        <div class="space-y-1">${itemsList}</div>
+        <div class="bg-blush/50 rounded-2xl p-3.5 space-y-1 text-xs">
+          <div class="flex justify-between"><span>Tạm tính:</span><span>${formatVND(o.subtotal)}</span></div>
+          ${o.discount > 0 ? `<div class="flex justify-between text-emerald-700"><span>Giảm (${escapeHtml(o.couponCode)}):</span><span>-${formatVND(o.discount)}</span></div>` : ""}
+          <div class="flex justify-between"><span>Phí ship:</span><span>${o.shippingFee === 0 ? "Miễn phí" : formatVND(o.shippingFee)}</span></div>
+          <div class="flex justify-between font-bold text-sm pt-1 border-t border-pink-200"><span>Tổng đơn:</span><span>${formatVND(o.total)}</span></div>
+          <div class="flex justify-between text-rosedeep font-semibold"><span>Cọc trước giữ hàng:</span><span>${formatVND(o.depositRequired ?? 50000)}</span></div>
+          <div class="flex justify-between text-emerald-800 font-bold text-sm"><span>COD còn lại:</span><span>${formatVND(o.codRemaining)}</span></div>
+        </div>
+      `;
+      document.getElementById("orderModal").classList.remove("hidden");
+    }
+
+    function buildCustomerConfirmMessage(o) {
+      const itemsText = (o.items || []).map((i) => `- ${i.name} (Size ${i.size} x${i.quantity})`).join("\n");
+      const statusText = ORDER_STATUSES[o.status]?.label || "Chờ xác nhận";
+      return [
+        `🎀 Mira.shoes xin chào nàng ${o.customerName} ạ!`,
+        `Shop xác nhận đơn ${o.orderCode} [${statusText}]:`,
+        itemsText,
+        `💰 Tổng đơn: ${formatVND(o.total)}`,
+        `🔐 Cọc trước giữ hàng: ${formatVND(o.depositRequired ?? 50000)}`,
+        `📦 Thanh toán khi nhận hàng (COD): ${formatVND(o.codRemaining)}`,
+        `📍 Giao đến: ${o.customerAddress}`,
+        `Nàng vui lòng kiểm tra lại mẫu, màu & size (35–39) giúp shop nhé. Khi nhận hàng nhớ quay video mở hàng để shop hỗ trợ tốt nhất nha! 💗`
+      ].join("\n");
+    }
+
+    function printShippingSlip(o) {
+      const win = window.open("", "_blank", "width=460,height=640");
+      if (!win) { showToast("Trình duyệt đang chặn cửa sổ in."); return; }
+      const rows = (o.items || []).map((i) =>
+        `<li>${escapeHtml(i.name)} — <b>Size ${escapeHtml(i.size)} × ${i.quantity}</b></li>`
+      ).join("");
+      win.document.write(`<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><title>Phiếu gửi ${escapeHtml(o.orderCode)}</title>
+        <style>body{font-family:Arial,sans-serif;padding:20px;color:#222;font-size:13px}h2{margin:0 0 4px}hr{border:none;border-top:1px dashed #999;margin:12px 0}.cod{font-size:18px;font-weight:bold;padding:8px;border:2px solid #222;text-align:center;margin-top:12px}</style>
+      </head><body>
+        <h2>MIRA.SHOES</h2>
+        <div>Hotline: ${escapeHtml(SHOP_INFO.phoneDisplay)} • ${escapeHtml(SHOP_INFO.instagramHandle)}</div>
+        <hr/>
+        <div><b>Mã đơn:</b> ${escapeHtml(o.orderCode)}</div>
+        <div><b>Người nhận:</b> ${escapeHtml(o.customerName)}</div>
+        <div><b>SĐT:</b> ${escapeHtml(o.customerPhone)}</div>
+        <div><b>Địa chỉ:</b> ${escapeHtml(o.customerAddress)}</div>
+        <hr/>
+        <div><b>Sản phẩm:</b><ul>${rows}</ul></div>
+        <div class="cod">THU HỘ (COD): ${formatVND(o.codRemaining)}</div>
+        <p style="font-size:11px;text-align:center;margin-top:10px">🎀 Khách vui lòng QUAY VIDEO MỞ HÀNG để được hỗ trợ đổi size trong 1 ngày nhé!</p>
+        <script>window.onload=()=>window.print();<\/script>
+      </body></html>`);
+      win.document.close();
+    }
+
+    // Export CSV (UTF-8 BOM for Excel)
+    function exportOrdersCsv() {
+      if (!orders.length) { showToast("Chưa có đơn hàng để xuất."); return; }
+      const csvEsc = (v) => `"${String(v ?? "").replaceAll('"', '""')}"`;
+      const header = ["Mã đơn", "Thời gian", "Trạng thái", "Tên khách", "SĐT", "Địa chỉ", "Sản phẩm", "Mã giảm", "Tạm tính", "Giảm giá", "Phí ship", "Tổng đơn", "Cọc 50K", "COD", "Ghi chú khách", "Ghi chú shop"];
+      const rows = orders.map((o) => {
+        const itemsStr = (o.items || []).map((i) => `${i.name} (S${i.size}x${i.quantity})`).join(" | ");
+        return [
+          o.orderCode,
+          formatDateTime(o.createdAt),
+          ORDER_STATUSES[o.status]?.label || o.status,
+          o.customerName,
+          o.customerPhone,
+          o.customerAddress,
+          itemsStr,
+          o.couponCode || "",
+          o.subtotal || 0,
+          o.discount || 0,
+          o.shippingFee || 0,
+          o.total || 0,
+          o.depositRequired ?? 50000,
+          o.codRemaining || 0,
+          o.customerNote || "",
+          o.adminNote || ""
+        ].map(csvEsc).join(",");
+      });
+      const csv = "\uFEFF" + [header.map(csvEsc).join(","), ...rows].join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `mira-shoes-orders-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Đã xuất file CSV!");
+    }
+
+    // Products Grid
+    function renderProductsGrid() {
+      const grid = document.getElementById("productsGrid");
+      const q = document.getElementById("productSearchInput").value.trim().toLowerCase();
+      const filter = document.getElementById("productFilterSelect").value;
+      let list = [...products];
+      if (filter === "san" || filter === "order") list = list.filter((p) => p.stockType === filter);
+      if (filter === "out") list = list.filter((p) => p.inStock === false);
+      if (q) list = list.filter((p) => `${p.name || ""} ${p.code || ""}`.toLowerCase().includes(q));
+
+      if (!list.length) {
+        grid.innerHTML = `<div class="sm:col-span-2 lg:col-span-3 bg-white rounded-3xl border border-line py-12 text-center text-xs sm:text-sm text-mutedbrown">Chưa có sản phẩm khớp bộ lọc.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map((p) => {
+        const active = p.inStock !== false;
+        const sizePills = ALL_SIZES.map((s) => {
+          const ok = (p.sizes || []).includes(s);
+          return `<span class="text-[10px] px-1.5 py-0.5 rounded border ${ok ? "border-line bg-cream text-espresso" : "border-transparent text-stone-300 line-through"}">${s}</span>`;
+        }).join("");
+        return `
+          <div class="bg-white rounded-2xl border border-line overflow-hidden flex flex-col">
+            <div class="flex gap-3 p-3.5">
+              <img src="${safeUrl(p.image)}" alt="" class="w-20 h-24 rounded-xl object-cover shrink-0 bg-soft ${!active ? "opacity-50 grayscale" : ""}" />
+              <div class="flex-1 min-w-0 space-y-1">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="font-mono text-[10px] text-mutedbrown">${escapeHtml(p.code || "MIRA")}</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${!active ? "bg-stone-200 text-stone-600" : p.stockType === "order" ? "bg-blush text-espresso" : "bg-emerald-50 text-emerald-700"}">
+                    ${!active ? "Hết hàng" : p.stockType === "order" ? "Order" : "Sẵn"}
+                  </span>
+                </div>
+                <div class="text-xs sm:text-sm font-semibold text-espresso line-clamp-2 leading-snug">${escapeHtml(p.name)}</div>
+                <div class="text-sm font-bold text-rosedeep">${formatVND(p.price)} ${p.originalPrice > p.price ? `<span class="text-[11px] font-normal text-mutedbrown line-through">${formatVND(p.originalPrice)}</span>` : ""}</div>
+                <div class="flex gap-1 flex-wrap pt-0.5">${sizePills}</div>
+              </div>
+            </div>
+            <div class="mt-auto border-t border-line px-3.5 py-2.5 bg-cream/50 flex items-center justify-between gap-2 text-xs">
+              <button data-toggle-stock="${escapeHtml(p.id)}" class="font-medium ${active ? "text-amber-700 hover:underline" : "text-emerald-700 hover:underline"}">
+                ${active ? "Đánh dấu hết hàng" : "Mở bán lại"}
+              </button>
+              <div class="flex items-center gap-2">
+                <button data-edit-product="${escapeHtml(p.id)}" class="px-3 py-1 rounded-full bg-white border border-line font-semibold hover:border-rosedeep">Sửa</button>
+                <button data-delete-product="${escapeHtml(p.id)}" class="px-2.5 py-1 rounded-full text-red-500 hover:bg-red-50 font-medium">Xóa</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // Seed Default Products
+    async function seedDefaultProducts() {
+      if (!confirm("Nạp 5 mẫu giày khởi tạo lên Firebase? Bạn có thể sửa giá và thay ảnh thật sau đó.")) return;
+      try {
+        for (const p of DEFAULT_PRODUCTS) {
+          await addDoc(collection(db, "products"), {
+            ...p,
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp()
+          });
+        }
+        showToast("Đã nạp xong 5 mẫu giày mặc định! 🎉");
+      } catch (err) {
+        showToast(`Lỗi nạp dữ liệu: ${err.message}`);
+      }
+    }
+
+    // Image Upload (ImgBB or Canvas fallback)
+    async function processImageFile(file) {
+      if (!file || !file.type.startsWith("image/")) {
+        throw new Error("Vui lòng chọn tệp ảnh hợp lệ (JPG, PNG, WebP).");
+      }
+      if (IMGBB_API_KEY && IMGBB_API_KEY.trim()) {
+        const fd = new FormData();
+        fd.append("image", file);
+        const res = await fetch(`https://api.imgbb.com/1/upload?key=${encodeURIComponent(IMGBB_API_KEY.trim())}`, {
+          method: "POST",
+          body: fd
+        });
+        const data = await res.json();
+        if (!data.success) throw new Error(data?.error?.message || "Upload ImgBB thất bại.");
+        return { url: data.data.display_url || data.data.url, label: "Đã tải lên ImgBB ✓" };
+      }
+      const dataUrl = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("Không đọc được tệp ảnh."));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error("Ảnh không hợp lệ."));
+          img.onload = () => {
+            const maxW = 680;
+            const scale = Math.min(1, maxW / img.width);
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext("2d");
+            ctx.fillStyle = "#FFFFFF";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            let q = 0.78;
+            let out = canvas.toDataURL("image/jpeg", q);
+            while (out.length > 420000 && q > 0.42) {
+              q -= 0.1;
+              out = canvas.toDataURL("image/jpeg", q);
+            }
+            resolve(out);
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+      return { url: dataUrl, label: `Đã nén sẵn (${Math.round(dataUrl.length / 1024)} KB) ✓` };
+    }
+
+    function updatePreviewImage(url) {
+      const img = document.getElementById("pfImgPreview");
+      const ph = document.getElementById("pfImgPlaceholder");
+      const clean = safeUrl(url);
+      if (clean) {
+        img.src = clean;
+        img.classList.remove("hidden");
+        ph.classList.add("hidden");
+      } else {
+        img.classList.add("hidden");
+        ph.classList.remove("hidden");
+      }
+    }
+
+    function openProductModal(product = null) {
+      document.getElementById("pfError").classList.add("hidden");
+      document.getElementById("pfUploadStatus").textContent = "";
+      document.getElementById("pfFileInput").value = "";
+
+      if (product) {
+        document.getElementById("productModalTitle").textContent = "Chỉnh sửa sản phẩm";
+        document.getElementById("pfId").value = product.id;
+        document.getElementById("pfCode").value = product.code || "";
+        document.getElementById("pfName").value = product.name || "";
+        document.getElementById("pfPrice").value = product.price || "";
+        document.getElementById("pfOriginalPrice").value = product.originalPrice || "";
+        document.getElementById("pfStockType").value = product.stockType || "san";
+        document.getElementById("pfInStock").checked = product.inStock !== false;
+        document.getElementById("pfImageUrl").value = product.image || "";
+        document.getElementById("pfGallery").value = (product.gallery || []).join("\n");
+        document.getElementById("pfDesc").value = product.description || "";
+        document.getElementById("pfMaterial").value = product.material || "";
+        document.querySelectorAll("#pfSizes input").forEach((cb) => {
+          cb.checked = (product.sizes || ALL_SIZES).includes(cb.value);
+        });
+        document.querySelectorAll("#pfTags input").forEach((cb) => {
+          cb.checked = (product.tags || []).includes(cb.value);
+        });
+        updatePreviewImage(product.image || "");
+      } else {
+        document.getElementById("productModalTitle").textContent = "Thêm mẫu giày mới";
+        document.getElementById("productForm").reset();
+        document.getElementById("pfId").value = "";
+        document.getElementById("pfInStock").checked = true;
+        document.querySelectorAll("#pfSizes input").forEach((cb) => (cb.checked = true));
+        updatePreviewImage("");
+      }
+      document.getElementById("productModal").classList.remove("hidden");
+    }
+
+    // Delegated Events
+    document.addEventListener("click", async (e) => {
+      const tabBtn = e.target.closest("[data-tab]");
+      if (tabBtn) { switchTab(tabBtn.dataset.tab); return; }
+
+      const gotoBtn = e.target.closest("[data-goto-tab]");
+      if (gotoBtn) { switchTab(gotoBtn.dataset.gotoTab); return; }
+
+      const oFilter = e.target.closest("[data-order-filter]");
+      if (oFilter) {
+        orderFilter = oFilter.dataset.orderFilter;
+        document.querySelectorAll(".o-filter").forEach((b) => {
+          b.className = "o-filter px-3.5 py-2 rounded-full text-xs font-medium whitespace-nowrap bg-white border border-line";
+        });
+        oFilter.className = "o-filter active px-3.5 py-2 rounded-full text-xs font-medium whitespace-nowrap bg-espresso text-cream";
+        renderOrdersList();
+        return;
+      }
+
+      if (e.target.closest("[data-seed-btn]")) {
+        seedDefaultProducts();
+        return;
+      }
+
+      const openOrd = e.target.closest("[data-open-order]");
+      if (openOrd) { openOrderModal(openOrd.dataset.openOrder); return; }
+
+      const editP = e.target.closest("[data-edit-product]");
+      if (editP) {
+        const p = products.find((x) => x.id === editP.dataset.editProduct);
+        if (p) openProductModal(p);
+        return;
+      }
+
+      const togStock = e.target.closest("[data-toggle-stock]");
+      if (togStock) {
+        const p = products.find((x) => x.id === togStock.dataset.toggleStock);
+        if (!p) return;
+        const next = p.inStock === false;
+        await updateDoc(doc(db, "products", p.id), { inStock: next, updatedAt: serverTimestamp() });
+        showToast(next ? "Đã mở bán lại mẫu giày!" : "Đã đánh dấu tạm hết hàng.");
+        return;
+      }
+
+      const delP = e.target.closest("[data-delete-product]");
+      if (delP) {
+        const p = products.find((x) => x.id === delP.dataset.deleteProduct);
+        if (!p) return;
+        if (!confirm(`Xóa vĩnh viễn mẫu "${p.name}"?`)) return;
+        await deleteDoc(doc(db, "products", p.id));
+        showToast("Đã xóa sản phẩm.");
+      }
+    });
+
+    document.addEventListener("change", async (e) => {
+      const qs = e.target.closest("[data-quick-status]");
+      if (qs) {
+        const id = qs.dataset.quickStatus;
+        await updateDoc(doc(db, "orders", id), { status: qs.value, updatedAt: serverTimestamp() });
+        showToast(`Đã chuyển sang "${ORDER_STATUSES[qs.value]?.label}"`);
+      }
+    });
+
+    // Direct Bindings
+    document.getElementById("quickAddProductBtn").addEventListener("click", () => {
+      switchTab("products");
+      openProductModal(null);
+    });
+    document.getElementById("openAddProductBtn").addEventListener("click", () => openProductModal(null));
+    document.getElementById("closeProductModalBtn").addEventListener("click", () => document.getElementById("productModal").classList.add("hidden"));
+    document.getElementById("cancelProductModalBtn").addEventListener("click", () => document.getElementById("productModal").classList.add("hidden"));
+    document.getElementById("orderSearchInput").addEventListener("input", renderOrdersList);
+    document.getElementById("productSearchInput").addEventListener("input", renderProductsGrid);
+    document.getElementById("productFilterSelect").addEventListener("change", renderProductsGrid);
+    document.getElementById("exportCsvBtn").addEventListener("click", exportOrdersCsv);
+
+    document.getElementById("pfImageUrl").addEventListener("input", (e) => updatePreviewImage(e.target.value));
+    document.getElementById("pfFileInput").addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const st = document.getElementById("pfUploadStatus");
+      st.textContent = "Đang xử lý ảnh...";
+      try {
+        const res = await processImageFile(file);
+        document.getElementById("pfImageUrl").value = res.url;
+        updatePreviewImage(res.url);
+        st.textContent = res.label;
+      } catch (err) {
+        st.textContent = `Lỗi: ${err.message}`;
+      }
+    });
+
+    document.getElementById("productForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const errBox = document.getElementById("pfError");
+      errBox.classList.add("hidden");
+
+      const id = document.getElementById("pfId").value.trim();
+      const imageVal = document.getElementById("pfImageUrl").value.trim();
+      if (!safeUrl(imageVal)) {
+        errBox.textContent = "Vui lòng chọn ảnh tải lên hoặc dán link ảnh hợp lệ (https://...).";
+        errBox.classList.remove("hidden");
+        return;
+      }
+      const sizes = Array.from(document.querySelectorAll("#pfSizes input:checked")).map((c) => c.value);
+      const tags = Array.from(document.querySelectorAll("#pfTags input:checked")).map((c) => c.value);
+      const gallery = document.getElementById("pfGallery").value
+        .split("\n")
+        .map((s) => s.trim())
+        .filter((s) => safeUrl(s));
+
+      const data = {
+        code: document.getElementById("pfCode").value.trim().toUpperCase(),
+        name: document.getElementById("pfName").value.trim(),
+        price: Number(document.getElementById("pfPrice").value) || 0,
+        originalPrice: Number(document.getElementById("pfOriginalPrice").value) || 0,
+        stockType: document.getElementById("pfStockType").value,
+        inStock: document.getElementById("pfInStock").checked,
+        sizes,
+        tags,
+        image: imageVal,
+        gallery,
+        description: document.getElementById("pfDesc").value.trim(),
+        material: document.getElementById("pfMaterial").value.trim(),
+        updatedAt: serverTimestamp()
+      };
+
+      const btn = document.getElementById("saveProductBtn");
+      btn.disabled = true;
+      btn.textContent = "Đang lưu...";
+      try {
+        if (id) {
+          await updateDoc(doc(db, "products", id), data);
+          showToast("Đã cập nhật sản phẩm! ✓");
+        } else {
+          await addDoc(collection(db, "products"), { ...data, createdAt: serverTimestamp() });
+          showToast("Đã thêm mẫu giày mới! 🎀");
+        }
+        document.getElementById("productModal").classList.add("hidden");
+      } catch (err) {
+        errBox.textContent = `Lỗi lưu sản phẩm: ${err.message}`;
+        errBox.classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Lưu sản phẩm";
+      }
+    });
+
+    // Order Modal Actions
+    document.getElementById("closeOrderModalBtn").addEventListener("click", () => document.getElementById("orderModal").classList.add("hidden"));
+    document.getElementById("omSaveBtn").addEventListener("click", async () => {
+      if (!activeOrderId) return;
+      const status = document.getElementById("omStatusSelect").value;
+      const adminNote = document.getElementById("omAdminNote").value.trim();
+      await updateDoc(doc(db, "orders", activeOrderId), {
+        status,
+        adminNote,
+        updatedAt: serverTimestamp()
+      });
+      document.getElementById("orderModal").classList.add("hidden");
+      showToast("Đã cập nhật đơn hàng!");
+    });
+    document.getElementById("omCopyConfirmBtn").addEventListener("click", async () => {
+      const o = orders.find((x) => x.id === activeOrderId);
+      if (!o) return;
+      const msg = buildCustomerConfirmMessage({ ...o, status: document.getElementById("omStatusSelect").value });
+      try {
+        await navigator.clipboard.writeText(msg);
+        showToast("Đã sao chép tin nhắn xác nhận gửi khách!");
+      } catch {
+        prompt("Sao chép tin nhắn bên dưới:", msg);
+      }
+    });
+    document.getElementById("omPrintBtn").addEventListener("click", () => {
+      const o = orders.find((x) => x.id === activeOrderId);
+      if (o) printShippingSlip(o);
+    });
+    document.getElementById("omDeleteBtn").addEventListener("click", async () => {
+      if (!activeOrderId) return;
+      if (!confirm("Xóa vĩnh viễn đơn hàng này khỏi hệ thống?")) return;
+      await deleteDoc(doc(db, "orders", activeOrderId));
+      document.getElementById("orderModal").classList.add("hidden");
+      showToast("Đã xóa đơn hàng.");
+    });
+  </script>
+</body>
+</html>
