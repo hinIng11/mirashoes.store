@@ -149,7 +149,7 @@
 
     <!-- Main Content Area -->
     <main class="flex-1 p-4 sm:p-6 lg:p-8 pb-24 lg:pb-10 max-w-6xl w-full mx-auto space-y-6">
-      <!-- KPI Row (visible across tabs for quick pulse or specifically on overview) -->
+      <!-- OVERVIEW TAB -->
       <section id="tab-overview" class="tab-panel space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
@@ -180,7 +180,6 @@
           </div>
         </div>
 
-        <!-- Seed Banner on empty DB -->
         <div id="overviewSeedBanner" class="hidden rounded-2xl bg-blush/60 border border-pink-200 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h3 class="text-sm font-bold text-espresso">Kho sản phẩm trên Firebase đang trống</h3>
@@ -191,7 +190,6 @@
           </button>
         </div>
 
-        <!-- Recent Orders -->
         <div class="bg-white rounded-3xl border border-line p-5 space-y-4">
           <div class="flex items-center justify-between">
             <h2 class="text-base font-bold text-espresso">Đơn hàng gần đây</h2>
@@ -282,9 +280,9 @@
           <div class="bg-white rounded-3xl border border-line p-5 space-y-3 text-xs sm:text-sm text-espresso/85 leading-relaxed">
             <h2 class="font-bold text-espresso text-base">Mẹo vận hành nhanh</h2>
             <ul class="list-disc pl-5 space-y-1.5">
-              <li>Bấm <strong>Chép tin xác nhận</strong> trong chi tiết đơn để dán gửi khách xác nhận đã nhận cọc 50K hoặc báo gửi hàng.</li>
-              <li>Mỗi lần hết size nào (35–39), chỉ cần bấm <strong>Sửa</strong> sản phẩm và bỏ tích size đó — khách trên web sẽ không chọn nhầm nữa.</li>
-              <li>Đặt cọc 50K, phí ship 30K, freeship đơn từ 500K và mã giảm giá được chỉnh tập trung trong file <code>firebase-config.js</code>.</li>
+              <li>Mỗi sản phẩm hỗ trợ tối đa <strong>10 ảnh</strong> (1 ảnh chính + tối đa 9 ảnh phụ), đều có thể tải trực tiếp từ điện thoại/máy tính.</li>
+              <li>Bấm <strong>Chép tin gửi khách</strong> trong chi tiết đơn để dán gửi khách xác nhận đã nhận cọc 50K hoặc báo gửi hàng.</li>
+              <li>Khi hết size nào (35–39), chỉ cần bấm <strong>Sửa</strong> sản phẩm và bỏ tích size đó — khách trên web sẽ không chọn nhầm nữa.</li>
             </ul>
           </div>
         </div>
@@ -380,28 +378,56 @@
           </div>
         </div>
 
-        <!-- Product Image Upload + URL -->
-        <div class="bg-cream rounded-2xl border border-line p-4 space-y-3">
+        <!-- Product Images: Main + Up to 9 Sub-images (Max 10 Total) -->
+        <div class="bg-cream rounded-2xl border border-line p-4 space-y-4">
+          <div class="flex items-center justify-between gap-2 pb-2 border-b border-line/80">
+            <div class="text-xs font-bold text-espresso uppercase tracking-wider">Hình ảnh sản phẩm</div>
+            <span id="pfImageCountBadge" class="px-2.5 py-0.5 rounded-full bg-blush text-espresso text-[11px] font-semibold">Tổng: 0 / 10 ảnh</span>
+          </div>
+
+          <!-- Main Image -->
           <div class="flex flex-col sm:flex-row gap-4 items-start">
-            <div class="w-24 h-28 rounded-xl overflow-hidden bg-white border border-line shrink-0 flex items-center justify-center text-[10px] text-mutedbrown">
+            <div class="w-24 h-28 rounded-xl overflow-hidden bg-white border border-line shrink-0 flex items-center justify-center text-[10px] text-mutedbrown relative">
               <img id="pfImgPreview" src="" alt="" class="hidden w-full h-full object-cover" />
-              <span id="pfImgPlaceholder">Xem trước</span>
+              <span id="pfImgPlaceholder">Ảnh chính</span>
+              <span class="absolute bottom-1 left-1 px-1.5 py-0.5 rounded bg-espresso/80 text-white text-[9px] font-semibold">Chính</span>
             </div>
             <div class="flex-1 space-y-2 w-full">
-              <label class="block text-xs font-semibold text-espresso">Ảnh chính sản phẩm</label>
+              <label class="block text-xs font-semibold text-espresso">Ảnh chính sản phẩm *</label>
               <div class="flex items-center gap-2 flex-wrap">
                 <label class="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-espresso text-cream text-xs font-semibold hover:bg-rosedeep transition-colors">
-                  <span>📷 Chọn ảnh từ máy / ĐT</span>
+                  <span>📷 Chọn ảnh chính</span>
                   <input id="pfFileInput" type="file" accept="image/*" class="hidden" />
                 </label>
                 <span id="pfUploadStatus" class="text-[11px] text-mutedbrown"></span>
               </div>
-              <input id="pfImageUrl" type="text" placeholder="Hoặc dán link ảnh (https://...)" class="w-full px-3 py-2 rounded-xl border border-line bg-white text-xs focus:outline-none focus:border-rosedeep" />
+              <input id="pfImageUrl" type="text" placeholder="Hoặc dán link ảnh chính (https://...)" class="w-full px-3 py-2 rounded-xl border border-line bg-white text-xs focus:outline-none focus:border-rosedeep" />
             </div>
           </div>
-          <div>
-            <label class="block text-xs font-semibold text-espresso mb-1">Ảnh phụ (tùy chọn — mỗi link 1 dòng)</label>
-            <textarea id="pfGallery" rows="2" placeholder="https://..." class="w-full px-3 py-2 rounded-xl border border-line bg-white text-xs focus:outline-none focus:border-rosedeep resize-none"></textarea>
+
+          <!-- Sub-images (Gallery) -->
+          <div class="pt-3 border-t border-line/80 space-y-2.5">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div>
+                <div class="text-xs font-semibold text-espresso">Ảnh phụ (<span id="pfGalleryCount">0</span> / 9 ảnh)</div>
+                <p class="text-[11px] text-mutedbrown">Có thể chọn nhiều ảnh cùng lúc từ điện thoại/máy tính (tối đa 10 ảnh/sản phẩm).</p>
+              </div>
+              <label id="pfGalleryUploadLabel" class="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-espresso/25 text-espresso text-xs font-semibold hover:border-rosedeep hover:text-rosedeep transition-colors">
+                <span>🖼️ Tải ảnh phụ từ thiết bị</span>
+                <input id="pfGalleryFileInput" type="file" accept="image/*" multiple class="hidden" />
+              </label>
+            </div>
+
+            <div id="pfGalleryStatus" class="hidden text-[11px] text-rosedeep font-medium"></div>
+
+            <!-- Optional paste single gallery URL -->
+            <div class="flex gap-2">
+              <input id="pfGalleryUrlInput" type="text" placeholder="Hoặc dán link 1 ảnh phụ (https://...) rồi bấm Thêm" class="flex-1 px-3 py-2 rounded-xl border border-line bg-white text-xs focus:outline-none focus:border-rosedeep" />
+              <button type="button" id="pfAddGalleryUrlBtn" class="px-3.5 py-2 rounded-xl border border-line bg-white text-xs font-semibold text-espresso hover:border-rosedeep hover:text-rosedeep transition-colors shrink-0">+ Thêm link</button>
+            </div>
+
+            <!-- Gallery Thumbnails Grid -->
+            <div id="pfGalleryGrid" class="grid grid-cols-3 sm:grid-cols-5 gap-2.5 pt-1"></div>
           </div>
         </div>
 
@@ -501,8 +527,12 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
 
+    const MAX_TOTAL_IMAGES = 10; // 1 ảnh chính + tối đa 9 ảnh phụ
+    const MAX_GALLERY_IMAGES = MAX_TOTAL_IMAGES - 1;
+
     let products = [];
     let orders = [];
+    let galleryImages = [];
     let orderFilter = "all";
     let unsubProducts = null;
     let unsubOrders = null;
@@ -515,7 +545,7 @@
       document.getElementById("toastText").textContent = msg;
       t.classList.remove("opacity-0", "translate-y-2");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => t.classList.add("opacity-0", "translate-y-2"), 2800);
+      toastTimer = setTimeout(() => t.classList.add("opacity-0", "translate-y-2"), 3000);
     }
 
     function normalizeAuthError(code) {
@@ -546,8 +576,8 @@
         document.getElementById("adminEmailLabel").textContent = user.email;
         document.getElementById("settingsEmail").textContent = user.email;
         document.getElementById("settingsImgMode").textContent = IMGBB_API_KEY.trim()
-          ? "ImgBB CDN"
-          : "Tự nén ảnh JPEG (có sẵn)";
+          ? "ImgBB CDN (tối đa 10 ảnh/SP)"
+          : "Tự nén JPEG gọn (tối đa 10 ảnh/SP)";
         startRealtimeListeners();
       } else {
         stopRealtimeListeners();
@@ -912,6 +942,7 @@
 
       grid.innerHTML = list.map((p) => {
         const active = p.inStock !== false;
+        const imgCount = (p.image ? 1 : 0) + (Array.isArray(p.gallery) ? p.gallery.length : 0);
         const sizePills = ALL_SIZES.map((s) => {
           const ok = (p.sizes || []).includes(s);
           return `<span class="text-[10px] px-1.5 py-0.5 rounded border ${ok ? "border-line bg-cream text-espresso" : "border-transparent text-stone-300 line-through"}">${s}</span>`;
@@ -919,7 +950,10 @@
         return `
           <div class="bg-white rounded-2xl border border-line overflow-hidden flex flex-col">
             <div class="flex gap-3 p-3.5">
-              <img src="${safeUrl(p.image)}" alt="" class="w-20 h-24 rounded-xl object-cover shrink-0 bg-soft ${!active ? "opacity-50 grayscale" : ""}" />
+              <div class="relative w-20 h-24 rounded-xl overflow-hidden shrink-0 bg-soft">
+                <img src="${safeUrl(p.image)}" alt="" class="w-full h-full object-cover ${!active ? "opacity-50 grayscale" : ""}" />
+                <span class="absolute bottom-1 right-1 px-1.5 py-0.5 rounded bg-espresso/75 text-white text-[9px] font-semibold">${imgCount} ảnh</span>
+              </div>
               <div class="flex-1 min-w-0 space-y-1">
                 <div class="flex items-center gap-1.5 flex-wrap">
                   <span class="font-mono text-[10px] text-mutedbrown">${escapeHtml(p.code || "MIRA")}</span>
@@ -963,8 +997,8 @@
       }
     }
 
-    // Image Upload (ImgBB or Canvas fallback)
-    async function processImageFile(file) {
+    // Image Upload (ImgBB or Smart Canvas Compression so up to 10 images fit Firestore 1MB limit)
+    async function processImageFile(file, isGallery = false) {
       if (!file || !file.type.startsWith("image/")) {
         throw new Error("Vui lòng chọn tệp ảnh hợp lệ (JPG, PNG, WebP).");
       }
@@ -979,6 +1013,9 @@
         if (!data.success) throw new Error(data?.error?.message || "Upload ImgBB thất bại.");
         return { url: data.data.display_url || data.data.url, label: "Đã tải lên ImgBB ✓" };
       }
+
+      const maxW = isGallery ? 540 : 620;
+      const targetChars = isGallery ? 78000 : 95000; // ~75-95 KB base64 -> 10 ảnh vẫn dưới giới hạn 1MB Firestore
       const dataUrl = await new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onerror = () => reject(new Error("Không đọc được tệp ảnh."));
@@ -986,7 +1023,6 @@
           const img = new Image();
           img.onerror = () => reject(new Error("Ảnh không hợp lệ."));
           img.onload = () => {
-            const maxW = 680;
             const scale = Math.min(1, maxW / img.width);
             const canvas = document.createElement("canvas");
             canvas.width = Math.round(img.width * scale);
@@ -995,10 +1031,11 @@
             ctx.fillStyle = "#FFFFFF";
             ctx.fillRect(0, 0, canvas.width, canvas.height);
             ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            let q = 0.78;
+
+            let q = 0.76;
             let out = canvas.toDataURL("image/jpeg", q);
-            while (out.length > 420000 && q > 0.42) {
-              q -= 0.1;
+            while (out.length > targetChars && q > 0.36) {
+              q -= 0.08;
               out = canvas.toDataURL("image/jpeg", q);
             }
             resolve(out);
@@ -1007,7 +1044,26 @@
         };
         reader.readAsDataURL(file);
       });
-      return { url: dataUrl, label: `Đã nén sẵn (${Math.round(dataUrl.length / 1024)} KB) ✓` };
+      return { url: dataUrl, label: `Đã nén (${Math.round(dataUrl.length / 1024)} KB) ✓` };
+    }
+
+    function updateImageCounters() {
+      const hasMain = Boolean(safeUrl(document.getElementById("pfImageUrl").value.trim()));
+      const total = (hasMain ? 1 : 0) + galleryImages.length;
+      const badge = document.getElementById("pfImageCountBadge");
+      badge.textContent = `Tổng: ${total} / ${MAX_TOTAL_IMAGES} ảnh`;
+      badge.className = total >= MAX_TOTAL_IMAGES
+        ? "px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-semibold"
+        : "px-2.5 py-0.5 rounded-full bg-blush text-espresso text-[11px] font-semibold";
+
+      document.getElementById("pfGalleryCount").textContent = String(galleryImages.length);
+
+      const reachedGalleryLimit = galleryImages.length >= MAX_GALLERY_IMAGES;
+      const uploadLabel = document.getElementById("pfGalleryUploadLabel");
+      const fileInput = document.getElementById("pfGalleryFileInput");
+      fileInput.disabled = reachedGalleryLimit;
+      uploadLabel.classList.toggle("opacity-45", reachedGalleryLimit);
+      uploadLabel.classList.toggle("pointer-events-none", reachedGalleryLimit);
     }
 
     function updatePreviewImage(url) {
@@ -1022,12 +1078,39 @@
         img.classList.add("hidden");
         ph.classList.remove("hidden");
       }
+      updateImageCounters();
+    }
+
+    function renderGalleryPreview() {
+      const grid = document.getElementById("pfGalleryGrid");
+      updateImageCounters();
+
+      if (!galleryImages.length) {
+        grid.innerHTML = `<div class="col-span-3 sm:col-span-5 text-center py-4 rounded-xl border border-dashed border-line bg-white/60 text-[11px] text-mutedbrown">Chưa có ảnh phụ nào. Bấm “Tải ảnh phụ từ thiết bị” để thêm tối đa 9 ảnh phụ.</div>`;
+        return;
+      }
+
+      grid.innerHTML = galleryImages.map((src, idx) => `
+        <div class="relative group rounded-xl overflow-hidden border border-line bg-white aspect-[4/5]">
+          <img src="${safeUrl(src)}" alt="Ảnh phụ ${idx + 1}" class="w-full h-full object-cover" />
+          <span class="absolute top-1 left-1 px-1.5 py-0.5 rounded bg-espresso/75 text-white text-[9px] font-semibold">#${idx + 1}</span>
+          <button type="button" data-remove-gallery="${idx}" title="Xóa ảnh này" class="absolute top-1 right-1 w-5 h-5 rounded-full bg-red-600 text-white text-[10px] font-bold flex items-center justify-center shadow hover:bg-red-700">✕</button>
+          <button type="button" data-make-main="${idx}" title="Đổi lên làm ảnh chính" class="absolute inset-x-1 bottom-1 py-1 rounded-lg bg-white/92 backdrop-blur text-[9px] font-semibold text-espresso hover:bg-espresso hover:text-cream transition-colors text-center shadow-sm">
+            Đặt chính
+          </button>
+        </div>
+      `).join("");
     }
 
     function openProductModal(product = null) {
       document.getElementById("pfError").classList.add("hidden");
       document.getElementById("pfUploadStatus").textContent = "";
       document.getElementById("pfFileInput").value = "";
+      document.getElementById("pfGalleryFileInput").value = "";
+      document.getElementById("pfGalleryUrlInput").value = "";
+      const gStatus = document.getElementById("pfGalleryStatus");
+      gStatus.textContent = "";
+      gStatus.classList.add("hidden");
 
       if (product) {
         document.getElementById("productModalTitle").textContent = "Chỉnh sửa sản phẩm";
@@ -1039,9 +1122,11 @@
         document.getElementById("pfStockType").value = product.stockType || "san";
         document.getElementById("pfInStock").checked = product.inStock !== false;
         document.getElementById("pfImageUrl").value = product.image || "";
-        document.getElementById("pfGallery").value = (product.gallery || []).join("\n");
         document.getElementById("pfDesc").value = product.description || "";
         document.getElementById("pfMaterial").value = product.material || "";
+        galleryImages = Array.isArray(product.gallery)
+          ? product.gallery.filter((u) => safeUrl(u)).slice(0, MAX_GALLERY_IMAGES)
+          : [];
         document.querySelectorAll("#pfSizes input").forEach((cb) => {
           cb.checked = (product.sizes || ALL_SIZES).includes(cb.value);
         });
@@ -1054,9 +1139,11 @@
         document.getElementById("productForm").reset();
         document.getElementById("pfId").value = "";
         document.getElementById("pfInStock").checked = true;
+        galleryImages = [];
         document.querySelectorAll("#pfSizes input").forEach((cb) => (cb.checked = true));
         updatePreviewImage("");
       }
+      renderGalleryPreview();
       document.getElementById("productModal").classList.remove("hidden");
     }
 
@@ -1081,6 +1168,32 @@
 
       if (e.target.closest("[data-seed-btn]")) {
         seedDefaultProducts();
+        return;
+      }
+
+      const rmGallery = e.target.closest("[data-remove-gallery]");
+      if (rmGallery) {
+        const idx = Number(rmGallery.dataset.removeGallery);
+        galleryImages.splice(idx, 1);
+        renderGalleryPreview();
+        return;
+      }
+
+      const makeMain = e.target.closest("[data-make-main]");
+      if (makeMain) {
+        const idx = Number(makeMain.dataset.makeMain);
+        const picked = galleryImages[idx];
+        if (!picked) return;
+        const currentMain = document.getElementById("pfImageUrl").value.trim();
+        if (safeUrl(currentMain)) {
+          galleryImages[idx] = currentMain;
+        } else {
+          galleryImages.splice(idx, 1);
+        }
+        document.getElementById("pfImageUrl").value = picked;
+        updatePreviewImage(picked);
+        renderGalleryPreview();
+        showToast("Đã đổi lên làm ảnh chính!");
         return;
       }
 
@@ -1136,6 +1249,7 @@
     document.getElementById("productFilterSelect").addEventListener("change", renderProductsGrid);
     document.getElementById("exportCsvBtn").addEventListener("click", exportOrdersCsv);
 
+    // Main Image Upload
     document.getElementById("pfImageUrl").addEventListener("input", (e) => updatePreviewImage(e.target.value));
     document.getElementById("pfFileInput").addEventListener("change", async (e) => {
       const file = e.target.files?.[0];
@@ -1143,15 +1257,74 @@
       const st = document.getElementById("pfUploadStatus");
       st.textContent = "Đang xử lý ảnh...";
       try {
-        const res = await processImageFile(file);
+        const res = await processImageFile(file, false);
         document.getElementById("pfImageUrl").value = res.url;
         updatePreviewImage(res.url);
         st.textContent = res.label;
       } catch (err) {
         st.textContent = `Lỗi: ${err.message}`;
+      } finally {
+        e.target.value = "";
       }
     });
 
+    // Multiple Sub-images Upload from Device
+    document.getElementById("pfGalleryFileInput").addEventListener("change", async (e) => {
+      const files = Array.from(e.target.files || []);
+      e.target.value = "";
+      if (!files.length) return;
+
+      const remaining = MAX_GALLERY_IMAGES - galleryImages.length;
+      if (remaining <= 0) {
+        showToast(`Đã đủ giới hạn ${MAX_TOTAL_IMAGES} ảnh/sản phẩm (1 ảnh chính + ${MAX_GALLERY_IMAGES} ảnh phụ).`);
+        return;
+      }
+
+      const toProcess = files.slice(0, remaining);
+      const skipped = files.length - toProcess.length;
+      const statusEl = document.getElementById("pfGalleryStatus");
+      statusEl.classList.remove("hidden");
+
+      let addedCount = 0;
+      for (let i = 0; i < toProcess.length; i++) {
+        statusEl.textContent = `Đang xử lý ảnh phụ ${i + 1}/${toProcess.length}...`;
+        try {
+          const res = await processImageFile(toProcess[i], true);
+          galleryImages.push(res.url);
+          addedCount++;
+          renderGalleryPreview();
+        } catch (err) {
+          showToast(`Bỏ qua 1 ảnh lỗi: ${err.message}`);
+        }
+      }
+
+      if (skipped > 0) {
+        statusEl.textContent = `Đã thêm ${addedCount} ảnh. Bỏ qua ${skipped} ảnh vì vượt giới hạn ${MAX_TOTAL_IMAGES} ảnh/sản phẩm.`;
+      } else {
+        statusEl.textContent = `Đã thêm thành công ${addedCount} ảnh phụ ✓`;
+      }
+    });
+
+    // Optional Add Single Gallery URL
+    document.getElementById("pfAddGalleryUrlBtn").addEventListener("click", () => {
+      const input = document.getElementById("pfGalleryUrlInput");
+      const url = input.value.trim();
+      if (!url) return;
+      if (galleryImages.length >= MAX_GALLERY_IMAGES) {
+        showToast(`Giới hạn tối đa ${MAX_TOTAL_IMAGES} ảnh/sản phẩm (1 ảnh chính + ${MAX_GALLERY_IMAGES} ảnh phụ).`);
+        return;
+      }
+      if (!safeUrl(url)) {
+        showToast("Link ảnh không hợp lệ (cần bắt đầu bằng https:// hoặc http://).");
+        return;
+      }
+      galleryImages.push(url);
+      input.value = "";
+      renderGalleryPreview();
+      showToast("Đã thêm ảnh phụ!");
+    });
+
+    // Save Product
     document.getElementById("productForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const errBox = document.getElementById("pfError");
@@ -1160,16 +1333,14 @@
       const id = document.getElementById("pfId").value.trim();
       const imageVal = document.getElementById("pfImageUrl").value.trim();
       if (!safeUrl(imageVal)) {
-        errBox.textContent = "Vui lòng chọn ảnh tải lên hoặc dán link ảnh hợp lệ (https://...).";
+        errBox.textContent = "Vui lòng chọn ảnh chính tải lên hoặc dán link ảnh hợp lệ (https://...).";
         errBox.classList.remove("hidden");
         return;
       }
+
       const sizes = Array.from(document.querySelectorAll("#pfSizes input:checked")).map((c) => c.value);
       const tags = Array.from(document.querySelectorAll("#pfTags input:checked")).map((c) => c.value);
-      const gallery = document.getElementById("pfGallery").value
-        .split("\n")
-        .map((s) => s.trim())
-        .filter((s) => safeUrl(s));
+      const cleanGallery = galleryImages.filter((u) => safeUrl(u)).slice(0, MAX_GALLERY_IMAGES);
 
       const data = {
         code: document.getElementById("pfCode").value.trim().toUpperCase(),
@@ -1181,11 +1352,19 @@
         sizes,
         tags,
         image: imageVal,
-        gallery,
+        gallery: cleanGallery,
         description: document.getElementById("pfDesc").value.trim(),
         material: document.getElementById("pfMaterial").value.trim(),
         updatedAt: serverTimestamp()
       };
+
+      // Kiểm tra dung lượng trước khi ghi Firestore (giới hạn 1MB/document)
+      const approxBytes = new Blob([JSON.stringify({ ...data, updatedAt: null })]).size;
+      if (approxBytes > 960000) {
+        errBox.textContent = `Tổng dung lượng ảnh (${Math.round(approxBytes / 1024)} KB) vượt giới hạn 1 MB của Firebase Firestore. Hãy xóa bớt 1–2 ảnh hoặc dán mã IMGBB_API_KEY miễn phí vào firebase-config.js để lưu không giới hạn dung lượng.`;
+        errBox.classList.remove("hidden");
+        return;
+      }
 
       const btn = document.getElementById("saveProductBtn");
       btn.disabled = true;
