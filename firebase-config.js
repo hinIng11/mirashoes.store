@@ -34,7 +34,7 @@ export const SHOP_INFO = {
 
 // Tùy chọn: Dán API key miễn phí từ https://api.imgbb.com/ nếu muốn lưu ảnh trên ImgBB.
 // Để trống "" vẫn tải ảnh từ điện thoại/máy tính được bình thường (tự nén gọn JPEG).
-export const IMGBB_API_KEY = "";
+export const IMGBB_API_KEY = "87b54d9c99445b2fbafd729191b2d852";
 
 export const ALL_SIZES = ["35", "36", "37", "38", "39"];
 
