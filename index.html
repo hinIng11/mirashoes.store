@@ -48,12 +48,8 @@
       animation: marquee 28s linear infinite;
     }
     .marquee-track:hover { animation-play-state: paused; }
-    .drawer-backdrop {
-      transition: opacity 0.25s ease;
-    }
-    .drawer-panel {
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-    }
+    .drawer-backdrop { transition: opacity 0.25s ease; }
+    .drawer-panel { transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .product-img { transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
@@ -90,7 +86,7 @@
   <!-- Sticky Header -->
   <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-line">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
-      <!-- Brand Logo matching avatar -->
+      <!-- Brand Logo -->
       <a href="#top" class="flex items-center gap-3 shrink-0 group">
         <div class="border border-espresso px-2.5 py-1 bg-white relative leading-none transition-transform group-hover:scale-[1.02]">
           <div class="font-serif tracking-[0.22em] text-sm sm:text-base font-semibold text-espresso">MIRA</div>
@@ -281,9 +277,7 @@
       </div>
 
       <!-- Product Grid -->
-      <div id="productGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-6">
-        <!-- Rendered by JS -->
-      </div>
+      <div id="productGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-6"></div>
 
       <div id="emptyProducts" class="hidden text-center py-16 bg-white rounded-3xl border border-line">
         <div class="text-4xl mb-3">🩰</div>
@@ -293,7 +287,7 @@
       </div>
     </section>
 
-    <!-- Smart Size Calculator -->
+    <!-- Smart Size Calculator (On-page section) -->
     <section id="bang-size" class="py-12 sm:py-16 bg-white border-y border-line">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto mb-10">
@@ -303,7 +297,6 @@
         </div>
 
         <div class="grid lg:grid-cols-12 gap-6 items-start">
-          <!-- Calculator Card -->
           <div class="lg:col-span-5 bg-cream rounded-3xl border border-line p-6 shadow-card space-y-5">
             <div>
               <label for="footLengthInput" class="flex items-center justify-between text-sm font-semibold text-espresso mb-2">
@@ -333,7 +326,6 @@
             </div>
           </div>
 
-          <!-- Reference Table -->
           <div class="lg:col-span-7 bg-cream rounded-3xl border border-line p-6 overflow-hidden">
             <h3 class="text-sm font-semibold text-espresso mb-4">Bảng quy đổi size giày bệt Mira.shop</h3>
             <div class="overflow-x-auto">
@@ -389,7 +381,6 @@
       </div>
 
       <div class="grid md:grid-cols-2 gap-4 sm:gap-5">
-        <!-- Card 1 -->
         <div class="rounded-3xl bg-blush/50 border border-pink-200/70 p-6 space-y-3">
           <h3 class="text-base font-bold text-espresso flex items-center gap-2">🎀 QUY ĐỊNH ĐẶT HÀNG 🛒</h3>
           <ul class="space-y-2 text-sm text-espresso/85 list-disc pl-5 leading-relaxed">
@@ -401,7 +392,6 @@
           </ul>
         </div>
 
-        <!-- Card 2 -->
         <div class="rounded-3xl bg-soft border border-line p-6 space-y-3">
           <h3 class="text-base font-bold text-espresso flex items-center gap-2">🎀 QUY ĐỊNH ĐỔI HÀNG 🔄</h3>
           <ul class="space-y-2 text-sm text-espresso/85 list-disc pl-5 leading-relaxed">
@@ -412,7 +402,6 @@
           </ul>
         </div>
 
-        <!-- Card 3 -->
         <div class="rounded-3xl bg-white border border-line p-6 space-y-3 shadow-card">
           <h3 class="text-base font-bold text-espresso flex items-center gap-2">🎀 QUY ĐỊNH HOÀN HÀNG / HOÀN TIỀN 💗</h3>
           <ul class="space-y-2 text-sm text-espresso/85 list-disc pl-5 leading-relaxed">
@@ -422,7 +411,6 @@
           </ul>
         </div>
 
-        <!-- Card 4 -->
         <div class="rounded-3xl bg-rose-50/70 border border-rose-200/70 p-6 space-y-3 flex flex-col justify-between">
           <div class="space-y-3">
             <h3 class="text-base font-bold text-espresso flex items-center gap-2">🎀 LƯU Ý ❤️</h3>
@@ -524,54 +512,179 @@
     </a>
   </div>
 
-  <!-- Quick View Modal -->
-  <div id="quickViewModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-espresso/50 backdrop-blur-sm">
-    <div class="bg-white rounded-[28px] max-w-3xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-line grid md:grid-cols-2 relative">
-      <button id="closeQuickViewBtn" aria-label="Đóng" class="absolute top-3.5 right-3.5 z-10 w-9 h-9 rounded-full bg-white/90 border border-line flex items-center justify-center text-espresso hover:bg-blush transition-colors">✕</button>
-      <div class="bg-soft p-4 flex flex-col gap-3">
-        <div class="aspect-[4/5] rounded-2xl overflow-hidden bg-white">
+  <!-- Enlarged Quick View Modal with Image Carousel Arrows -->
+  <div id="quickViewModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-espresso/55 backdrop-blur-sm">
+    <div class="bg-white rounded-[28px] sm:rounded-[32px] max-w-5xl w-full max-h-[94vh] overflow-y-auto md:overflow-hidden shadow-2xl border border-line grid md:grid-cols-12 relative">
+      <button id="closeQuickViewBtn" aria-label="Đóng" class="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-white/95 border border-line shadow-sm flex items-center justify-center text-espresso text-base hover:bg-blush transition-colors">✕</button>
+
+      <!-- Left: Enlarged Image Viewer + Prev/Next Arrows -->
+      <div class="md:col-span-6 lg:col-span-7 bg-soft p-4 sm:p-6 flex flex-col gap-3.5 justify-center">
+        <div id="qvImgStage" class="relative aspect-[4/5] w-full max-h-[56vh] md:max-h-[68vh] rounded-2xl overflow-hidden bg-white shadow-sm select-none group">
           <img id="qvMainImg" src="" alt="" class="w-full h-full object-cover" />
+
+          <!-- Prev / Next Buttons -->
+          <button type="button" id="qvPrevImgBtn" aria-label="Ảnh trước" class="hidden absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/90 hover:bg-white text-espresso shadow-md border border-line flex items-center justify-center transition-all hover:scale-105 active:scale-95">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5"/>
+            </svg>
+          </button>
+          <button type="button" id="qvNextImgBtn" aria-label="Ảnh tiếp theo" class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/90 hover:bg-white text-espresso shadow-md border border-line flex items-center justify-center transition-all hover:scale-105 active:scale-95">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/>
+            </svg>
+          </button>
+
+          <!-- Image Index Pill -->
+          <div id="qvImgCounter" class="hidden absolute bottom-3 right-3 px-3 py-1 rounded-full bg-espresso/75 backdrop-blur-sm text-white text-xs font-semibold tracking-wider">1 / 1</div>
         </div>
-        <div id="qvThumbs" class="flex gap-2 overflow-x-auto no-scrollbar"></div>
+
+        <!-- Thumbnail Strip -->
+        <div id="qvThumbs" class="flex gap-2.5 overflow-x-auto no-scrollbar pb-0.5"></div>
       </div>
-      <div class="p-6 flex flex-col justify-between gap-5">
-        <div class="space-y-3">
-          <div class="flex items-center gap-2 flex-wrap">
-            <span id="qvStockBadge" class="px-2.5 py-1 rounded-full text-[11px] font-semibold"></span>
-            <span id="qvCode" class="text-[11px] text-mutedbrown font-mono"></span>
+
+      <!-- Right: Product Details -->
+      <div class="md:col-span-6 lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-6 md:max-h-[94vh] md:overflow-y-auto">
+        <div class="space-y-4">
+          <div class="flex items-center gap-2.5 flex-wrap pr-10">
+            <span id="qvStockBadge" class="px-3 py-1 rounded-full text-xs font-semibold"></span>
+            <span id="qvCode" class="text-xs text-mutedbrown font-mono"></span>
           </div>
-          <h3 id="qvTitle" class="font-serif text-2xl font-semibold text-espresso leading-snug"></h3>
-          <div class="flex items-baseline gap-2.5">
-            <span id="qvPrice" class="text-xl font-bold text-rosedeep"></span>
-            <span id="qvOrigPrice" class="text-sm text-mutedbrown line-through"></span>
+
+          <h3 id="qvTitle" class="font-serif text-2xl sm:text-3xl font-semibold text-espresso leading-snug"></h3>
+
+          <div class="flex items-baseline gap-3">
+            <span id="qvPrice" class="text-2xl sm:text-[26px] font-bold text-rosedeep"></span>
+            <span id="qvOrigPrice" class="text-sm sm:text-base text-mutedbrown line-through"></span>
           </div>
-          <p id="qvDesc" class="text-xs sm:text-sm text-mutedbrown leading-relaxed"></p>
-          <p id="qvMaterial" class="text-xs text-espresso/75 bg-soft rounded-xl px-3 py-2"></p>
+
+          <p id="qvDesc" class="text-sm sm:text-[15px] text-mutedbrown leading-relaxed whitespace-pre-line"></p>
+          <p id="qvMaterial" class="text-xs sm:text-sm text-espresso/80 bg-soft rounded-xl px-3.5 py-2.5"></p>
 
           <div class="pt-1">
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-semibold text-espresso">Chọn size (35 – 39)</span>
-              <a href="#bang-size" id="qvSizeGuideLink" class="text-[11px] text-rosedeep underline">Xem bảng tính size</a>
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="text-sm font-semibold text-espresso">Chọn size (35 – 39)</span>
+              <button type="button" id="qvSizeGuideBtn" class="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-rosedeep hover:text-espresso underline underline-offset-2 transition-colors">
+                <span>📏 Xem bảng tính size</span>
+              </button>
             </div>
-            <div id="qvSizeOptions" class="flex flex-wrap gap-2"></div>
+            <div id="qvSizeOptions" class="flex flex-wrap gap-2.5"></div>
           </div>
 
-          <div class="flex items-center gap-3 pt-1">
-            <span class="text-xs font-semibold text-espresso">Số lượng</span>
+          <div class="flex items-center gap-4 pt-1">
+            <span class="text-sm font-semibold text-espresso">Số lượng</span>
             <div class="inline-flex items-center rounded-full border border-line bg-cream">
-              <button type="button" id="qvQtyMinus" class="w-8 h-8 text-sm font-bold hover:text-rosedeep">−</button>
-              <span id="qvQtyVal" class="w-8 text-center text-sm font-semibold">1</span>
-              <button type="button" id="qvQtyPlus" class="w-8 h-8 text-sm font-bold hover:text-rosedeep">+</button>
+              <button type="button" id="qvQtyMinus" class="w-10 h-10 text-base font-bold hover:text-rosedeep">−</button>
+              <span id="qvQtyVal" class="w-10 text-center text-sm font-semibold">1</span>
+              <button type="button" id="qvQtyPlus" class="w-10 h-10 text-base font-bold hover:text-rosedeep">+</button>
             </div>
           </div>
         </div>
 
-        <div class="space-y-3">
-          <div class="text-[11px] text-mutedbrown bg-blush/50 border border-pink-200/70 rounded-xl px-3 py-2 leading-relaxed">
+        <div class="space-y-3.5 pt-2">
+          <div class="text-xs text-mutedbrown bg-blush/55 border border-pink-200/70 rounded-2xl px-4 py-3 leading-relaxed">
             🎀 Cọc trước <strong>50.000₫</strong> giữ hàng • Đổi size trong vòng <strong>1 ngày</strong> • Vui lòng <strong>quay video mở hàng</strong>.
           </div>
-          <button id="qvAddToCartBtn" class="w-full py-3.5 rounded-full bg-espresso text-cream text-sm font-semibold hover:bg-rosedeep transition-colors disabled:bg-stone-300 disabled:cursor-not-allowed">
+          <button id="qvAddToCartBtn" class="w-full py-4 rounded-full bg-espresso text-cream text-sm sm:text-base font-semibold hover:bg-rosedeep transition-colors disabled:bg-stone-300 disabled:cursor-not-allowed shadow-sm">
             Thêm vào giỏ hàng
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Standalone Size Guide & Calculator Modal (Opens ON TOP of Quick View) -->
+  <div id="sizeGuideModal" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-6 bg-espresso/60 backdrop-blur-sm">
+    <div class="bg-white rounded-[28px] max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-line relative">
+      <div class="sticky top-0 z-10 bg-white/95 backdrop-blur px-6 py-4 border-b border-line flex items-center justify-between gap-3">
+        <div>
+          <h3 class="font-serif text-xl sm:text-2xl font-semibold text-espresso">📏 Bảng tính size giày bệt (35 – 39)</h3>
+          <p class="text-xs text-mutedbrown mt-0.5">Đóng cửa sổ này (✕) để quay lại ngay sản phẩm bạn đang xem.</p>
+        </div>
+        <button type="button" id="closeSizeGuideModalBtn" aria-label="Đóng bảng size" class="w-9 h-9 shrink-0 rounded-full bg-soft hover:bg-blush text-espresso flex items-center justify-center transition-colors">✕</button>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-6">
+        <!-- Interactive Calculator inside Modal -->
+        <div class="grid sm:grid-cols-12 gap-4 items-center bg-cream rounded-2xl border border-line p-4 sm:p-5">
+          <div class="sm:col-span-7 space-y-4">
+            <div>
+              <label for="mFootLengthInput" class="flex items-center justify-between text-xs sm:text-sm font-semibold text-espresso mb-1.5">
+                <span>Chiều dài bàn chân (cm)</span>
+                <span id="mFootLengthDisplay" class="text-rosedeep">23.5 cm</span>
+              </label>
+              <input id="mFootLengthRange" type="range" min="21.5" max="25.5" step="0.1" value="23.5" class="w-full accent-[#B95E7C]" />
+              <div class="mt-2 flex items-center gap-2">
+                <input id="mFootLengthInput" type="number" min="21" max="26" step="0.1" value="23.5" class="w-24 px-3 py-1.5 rounded-xl border border-line bg-white text-sm font-medium focus:outline-none focus:border-rosedeep" />
+                <span class="text-xs text-mutedbrown">cm (đo gót → đầu ngón dài nhất)</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="text-xs sm:text-sm font-semibold text-espresso mb-1.5">Dáng bàn chân</div>
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" data-m-shape="thon" class="m-shape-btn px-2.5 py-2 rounded-xl border border-line bg-white text-xs font-medium text-espresso hover:border-rosedeep transition-all">Chân thon</button>
+                <button type="button" data-m-shape="vua" class="m-shape-btn active px-2.5 py-2 rounded-xl border border-rosedeep bg-blush/60 text-xs font-semibold text-espresso transition-all">Bình thường</button>
+                <button type="button" data-m-shape="be" class="m-shape-btn px-2.5 py-2 rounded-xl border border-line bg-white text-xs font-medium text-espresso hover:border-rosedeep transition-all">Chân bè / đầy</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="sm:col-span-5 rounded-2xl bg-white border border-line p-4 text-center space-y-2">
+            <div class="text-[11px] uppercase tracking-wider text-mutedbrown">Size gợi ý</div>
+            <div id="mRecommendedSize" class="font-serif text-3xl sm:text-4xl font-bold text-rosedeep">Size 37</div>
+            <p id="mRecommendedNote" class="text-[11px] sm:text-xs text-mutedbrown leading-relaxed"></p>
+            <button type="button" id="mApplySizeBtn" class="hidden w-full mt-2 py-2.5 px-3 rounded-full bg-espresso text-cream text-xs font-semibold hover:bg-rosedeep transition-colors">
+              Chọn ngay Size 37
+            </button>
+          </div>
+        </div>
+
+        <!-- Size Table inside Modal -->
+        <div class="rounded-2xl border border-line overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm text-left">
+              <thead class="bg-soft">
+                <tr class="border-b border-line text-[11px] sm:text-xs text-mutedbrown uppercase tracking-wider">
+                  <th class="py-3 px-4">Size</th>
+                  <th class="py-3 px-4">Chiều dài chân (cm)</th>
+                  <th class="py-3 px-4">Gợi ý chọn size</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-line/70 bg-white">
+                <tr data-m-row-size="35" class="m-size-row transition-colors">
+                  <td class="py-3 px-4 font-bold text-espresso">35</td>
+                  <td class="py-3 px-4">22.0 – 22.4 cm</td>
+                  <td class="py-3 px-4 text-mutedbrown">Chân bè hoặc mu cao cân nhắc lên 36</td>
+                </tr>
+                <tr data-m-row-size="36" class="m-size-row transition-colors">
+                  <td class="py-3 px-4 font-bold text-espresso">36</td>
+                  <td class="py-3 px-4">22.5 – 22.9 cm</td>
+                  <td class="py-3 px-4 text-mutedbrown">Vừa chuẩn phom, êm chân</td>
+                </tr>
+                <tr data-m-row-size="37" class="m-size-row transition-colors">
+                  <td class="py-3 px-4 font-bold text-espresso">37</td>
+                  <td class="py-3 px-4">23.0 – 23.5 cm</td>
+                  <td class="py-3 px-4 text-mutedbrown">Size phổ biến nhất</td>
+                </tr>
+                <tr data-m-row-size="38" class="m-size-row transition-colors">
+                  <td class="py-3 px-4 font-bold text-espresso">38</td>
+                  <td class="py-3 px-4">23.6 – 24.0 cm</td>
+                  <td class="py-3 px-4 text-mutedbrown">Chân bè sát 24.1cm nên tăng lên 39</td>
+                </tr>
+                <tr data-m-row-size="39" class="m-size-row transition-colors">
+                  <td class="py-3 px-4 font-bold text-espresso">39</td>
+                  <td class="py-3 px-4">24.1 – 24.6 cm</td>
+                  <td class="py-3 px-4 text-mutedbrown">Chân lớn hơn inbox shop tư vấn thêm</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+          <p class="text-xs text-mutedbrown">💡 Mẹo: Đo chân vào buổi chiều tối và lấy số đo bàn chân lớn hơn nếu 2 chân lệch nhẹ.</p>
+          <button type="button" id="backToProductBtn" class="shrink-0 px-5 py-2.5 rounded-full border border-espresso/25 text-xs font-semibold text-espresso hover:bg-soft transition-colors">
+            ← Quay lại sản phẩm
           </button>
         </div>
       </div>
@@ -762,7 +875,6 @@
       firebaseConfig,
       SHOP_INFO,
       ALL_SIZES,
-      PRODUCT_TAGS,
       COUPONS,
       DEFAULT_PRODUCTS,
       formatVND,
@@ -772,11 +884,10 @@
       buildOrderMessage
     } from "./firebase-config.js";
 
-    // Initialize Firebase
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
 
-    // Sync contact URLs from config
+    // Sync contact URLs
     ["ctaInstagram", "footInstagram", "floatIG", "successIGLink"].forEach((id) => {
       const el = document.getElementById(id);
       if (el) el.href = SHOP_INFO.instagramUrl;
@@ -798,12 +909,35 @@
     let cart = JSON.parse(localStorage.getItem("mira_cart_v2") || "[]");
     let wishlist = JSON.parse(localStorage.getItem("mira_wishlist_v2") || "[]");
     let appliedCoupon = null;
+
+    // Quick View State
     let qvProduct = null;
     let qvSelectedSize = null;
     let qvQty = 1;
+    let qvImages = [];
+    let qvImgIndex = 0;
+
+    // Size Calc State (shared shape logic)
+    let selectedShape = "vua";
+    let modalSelectedShape = "vua";
+    let modalRecommendedSizeVal = "37";
+
     let lastCreatedOrderText = "";
 
-    // Toast helper
+    const OVERLAY_IDS = [
+      "quickViewModal",
+      "sizeGuideModal",
+      "policyModal",
+      "orderSuccessModal",
+      "cartDrawer",
+      "wishlistDrawer"
+    ];
+
+    function syncBodyScrollLock() {
+      const anyOpen = OVERLAY_IDS.some((id) => !document.getElementById(id).classList.contains("hidden"));
+      document.body.classList.toggle("overflow-hidden", anyOpen);
+    }
+
     let toastTimer;
     function showToast(msg) {
       const toast = document.getElementById("toast");
@@ -827,7 +961,7 @@
       renderWishlistDrawer();
     }
 
-    // Load live products from Firestore (falls back gracefully to DEFAULT_PRODUCTS if empty)
+    // Load live products from Firestore
     onSnapshot(
       collection(db, "products"),
       (snapshot) => {
@@ -958,7 +1092,33 @@
       }).join("");
     }
 
-    // Quick View Modal
+    // Quick View Image Carousel
+    function setQuickViewImage(index) {
+      if (!qvImages.length) return;
+      qvImgIndex = (index + qvImages.length) % qvImages.length;
+      document.getElementById("qvMainImg").src = qvImages[qvImgIndex];
+
+      const hasMultiple = qvImages.length > 1;
+      document.getElementById("qvPrevImgBtn").classList.toggle("hidden", !hasMultiple);
+      document.getElementById("qvNextImgBtn").classList.toggle("hidden", !hasMultiple);
+
+      const counter = document.getElementById("qvImgCounter");
+      counter.classList.toggle("hidden", !hasMultiple);
+      counter.textContent = `${qvImgIndex + 1} / ${qvImages.length}`;
+
+      document.querySelectorAll("[data-thumb-idx]").forEach((btn) => {
+        const isActive = Number(btn.dataset.thumbIdx) === qvImgIndex;
+        btn.classList.toggle("border-rosedeep", isActive);
+        btn.classList.toggle("ring-2", isActive);
+        btn.classList.toggle("ring-rosedeep/30", isActive);
+        btn.classList.toggle("border-transparent", !isActive);
+        btn.classList.toggle("opacity-75", !isActive);
+        if (isActive) {
+          btn.scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" });
+        }
+      });
+    }
+
     function openQuickView(id) {
       const p = products.find((x) => x.id === id);
       if (!p) return;
@@ -967,22 +1127,28 @@
       const availableSizes = (p.inStock !== false && Array.isArray(p.sizes)) ? p.sizes : [];
       qvSelectedSize = availableSizes[0] || null;
 
-      const imgs = [safeUrl(p.image), ...((p.gallery || []).map(safeUrl))].filter(Boolean);
-      document.getElementById("qvMainImg").src = imgs[0] || "";
+      qvImages = [safeUrl(p.image), ...((p.gallery || []).map(safeUrl))].filter(Boolean);
+      qvImgIndex = 0;
+
       document.getElementById("qvMainImg").alt = p.name || "";
-      document.getElementById("qvThumbs").innerHTML = imgs.length > 1
-        ? imgs.map((src, i) => `<button type="button" data-thumb-src="${src}" class="w-14 h-16 shrink-0 rounded-lg overflow-hidden border-2 ${i === 0 ? "border-rosedeep" : "border-transparent"}"><img src="${src}" class="w-full h-full object-cover"/></button>`).join("")
+      document.getElementById("qvThumbs").innerHTML = qvImages.length > 1
+        ? qvImages.map((src, i) => `
+            <button type="button" data-thumb-idx="${i}" class="w-16 h-20 sm:w-[74px] sm:h-[90px] shrink-0 rounded-xl overflow-hidden border-2 transition-all bg-white">
+              <img src="${src}" alt="Ảnh ${i + 1}" class="w-full h-full object-cover" />
+            </button>
+          `).join("")
         : "";
+      setQuickViewImage(0);
 
       const badge = document.getElementById("qvStockBadge");
       if (!availableSizes.length) {
-        badge.className = "px-2.5 py-1 rounded-full text-[11px] font-semibold bg-stone-200 text-stone-600";
+        badge.className = "px-3 py-1 rounded-full text-xs font-semibold bg-stone-200 text-stone-600";
         badge.textContent = "Tạm hết hàng";
       } else if (p.stockType === "order") {
-        badge.className = "px-2.5 py-1 rounded-full text-[11px] font-semibold bg-blush text-espresso border border-pink-200";
+        badge.className = "px-3 py-1 rounded-full text-xs font-semibold bg-blush text-espresso border border-pink-200";
         badge.textContent = "Order 10–15 ngày";
       } else {
-        badge.className = "px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-600 text-white";
+        badge.className = "px-3 py-1 rounded-full text-xs font-semibold bg-emerald-600 text-white";
         badge.textContent = "Hàng sẵn giao nhanh";
       }
 
@@ -992,6 +1158,7 @@
       const orig = Number(p.originalPrice) || 0;
       document.getElementById("qvOrigPrice").textContent = orig > Number(p.price) ? formatVND(orig) : "";
       document.getElementById("qvDesc").textContent = p.description || "Giày bệt êm chân phong cách Coquette nhẹ nhàng từ Mira.shoes.";
+
       const matEl = document.getElementById("qvMaterial");
       if (p.material) {
         matEl.textContent = `Chất liệu: ${p.material}`;
@@ -1008,7 +1175,7 @@
       addBtn.textContent = availableSizes.length ? "Thêm vào giỏ hàng" : "Tạm hết hàng";
 
       document.getElementById("quickViewModal").classList.remove("hidden");
-      document.body.classList.add("overflow-hidden");
+      syncBodyScrollLock();
     }
 
     function renderQvSizes(availableSizes) {
@@ -1017,11 +1184,11 @@
         const ok = availableSizes.includes(s);
         const active = qvSelectedSize === s;
         return `
-          <button type="button" data-pick-size="${s}" ${!ok ? "disabled" : ""} class="min-w-[46px] h-10 px-3 rounded-xl border text-sm font-semibold transition-all ${
+          <button type="button" data-pick-size="${s}" ${!ok ? "disabled" : ""} class="min-w-[52px] h-11 px-3.5 rounded-xl border text-sm font-semibold transition-all ${
             !ok
               ? "border-line bg-stone-50 text-stone-300 line-through cursor-not-allowed"
               : active
-                ? "border-espresso bg-espresso text-cream"
+                ? "border-espresso bg-espresso text-cream shadow-sm"
                 : "border-line bg-white text-espresso hover:border-rosedeep"
           }">${s}</button>
         `;
@@ -1030,7 +1197,101 @@
 
     function closeQuickView() {
       document.getElementById("quickViewModal").classList.add("hidden");
-      document.body.classList.remove("overflow-hidden");
+      syncBodyScrollLock();
+    }
+
+    // Standalone Size Guide Modal (keeps Quick View open underneath)
+    function computeSizeRecommendation(len, shape) {
+      let effective = len;
+      if (shape === "be") effective += 0.35;
+      if (shape === "thon") effective -= 0.15;
+
+      let rec = "37";
+      let note = "Vừa vặn thoải mái. Phom giày bệt Mira ôm nhẹ theo dáng chân.";
+      if (effective < 22.0) {
+        rec = "35";
+        note = "Chân nhỏ hơn chuẩn 35 một chút, nàng có thể lót thêm miếng đệm gót để đi ôm hơn.";
+      } else if (effective < 22.5) {
+        rec = "35";
+        note = "Vừa chuẩn size 35 của Mira.shop.";
+      } else if (effective < 23.0) {
+        rec = "36";
+        note = "Vừa chuẩn size 36, đi êm và giữ phom mũi tròn xinh xắn.";
+      } else if (effective < 23.6) {
+        rec = "37";
+        note = "Size 37 — size phổ biến nhất của giày bệt nhà Mira.";
+      } else if (effective < 24.1) {
+        rec = "38";
+        note = "Vừa chuẩn size 38. Nếu thường mang tất mỏng nàng vẫn thoải mái.";
+      } else if (effective <= 24.7) {
+        rec = "39";
+        note = "Size 39 — size lớn nhất hiện có tại shop.";
+      } else {
+        rec = "39+";
+        note = "Chiều dài chân vượt bảng 35–39, nàng inbox shop @mira.ashoes để được tư vấn mẫu phom rộng nhé.";
+      }
+      if (shape === "be") note += " (Đã cộng nhẹ 0.35cm cho dáng chân bè / đầy).";
+      return { rec, note };
+    }
+
+    function updateSizeCalc() {
+      const len = parseFloat(document.getElementById("footLengthInput").value) || 23.5;
+      document.getElementById("footLengthDisplay").textContent = `${len.toFixed(1)} cm`;
+      document.getElementById("footLengthRange").value = Math.min(25.5, Math.max(21.5, len));
+      const { rec, note } = computeSizeRecommendation(len, selectedShape);
+
+      document.getElementById("recommendedSize").textContent = rec === "39+" ? "Inbox tư vấn" : `Size ${rec}`;
+      document.getElementById("recommendedNote").textContent = note;
+      document.querySelectorAll(".size-row").forEach((tr) => {
+        tr.classList.toggle("bg-blush/55", tr.dataset.rowSize === rec);
+      });
+    }
+
+    function updateModalSizeCalc() {
+      const len = parseFloat(document.getElementById("mFootLengthInput").value) || 23.5;
+      document.getElementById("mFootLengthDisplay").textContent = `${len.toFixed(1)} cm`;
+      document.getElementById("mFootLengthRange").value = Math.min(25.5, Math.max(21.5, len));
+      const { rec, note } = computeSizeRecommendation(len, modalSelectedShape);
+      modalRecommendedSizeVal = rec;
+
+      document.getElementById("mRecommendedSize").textContent = rec === "39+" ? "Inbox tư vấn" : `Size ${rec}`;
+      document.getElementById("mRecommendedNote").textContent = note;
+      document.querySelectorAll(".m-size-row").forEach((tr) => {
+        tr.classList.toggle("bg-blush/55", tr.dataset.mRowSize === rec);
+      });
+
+      const applyBtn = document.getElementById("mApplySizeBtn");
+      const canApply =
+        qvProduct &&
+        qvProduct.inStock !== false &&
+        Array.isArray(qvProduct.sizes) &&
+        qvProduct.sizes.includes(rec);
+      if (canApply) {
+        applyBtn.textContent = `Chọn ngay Size ${rec} cho đôi này`;
+        applyBtn.classList.remove("hidden");
+      } else {
+        applyBtn.classList.add("hidden");
+      }
+    }
+
+    function openSizeGuideModal() {
+      // Sync current on-page calculator value into modal
+      document.getElementById("mFootLengthInput").value = document.getElementById("footLengthInput").value;
+      modalSelectedShape = selectedShape;
+      document.querySelectorAll(".m-shape-btn").forEach((b) => {
+        const active = b.dataset.mShape === modalSelectedShape;
+        b.className = active
+          ? "m-shape-btn active px-2.5 py-2 rounded-xl border border-rosedeep bg-blush/60 text-xs font-semibold text-espresso transition-all"
+          : "m-shape-btn px-2.5 py-2 rounded-xl border border-line bg-white text-xs font-medium text-espresso hover:border-rosedeep transition-all";
+      });
+      updateModalSizeCalc();
+      document.getElementById("sizeGuideModal").classList.remove("hidden");
+      syncBodyScrollLock();
+    }
+
+    function closeSizeGuideModal() {
+      document.getElementById("sizeGuideModal").classList.add("hidden");
+      syncBodyScrollLock();
     }
 
     // Wishlist
@@ -1110,7 +1371,6 @@
       const ctrlEl = document.getElementById("cartControls");
       const { subtotal, discount, shippingFee, total, depositRequired, codRemaining } = calcTotals();
 
-      // Free shipping bar
       const pct = Math.min(100, Math.round((subtotal / SHOP_INFO.freeShipMin) * 100));
       document.getElementById("freeshipBar").style.width = `${pct}%`;
       const fsText = document.getElementById("freeshipText");
@@ -1198,7 +1458,6 @@
       document.getElementById("copyOrderChatBtn").disabled = !checked;
     }
 
-    // Build Order Payload
     function buildCurrentOrderPayload(orderCode) {
       const totals = calcTotals();
       return {
@@ -1215,7 +1474,6 @@
           quantity: Number(it.quantity) || 1,
           price: Number(it.price) || 0,
           stockType: it.stockType || "san",
-          // Chỉ lưu URL http/https để giữ dung lượng đơn hàng Firestore siêu nhẹ
           image: it.image && String(it.image).startsWith("http") ? it.image : ""
         })),
         couponCode: appliedCoupon || "",
@@ -1232,65 +1490,9 @@
       };
     }
 
-    // Shoe Size Calculator Logic
-    let selectedShape = "vua";
-    function updateSizeCalc() {
-      const len = parseFloat(document.getElementById("footLengthInput").value) || 23.5;
-      document.getElementById("footLengthDisplay").textContent = `${len.toFixed(1)} cm`;
-      document.getElementById("footLengthRange").value = Math.min(25.5, Math.max(21.5, len));
-
-      let effective = len;
-      if (selectedShape === "be") effective += 0.35;
-      if (selectedShape === "thon") effective -= 0.15;
-
-      let rec = "37";
-      let note = "Vừa vặn thoải mái. Phom giày bệt Mira ôm nhẹ theo dáng chân.";
-      if (effective < 22.0) {
-        rec = "35";
-        note = "Chân nhỏ hơn chuẩn 35 một chút, nàng có thể lót thêm miếng đệm gót để đi ôm hơn.";
-      } else if (effective < 22.5) {
-        rec = "35";
-        note = "Vừa chuẩn size 35 của Mira.shop.";
-      } else if (effective < 23.0) {
-        rec = "36";
-        note = "Vừa chuẩn size 36, đi êm và giữ phom mũi tròn xinh xắn.";
-      } else if (effective < 23.6) {
-        rec = "37";
-        note = "Size 37 — size phổ biến nhất của giày bệt nhà Mira.";
-      } else if (effective < 24.1) {
-        rec = "38";
-        note = "Vừa chuẩn size 38. Nếu thường mang tất mỏng nàng vẫn thoải mái.";
-      } else if (effective <= 24.7) {
-        rec = "39";
-        note = "Size 39 — size lớn nhất hiện có tại shop.";
-      } else {
-        rec = "39+";
-        note = "Chiều dài chân vượt bảng 35–39, nàng inbox shop @mira.ashoes để được tư vấn mẫu phom rộng nhé.";
-      }
-      if (selectedShape === "be") note += " (Đã cộng nhẹ 0.35cm cho dáng chân bè / đầy).";
-
-      document.getElementById("recommendedSize").textContent = rec === "39+" ? "Inbox tư vấn" : `Size ${rec}`;
-      document.getElementById("recommendedNote").textContent = note;
-
-      document.querySelectorAll(".size-row").forEach((tr) => {
-        if (tr.dataset.rowSize === rec) {
-          tr.classList.add("bg-blush/55");
-        } else {
-          tr.classList.remove("bg-blush/55");
-        }
-      });
-    }
-
-    // Drawer Helpers
     function toggleDrawer(id, open) {
-      const el = document.getElementById(id);
-      if (open) {
-        el.classList.remove("hidden");
-        document.body.classList.add("overflow-hidden");
-      } else {
-        el.classList.add("hidden");
-        document.body.classList.remove("overflow-hidden");
-      }
+      document.getElementById(id).classList.toggle("hidden", !open);
+      syncBodyScrollLock();
     }
 
     // Delegated Click Events
@@ -1320,11 +1522,9 @@
         return;
       }
 
-      const thumbBtn = e.target.closest("[data-thumb-src]");
+      const thumbBtn = e.target.closest("[data-thumb-idx]");
       if (thumbBtn) {
-        document.getElementById("qvMainImg").src = thumbBtn.dataset.thumbSrc;
-        document.querySelectorAll("[data-thumb-src]").forEach((b) => b.classList.remove("border-rosedeep"));
-        thumbBtn.classList.add("border-rosedeep");
+        setQuickViewImage(Number(thumbBtn.dataset.thumbIdx));
         return;
       }
 
@@ -1343,6 +1543,17 @@
         });
         shapeBtn.className = "shape-btn active px-3 py-2.5 rounded-xl border border-rosedeep bg-blush/60 text-xs font-semibold text-espresso transition-all";
         updateSizeCalc();
+        return;
+      }
+
+      const mShapeBtn = e.target.closest(".m-shape-btn");
+      if (mShapeBtn) {
+        modalSelectedShape = mShapeBtn.dataset.mShape;
+        document.querySelectorAll(".m-shape-btn").forEach((b) => {
+          b.className = "m-shape-btn px-2.5 py-2 rounded-xl border border-line bg-white text-xs font-medium text-espresso hover:border-rosedeep transition-all";
+        });
+        mShapeBtn.className = "m-shape-btn active px-2.5 py-2 rounded-xl border border-rosedeep bg-blush/60 text-xs font-semibold text-espresso transition-all";
+        updateModalSizeCalc();
         return;
       }
 
@@ -1373,8 +1584,70 @@
         cart.splice(Number(cRemove.dataset.cartRemove), 1);
         saveCart();
         showToast("Đã xóa sản phẩm khỏi giỏ");
-        return;
       }
+    });
+
+    // Quick View Carousel Arrows & Touch Swipe
+    document.getElementById("qvPrevImgBtn").addEventListener("click", () => setQuickViewImage(qvImgIndex - 1));
+    document.getElementById("qvNextImgBtn").addEventListener("click", () => setQuickViewImage(qvImgIndex + 1));
+
+    let touchStartX = 0;
+    const qvStage = document.getElementById("qvImgStage");
+    qvStage.addEventListener("touchstart", (e) => {
+      touchStartX = e.changedTouches[0]?.clientX || 0;
+    }, { passive: true });
+    qvStage.addEventListener("touchend", (e) => {
+      if (qvImages.length <= 1) return;
+      const diff = (e.changedTouches[0]?.clientX || 0) - touchStartX;
+      if (Math.abs(diff) > 40) {
+        setQuickViewImage(qvImgIndex + (diff < 0 ? 1 : -1));
+      }
+    }, { passive: true });
+
+    // Keyboard Navigation (Arrows & Esc)
+    document.addEventListener("keydown", (e) => {
+      const sizeOpen = !document.getElementById("sizeGuideModal").classList.contains("hidden");
+      const qvOpen = !document.getElementById("quickViewModal").classList.contains("hidden");
+
+      if (e.key === "Escape") {
+        if (sizeOpen) { closeSizeGuideModal(); return; }
+        if (!document.getElementById("policyModal").classList.contains("hidden")) {
+          document.getElementById("policyModal").classList.add("hidden");
+          syncBodyScrollLock();
+          return;
+        }
+        if (!document.getElementById("orderSuccessModal").classList.contains("hidden")) {
+          document.getElementById("orderSuccessModal").classList.add("hidden");
+          syncBodyScrollLock();
+          return;
+        }
+        if (qvOpen) { closeQuickView(); return; }
+      }
+
+      if (qvOpen && !sizeOpen && qvImages.length > 1) {
+        if (e.key === "ArrowLeft") setQuickViewImage(qvImgIndex - 1);
+        if (e.key === "ArrowRight") setQuickViewImage(qvImgIndex + 1);
+      }
+    });
+
+    // Size Guide Modal Bindings
+    document.getElementById("qvSizeGuideBtn").addEventListener("click", openSizeGuideModal);
+    document.getElementById("closeSizeGuideModalBtn").addEventListener("click", closeSizeGuideModal);
+    document.getElementById("backToProductBtn").addEventListener("click", closeSizeGuideModal);
+    document.getElementById("sizeGuideModal").addEventListener("click", (e) => {
+      if (e.target.id === "sizeGuideModal") closeSizeGuideModal();
+    });
+    document.getElementById("mFootLengthRange").addEventListener("input", (e) => {
+      document.getElementById("mFootLengthInput").value = e.target.value;
+      updateModalSizeCalc();
+    });
+    document.getElementById("mFootLengthInput").addEventListener("input", updateModalSizeCalc);
+    document.getElementById("mApplySizeBtn").addEventListener("click", () => {
+      if (!qvProduct || !qvProduct.sizes?.includes(modalRecommendedSizeVal)) return;
+      qvSelectedSize = modalRecommendedSizeVal;
+      renderQvSizes(qvProduct.sizes || []);
+      closeSizeGuideModal();
+      showToast(`Đã chọn Size ${qvSelectedSize} cho sản phẩm 🎀`);
     });
 
     // Direct Bindings
@@ -1414,7 +1687,6 @@
     document.getElementById("wishlistBackdrop").addEventListener("click", () => toggleDrawer("wishlistDrawer", false));
 
     document.getElementById("closeQuickViewBtn").addEventListener("click", closeQuickView);
-    document.getElementById("qvSizeGuideLink").addEventListener("click", closeQuickView);
     document.getElementById("quickViewModal").addEventListener("click", (e) => {
       if (e.target.id === "quickViewModal") closeQuickView();
     });
@@ -1458,14 +1730,17 @@
     document.getElementById("policyAcceptCheckbox").addEventListener("change", syncPolicyCheckboxUI);
     document.getElementById("openPolicyModalLink").addEventListener("click", () => {
       document.getElementById("policyModal").classList.remove("hidden");
+      syncBodyScrollLock();
     });
     document.getElementById("closePolicyModalBtn").addEventListener("click", () => {
       document.getElementById("policyModal").classList.add("hidden");
+      syncBodyScrollLock();
     });
     document.getElementById("agreePolicyModalBtn").addEventListener("click", () => {
       document.getElementById("policyAcceptCheckbox").checked = true;
       syncPolicyCheckboxUI();
       document.getElementById("policyModal").classList.add("hidden");
+      syncBodyScrollLock();
     });
 
     // Copy Order for Chat
@@ -1532,6 +1807,7 @@
 
         toggleDrawer("cartDrawer", false);
         document.getElementById("orderSuccessModal").classList.remove("hidden");
+        syncBodyScrollLock();
       } catch (err) {
         console.error(err);
         errBox.textContent = "Không gửi được đơn lúc này. Nàng thử bấm “Sao chép đơn & Gửi qua Messenger / IG” hoặc kiểm tra kết nối mạng nhé.";
@@ -1552,9 +1828,10 @@
     });
     document.getElementById("closeSuccessModalBtn").addEventListener("click", () => {
       document.getElementById("orderSuccessModal").classList.add("hidden");
+      syncBodyScrollLock();
     });
 
-    // Size Calculator Events
+    // On-page Size Calculator Events
     document.getElementById("footLengthRange").addEventListener("input", (e) => {
       document.getElementById("footLengthInput").value = e.target.value;
       updateSizeCalc();
