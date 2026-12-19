@@ -7,7 +7,7 @@
   <meta name="description" content="Mira.shoes (Mira.shop) — Chuyên giày bệt nữ xinh xắn tại Hà Nội. Hàng sẵn & Order 10–15 ngày, size 35–39, ảnh tự chụp 100%, ship COD toàn quốc." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -15,21 +15,21 @@
         extend: {
           colors: {
             cream: "#FDF9F6",
-            soft: "#F7EFEA",
+            soft: "#F6EFEA",
             blush: "#F8E8EE",
             rosebrand: "#D4829C",
             rosedeep: "#B95E7C",
-            espresso: "#2C2122",
-            mutedbrown: "#7A6A6B",
-            line: "#ECE0DB"
+            espresso: "#261D1E",
+            mutedbrown: "#766768",
+            line: "#EAE0DA"
           },
           fontFamily: {
             serif: ['"Playfair Display"', "Georgia", "serif"],
             sans: ['"Be Vietnam Pro"', "system-ui", "sans-serif"]
           },
           boxShadow: {
-            soft: "0 12px 32px -12px rgba(44, 33, 34, 0.10)",
-            card: "0 6px 24px -10px rgba(185, 94, 124, 0.14)"
+            soft: "0 20px 50px -24px rgba(38, 29, 30, 0.16)",
+            card: "0 8px 24px -14px rgba(38, 29, 30, 0.10)"
           }
         }
       }
@@ -37,7 +37,7 @@
   </script>
   <style>
     html { scroll-behavior: smooth; }
-    body { background: #FDF9F6; color: #2C2122; font-family: "Be Vietnam Pro", system-ui, sans-serif; }
+    body { background: #FDF9F6; color: #261D1E; font-family: "Be Vietnam Pro", system-ui, sans-serif; }
     @keyframes marquee {
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
@@ -45,47 +45,52 @@
     .marquee-track {
       display: flex;
       width: max-content;
-      animation: marquee 28s linear infinite;
+      animation: marquee 30s linear infinite;
     }
     .marquee-track:hover { animation-play-state: paused; }
     .drawer-backdrop { transition: opacity 0.25s ease; }
     .drawer-panel { transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    .product-img { transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+    .product-img { transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
     .product-card:hover .product-img { transform: scale(1.045); }
+    @keyframes heroFade {
+      from { opacity: 0.45; transform: scale(1.015); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .hero-img-fade { animation: heroFade 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
   </style>
 </head>
 <body class="antialiased selection:bg-blush selection:text-espresso">
 
   <!-- Announcement Marquee -->
-  <div class="bg-espresso text-cream text-[11px] sm:text-xs py-2 overflow-hidden tracking-wide">
+  <div class="bg-espresso text-cream/95 text-[11px] py-2 overflow-hidden tracking-[0.06em]">
     <div class="marquee-track flex items-center gap-8 whitespace-nowrap">
-      <span>🎀 GIÀY BỆT MIRA.SHOES — ẢNH TỰ CHỤP 100%</span>
-      <span>•</span>
-      <span>📦 SHIP COD TOÀN QUỐC — ĐẶT CỌC 50.000₫ GIỮ HÀNG</span>
-      <span>•</span>
-      <span>📏 SIZE TỪ 35 – 39 • ĐỔI SIZE TRONG VÒNG 1 NGÀY</span>
-      <span>•</span>
-      <span>🎁 FREESHIP ĐƠN TỪ 500K • MÃ: MIRA10 / FREESHIP</span>
-      <span>•</span>
-      <span>🎥 QUAY VIDEO MỞ HÀNG ĐỂ ĐƯỢC HỖ TRỢ ĐỔI TRẢ</span>
-      <span>•</span>
-      <span>🎀 GIÀY BỆT MIRA.SHOES — ẢNH TỰ CHỤP 100%</span>
-      <span>•</span>
-      <span>📦 SHIP COD TOÀN QUỐC — ĐẶT CỌC 50.000₫ GIỮ HÀNG</span>
-      <span>•</span>
-      <span>📏 SIZE TỪ 35 – 39 • ĐỔI SIZE TRONG VÒNG 1 NGÀY</span>
-      <span>•</span>
-      <span>🎁 FREESHIP ĐƠN TỪ 500K • MÃ: MIRA10 / FREESHIP</span>
-      <span>•</span>
-      <span>🎥 QUAY VIDEO MỞ HÀNG ĐỂ ĐƯỢC HỖ TRỢ ĐỔI TRẢ</span>
+      <span>GIÀY BỆT MIRA.SHOES — ẢNH TỰ CHỤP 100%</span>
+      <span class="opacity-40">•</span>
+      <span>SHIP COD TOÀN QUỐC — ĐẶT CỌC 50.000₫ GIỮ HÀNG</span>
+      <span class="opacity-40">•</span>
+      <span>SIZE 35 – 39 • ĐỔI SIZE TRONG VÒNG 1 NGÀY</span>
+      <span class="opacity-40">•</span>
+      <span>FREESHIP ĐƠN TỪ 500K • MÃ MIRA10 / FREESHIP</span>
+      <span class="opacity-40">•</span>
+      <span>QUAY VIDEO MỞ HÀNG ĐỂ ĐƯỢC HỖ TRỢ ĐỔI TRẢ</span>
+      <span class="opacity-40">•</span>
+      <span>GIÀY BỆT MIRA.SHOES — ẢNH TỰ CHỤP 100%</span>
+      <span class="opacity-40">•</span>
+      <span>SHIP COD TOÀN QUỐC — ĐẶT CỌC 50.000₫ GIỮ HÀNG</span>
+      <span class="opacity-40">•</span>
+      <span>SIZE 35 – 39 • ĐỔI SIZE TRONG VÒNG 1 NGÀY</span>
+      <span class="opacity-40">•</span>
+      <span>FREESHIP ĐƠN TỪ 500K • MÃ MIRA10 / FREESHIP</span>
+      <span class="opacity-40">•</span>
+      <span>QUAY VIDEO MỞ HÀNG ĐỂ ĐƯỢC HỖ TRỢ ĐỔI TRẢ</span>
     </div>
   </div>
 
   <!-- Sticky Header -->
-  <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-line">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+  <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-line/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[74px] flex items-center justify-between gap-4">
       <!-- Brand Logo -->
       <a href="#top" class="flex items-center gap-3 shrink-0 group">
         <div class="border border-espresso px-2.5 py-1 bg-white relative leading-none transition-transform group-hover:scale-[1.02]">
@@ -93,36 +98,36 @@
           <div class="text-[7px] sm:text-[8px] tracking-[0.24em] text-rosedeep uppercase font-semibold text-right -mt-0.5 pl-4 border-t border-line pt-0.5">shoes</div>
         </div>
         <div class="hidden sm:block leading-tight">
-          <div class="text-sm font-semibold text-espresso">Mira.shoes</div>
+          <div class="text-sm font-semibold text-espresso tracking-tight">Mira.shoes</div>
           <div class="text-[11px] text-mutedbrown">Giày bệt • Hà Nội</div>
         </div>
       </a>
 
       <!-- Desktop Nav -->
-      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-mutedbrown">
-        <a href="#san-pham" class="hover:text-rosedeep transition-colors">Bộ sưu tập</a>
-        <a href="#bang-size" class="hover:text-rosedeep transition-colors">Tính size 35–39</a>
-        <a href="#noi-quy" class="hover:text-rosedeep transition-colors">Nội quy đặt hàng</a>
-        <a href="#lien-he" class="hover:text-rosedeep transition-colors">Liên hệ</a>
+      <nav class="hidden md:flex items-center gap-8 text-[13px] font-medium text-mutedbrown tracking-wide">
+        <a href="#san-pham" class="hover:text-espresso transition-colors">Bộ sưu tập</a>
+        <a href="#bang-size" class="hover:text-espresso transition-colors">Tính size 35–39</a>
+        <a href="#noi-quy" class="hover:text-espresso transition-colors">Nội quy đặt hàng</a>
+        <a href="#lien-he" class="hover:text-espresso transition-colors">Liên hệ</a>
       </nav>
 
       <!-- Header Actions -->
       <div class="flex items-center gap-1.5 sm:gap-2">
-        <button id="openSearchBtn" aria-label="Tìm kiếm" class="p-2.5 rounded-full hover:bg-blush/60 text-espresso transition-colors">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+        <button id="openSearchBtn" aria-label="Tìm kiếm" class="p-2.5 rounded-full hover:bg-soft text-espresso transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M17 11a6 6 0 1 1-12 0 6 6 0 0 1 12 0Z"/>
           </svg>
         </button>
 
-        <button id="openWishlistBtn" aria-label="Yêu thích" class="relative p-2.5 rounded-full hover:bg-blush/60 text-espresso transition-colors">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+        <button id="openWishlistBtn" aria-label="Yêu thích" class="relative p-2.5 rounded-full hover:bg-soft text-espresso transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"/>
           </svg>
-          <span id="wishlistBadge" class="hidden absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-rosebrand text-white text-[10px] font-bold flex items-center justify-center">0</span>
+          <span id="wishlistBadge" class="hidden absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-rosedeep text-white text-[10px] font-bold flex items-center justify-center">0</span>
         </button>
 
-        <button id="openCartBtn" class="relative inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-espresso text-cream text-xs sm:text-sm font-medium hover:bg-rosedeep transition-colors shadow-sm">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+        <button id="openCartBtn" class="relative inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-espresso text-cream text-xs sm:text-sm font-medium hover:bg-rosedeep transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007Z"/>
           </svg>
           <span class="hidden sm:inline">Giỏ hàng</span>
@@ -143,107 +148,123 @@
   </header>
 
   <main id="top">
-    <!-- Hero Section -->
-    <section class="relative overflow-hidden">
-      <div class="absolute inset-0 bg-gradient-to-br from-blush/55 via-cream to-soft -z-10"></div>
-      <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-rosebrand/15 blur-3xl -z-10"></div>
-      <div class="absolute -bottom-24 -left-16 w-72 h-72 rounded-full bg-pink-200/30 blur-3xl -z-10"></div>
+    <!-- Minimalist Editorial Hero Section -->
+    <section class="relative overflow-hidden bg-gradient-to-b from-[#FAF3F0] via-cream to-cream">
+      <!-- Ultra-subtle ambient light -->
+      <div class="pointer-events-none absolute -top-40 right-0 w-[480px] h-[480px] rounded-full bg-blush/50 blur-[110px]"></div>
+      <div class="pointer-events-none absolute bottom-0 -left-32 w-[360px] h-[360px] rounded-full bg-[#F3E5DE]/60 blur-[100px]"></div>
 
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 grid lg:grid-cols-12 gap-10 items-center">
-        <div class="lg:col-span-7 space-y-6">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 border border-line text-xs font-medium text-rosedeep shadow-sm">
-            <span>🎀</span>
-            <span>Coquette &amp; Balletcore • Hà Nội</span>
-          </div>
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-12 sm:pt-14 sm:pb-16 lg:pt-16 lg:pb-20">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
 
-          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold text-espresso leading-[1.12] tracking-tight">
-            Nhẹ nhàng từng bước chân,<br />
-            <span class="italic text-rosedeep">xinh yêu chuẩn nàng thơ</span>
-          </h1>
-
-          <p class="text-sm sm:text-base text-mutedbrown max-w-xl leading-relaxed">
-            Chào nàng đến với <strong class="text-espresso">Mira.shoes</strong> — góc nhỏ chuyên những đôi giày bệt nơ tiểu thư, chấm bi và lưới kim tuyến êm chân, dễ phối đồ đi học hay dạo phố. Ảnh tự chụp 100%, ship COD toàn quốc, đủ size <strong class="text-espresso">35 – 39</strong>.
-          </p>
-
-          <div class="flex flex-wrap items-center gap-3 pt-1">
-            <a href="#san-pham" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-espresso text-cream text-sm font-semibold hover:bg-rosedeep transition-all shadow-soft">
-              <span>Khám phá mẫu giày</span>
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/>
-              </svg>
-            </a>
-            <a href="#bang-size" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white border border-line text-espresso text-sm font-semibold hover:border-rosedeep hover:text-rosedeep transition-all">
-              <span>📏 Tính size 35–39</span>
-            </a>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-x-6 gap-y-2 pt-3 text-xs sm:text-sm text-mutedbrown">
-            <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> Hàng sẵn giao nhanh</span>
-            <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-rosebrand"></span> Order 10–15 ngày</span>
-            <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-500"></span> Cọc trước 50K giữ hàng</span>
-          </div>
-        </div>
-
-        <!-- Hero Visual Collage -->
-        <div class="lg:col-span-5">
-          <div class="relative mx-auto max-w-md">
-            <div class="rounded-[28px] overflow-hidden bg-white p-3 shadow-soft border border-line">
-              <div id="heroShowcase" class="aspect-[4/5] rounded-[20px] overflow-hidden bg-soft relative flex items-center justify-center">
-                <div class="text-sm text-mutedbrown">Đang tải mẫu nổi bật...</div>
-              </div>
+          <!-- Left Column: Editorial Copy -->
+          <div class="lg:col-span-7 flex flex-col items-start">
+            <!-- Minimalist Kicker -->
+            <div class="inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-rosedeep mb-5">
+              <span class="w-7 h-px bg-rosedeep/70"></span>
+              <span>Coquette &amp; Balletcore • Hà Nội</span>
             </div>
-            <div class="absolute -bottom-5 -left-3 sm:-left-6 bg-white/95 backdrop-blur rounded-2xl border border-line shadow-soft px-4 py-3 flex items-center gap-3">
-              <div class="w-10 h-10 rounded-full bg-blush flex items-center justify-center text-lg">🎀</div>
+
+            <!-- Clean 2-line Balanced Headline (no orphan word) -->
+            <h1 class="font-serif text-[34px] sm:text-5xl xl:text-[56px] font-semibold text-espresso leading-[1.12] tracking-[-0.015em]">
+              <span class="block">Nhẹ nhàng từng bước,</span>
+              <span class="block italic font-medium text-rosedeep mt-1.5">xinh yêu chuẩn nàng thơ.</span>
+            </h1>
+
+            <!-- Concise Subtitle -->
+            <p class="mt-5 text-sm sm:text-[15px] text-mutedbrown max-w-lg leading-[1.75]">
+              Bộ sưu tập giày bệt nơ tiểu thư, chấm bi và lưới kim tuyến êm chân tại <strong class="font-semibold text-espresso">Mira.shoes</strong> — ảnh tự chụp 100%, dễ phối đi học hay dạo phố, ship COD toàn quốc.
+            </p>
+
+            <!-- Action Buttons -->
+            <div class="mt-8 flex flex-wrap items-center gap-3">
+              <a href="#san-pham" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-espresso text-cream text-sm font-medium tracking-wide hover:bg-rosedeep transition-all duration-300 shadow-soft">
+                <span>Khám phá bộ sưu tập</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/>
+                </svg>
+              </a>
+              <button type="button" id="heroOpenSizeBtn" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white/90 border border-line text-espresso text-sm font-medium hover:border-espresso transition-all duration-300">
+                <span>Bảng tính size 35–39</span>
+              </button>
+            </div>
+
+            <!-- Discreet Copyable Offer Line -->
+            <button type="button" id="heroCopyCouponBtn" class="mt-5 group inline-flex items-center gap-2 text-xs text-mutedbrown hover:text-espresso transition-colors">
+              <span class="w-1.5 h-1.5 rounded-full bg-rosedeep"></span>
+              <span>Ưu đãi đơn mới: nhập mã</span>
+              <span class="px-2 py-0.5 rounded-md bg-white border border-line font-mono text-[11px] font-bold text-espresso tracking-wider group-hover:border-rosedeep group-hover:text-rosedeep transition-colors">MIRA10</span>
+              <span class="text-rosedeep font-medium underline underline-offset-2">Sao chép</span>
+            </button>
+
+            <!-- Editorial Metrics Strip -->
+            <div class="mt-9 pt-6 border-t border-line/90 w-full max-w-lg grid grid-cols-3 gap-4 sm:gap-6">
               <div>
-                <div class="text-xs font-semibold text-espresso">Đổi size trong 1 ngày</div>
-                <div class="text-[11px] text-mutedbrown">Quay video mở hàng khi nhận</div>
+                <div class="font-serif text-xl sm:text-2xl font-semibold text-espresso">100%</div>
+                <div class="text-[11px] sm:text-xs text-mutedbrown mt-0.5">Ảnh thật tự chụp</div>
+              </div>
+              <div>
+                <div class="font-serif text-xl sm:text-2xl font-semibold text-espresso">35 – 39</div>
+                <div class="text-[11px] sm:text-xs text-mutedbrown mt-0.5">Hàng sẵn &amp; Order</div>
+              </div>
+              <div>
+                <div class="font-serif text-xl sm:text-2xl font-semibold text-espresso">50K</div>
+                <div class="text-[11px] sm:text-xs text-mutedbrown mt-0.5">Cọc giữ hàng • COD</div>
               </div>
             </div>
-            <div class="absolute -top-4 -right-2 sm:-right-4 bg-espresso text-cream rounded-2xl px-3.5 py-2 shadow-soft text-center">
-              <div class="text-[10px] uppercase tracking-wider opacity-80">Mã ưu đãi</div>
-              <div class="text-xs font-bold tracking-widest">MIRA10</div>
+          </div>
+
+          <!-- Right Column: Clean Interactive Lookbook Spotlight (Zero Overlap) -->
+          <div class="lg:col-span-5">
+            <div id="heroShowcase" class="mx-auto max-w-[440px] lg:max-w-none bg-white rounded-[28px] p-3 border border-line/90 shadow-soft">
+              <div class="aspect-[4/4.6] rounded-[20px] bg-soft flex items-center justify-center text-sm text-mutedbrown">
+                Đang tải bộ sưu tập...
+              </div>
             </div>
           </div>
+
         </div>
       </div>
     </section>
 
-    <!-- 4 Commitments Strip -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-4 mb-10 relative z-10">
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        <div class="bg-white rounded-2xl border border-line p-4 flex items-start gap-3 shadow-card">
-          <span class="text-xl shrink-0">📏</span>
-          <div>
-            <h3 class="text-xs sm:text-sm font-semibold text-espresso">Size chuẩn 35 – 39</h3>
-            <p class="text-[11px] sm:text-xs text-mutedbrown mt-0.5">Kiểm tra kỹ mẫu, màu &amp; size trước khi chốt</p>
+    <!-- Minimalist 4-Point Service Bar (Seamless, Hairline Divided) -->
+    <section class="border-y border-line/85 bg-white/80 backdrop-blur-sm">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-line/80">
+          <div class="py-4 sm:py-5 pr-4 flex items-center gap-3">
+            <span class="w-9 h-9 rounded-full bg-cream border border-line flex items-center justify-center text-sm shrink-0">📏</span>
+            <div class="min-w-0">
+              <h3 class="text-xs font-semibold text-espresso">Size chuẩn 35 – 39</h3>
+              <p class="text-[11px] text-mutedbrown truncate">Kiểm tra mẫu &amp; size trước chốt</p>
+            </div>
           </div>
-        </div>
-        <div class="bg-white rounded-2xl border border-line p-4 flex items-start gap-3 shadow-card">
-          <span class="text-xl shrink-0">🔐</span>
-          <div>
-            <h3 class="text-xs sm:text-sm font-semibold text-espresso">Cọc trước 50K giữ hàng</h3>
-            <p class="text-[11px] sm:text-xs text-mutedbrown mt-0.5">Áp dụng tất cả đơn, trừ thẳng vào COD</p>
+          <div class="py-4 sm:py-5 lg:px-5 flex items-center gap-3">
+            <span class="w-9 h-9 rounded-full bg-cream border border-line flex items-center justify-center text-sm shrink-0">🔐</span>
+            <div class="min-w-0">
+              <h3 class="text-xs font-semibold text-espresso">Cọc 50K giữ hàng</h3>
+              <p class="text-[11px] text-mutedbrown truncate">Trừ trực tiếp vào tiền COD</p>
+            </div>
           </div>
-        </div>
-        <div class="bg-white rounded-2xl border border-line p-4 flex items-start gap-3 shadow-card">
-          <span class="text-xl shrink-0">🔄</span>
-          <div>
-            <h3 class="text-xs sm:text-sm font-semibold text-espresso">Đổi size trong 1 ngày</h3>
-            <p class="text-[11px] sm:text-xs text-mutedbrown mt-0.5">Còn nguyên vẹn, chưa qua sử dụng</p>
+          <div class="py-4 sm:py-5 pr-4 lg:px-5 flex items-center gap-3">
+            <span class="w-9 h-9 rounded-full bg-cream border border-line flex items-center justify-center text-sm shrink-0">🔄</span>
+            <div class="min-w-0">
+              <h3 class="text-xs font-semibold text-espresso">Đổi size trong 1 ngày</h3>
+              <p class="text-[11px] text-mutedbrown truncate">Nguyên vẹn, chưa qua sử dụng</p>
+            </div>
           </div>
-        </div>
-        <div class="bg-white rounded-2xl border border-line p-4 flex items-start gap-3 shadow-card">
-          <span class="text-xl shrink-0">🎥</span>
-          <div>
-            <h3 class="text-xs sm:text-sm font-semibold text-espresso">Quay video mở hàng</h3>
-            <p class="text-[11px] sm:text-xs text-mutedbrown mt-0.5">Căn cứ hỗ trợ nhanh khi có phát sinh</p>
+          <div class="py-4 sm:py-5 lg:pl-5 flex items-center gap-3">
+            <span class="w-9 h-9 rounded-full bg-cream border border-line flex items-center justify-center text-sm shrink-0">🎥</span>
+            <div class="min-w-0">
+              <h3 class="text-xs font-semibold text-espresso">Quay video mở hàng</h3>
+              <p class="text-[11px] text-mutedbrown truncate">Căn cứ hỗ trợ đổi trả nhanh</p>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Product Catalog -->
-    <section id="san-pham" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+    <section id="san-pham" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
         <div>
           <span class="text-xs font-semibold uppercase tracking-[0.2em] text-rosedeep">Bộ sưu tập</span>
@@ -592,19 +613,18 @@
     </div>
   </div>
 
-  <!-- Standalone Size Guide & Calculator Modal (Opens ON TOP of Quick View) -->
+  <!-- Standalone Size Guide & Calculator Modal -->
   <div id="sizeGuideModal" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-6 bg-espresso/60 backdrop-blur-sm">
     <div class="bg-white rounded-[28px] max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-line relative">
       <div class="sticky top-0 z-10 bg-white/95 backdrop-blur px-6 py-4 border-b border-line flex items-center justify-between gap-3">
         <div>
           <h3 class="font-serif text-xl sm:text-2xl font-semibold text-espresso">📏 Bảng tính size giày bệt (35 – 39)</h3>
-          <p class="text-xs text-mutedbrown mt-0.5">Đóng cửa sổ này (✕) để quay lại ngay sản phẩm bạn đang xem.</p>
+          <p id="sizeGuideModalSub" class="text-xs text-mutedbrown mt-0.5">Đóng cửa sổ này (✕) để quay lại ngay nơi bạn đang xem.</p>
         </div>
         <button type="button" id="closeSizeGuideModalBtn" aria-label="Đóng bảng size" class="w-9 h-9 shrink-0 rounded-full bg-soft hover:bg-blush text-espresso flex items-center justify-center transition-colors">✕</button>
       </div>
 
       <div class="p-5 sm:p-6 space-y-6">
-        <!-- Interactive Calculator inside Modal -->
         <div class="grid sm:grid-cols-12 gap-4 items-center bg-cream rounded-2xl border border-line p-4 sm:p-5">
           <div class="sm:col-span-7 space-y-4">
             <div>
@@ -639,7 +659,6 @@
           </div>
         </div>
 
-        <!-- Size Table inside Modal -->
         <div class="rounded-2xl border border-line overflow-hidden">
           <div class="overflow-x-auto">
             <table class="w-full text-xs sm:text-sm text-left">
@@ -684,7 +703,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
           <p class="text-xs text-mutedbrown">💡 Mẹo: Đo chân vào buổi chiều tối và lấy số đo bàn chân lớn hơn nếu 2 chân lệch nhẹ.</p>
           <button type="button" id="backToProductBtn" class="shrink-0 px-5 py-2.5 rounded-full border border-espresso/25 text-xs font-semibold text-espresso hover:bg-soft transition-colors">
-            ← Quay lại sản phẩm
+            Đóng bảng size
           </button>
         </div>
       </div>
@@ -910,6 +929,12 @@
     let wishlist = JSON.parse(localStorage.getItem("mira_wishlist_v2") || "[]");
     let appliedCoupon = null;
 
+    // Hero Showcase State
+    let heroSlides = [];
+    let heroSlideIdx = 0;
+    let heroAutoTimer = null;
+    let heroPaused = false;
+
     // Quick View State
     let qvProduct = null;
     let qvSelectedSize = null;
@@ -917,7 +942,7 @@
     let qvImages = [];
     let qvImgIndex = 0;
 
-    // Size Calc State (shared shape logic)
+    // Size Calc State
     let selectedShape = "vua";
     let modalSelectedShape = "vua";
     let modalRecommendedSizeVal = "37";
@@ -977,35 +1002,103 @@
           });
           products = list;
         }
-        renderHeroShowcase();
+        setupHeroSlides();
         renderProducts();
         renderWishlistDrawer();
       },
       (err) => {
         console.warn("Firestore read fallback:", err.message);
-        renderHeroShowcase();
+        setupHeroSlides();
         renderProducts();
       }
     );
 
+    // Editorial Hero Lookbook Showcase (Auto-cycling, Zero Overlap)
+    function setupHeroSlides() {
+      const available = products.filter((p) => p.inStock !== false);
+      heroSlides = (available.length ? available : products).slice(0, 5);
+      if (heroSlideIdx >= heroSlides.length) heroSlideIdx = 0;
+      renderHeroShowcase();
+      startHeroAutoplay();
+    }
+
+    function startHeroAutoplay() {
+      clearInterval(heroAutoTimer);
+      if (heroSlides.length <= 1) return;
+      heroAutoTimer = setInterval(() => {
+        if (!heroPaused && document.getElementById("quickViewModal").classList.contains("hidden")) {
+          heroSlideIdx = (heroSlideIdx + 1) % heroSlides.length;
+          renderHeroShowcase();
+        }
+      }, 5200);
+    }
+
     function renderHeroShowcase() {
       const box = document.getElementById("heroShowcase");
-      const featured = products.find((p) => p.inStock !== false) || products[0];
-      if (!featured) return;
-      const img = safeUrl(featured.image);
+      const item = heroSlides[heroSlideIdx] || products[0];
+      if (!item) return;
+
+      const img = safeUrl(item.image);
+      const orig = Number(item.originalPrice) || 0;
+      const price = Number(item.price) || 0;
+      const hasMulti = heroSlides.length > 1;
+      const slideLabel = `${String(heroSlideIdx + 1).padStart(2, "0")} / ${String(heroSlides.length).padStart(2, "0")}`;
+
+      const dotsHtml = hasMulti
+        ? `<div class="flex items-center gap-1.5">
+             ${heroSlides.map((_, i) => `
+               <button type="button" data-hero-dot="${i}" aria-label="Mẫu ${i + 1}" class="h-1.5 rounded-full transition-all ${i === heroSlideIdx ? "w-5 bg-espresso" : "w-1.5 bg-line hover:bg-mutedbrown/60"}"></button>
+             `).join("")}
+           </div>`
+        : "";
+
       box.innerHTML = `
-        <img src="${img}" alt="${escapeHtml(featured.name)}" class="w-full h-full object-cover" />
-        <div class="absolute inset-x-3 bottom-3 bg-white/92 backdrop-blur-sm rounded-2xl p-3 border border-line flex items-center justify-between gap-3">
-          <div class="min-w-0">
-            <div class="text-[10px] font-semibold uppercase tracking-wider text-rosedeep">${featured.stockType === "order" ? "Order 10–15 ngày" : "Hàng sẵn"}</div>
-            <div class="text-xs sm:text-sm font-semibold text-espresso truncate">${escapeHtml(featured.name)}</div>
+        <div class="relative aspect-[4/4.6] rounded-[20px] overflow-hidden bg-soft cursor-pointer group" data-qv-id="${escapeHtml(item.id)}">
+          <img src="${img}" alt="${escapeHtml(item.name)}" class="hero-img-fade w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+
+          <div class="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between pointer-events-none">
+            <span class="px-3 py-1 rounded-full bg-white/90 backdrop-blur-md text-[11px] font-semibold text-espresso tracking-wide shadow-sm">
+              ${item.stockType === "order" ? "Order 10–15 ngày" : "Hàng sẵn"}
+            </span>
+            ${hasMulti ? `<span class="px-2.5 py-1 rounded-full bg-espresso/70 backdrop-blur-md text-white text-[10px] font-mono tracking-wider">${slideLabel}</span>` : ""}
           </div>
-          <button data-qv-id="${escapeHtml(featured.id)}" class="shrink-0 px-3 py-1.5 rounded-full bg-espresso text-cream text-[11px] font-semibold hover:bg-rosedeep transition-colors">
-            ${formatVND(featured.price)}
+
+          ${hasMulti ? `
+            <div class="absolute bottom-3.5 right-3.5 flex items-center gap-1.5">
+              <button type="button" data-hero-nav="-1" aria-label="Mẫu trước" class="w-9 h-9 rounded-full bg-white/90 hover:bg-white text-espresso shadow-sm border border-line/80 flex items-center justify-center transition-transform hover:scale-105">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5"/></svg>
+              </button>
+              <button type="button" data-hero-nav="1" aria-label="Mẫu tiếp theo" class="w-9 h-9 rounded-full bg-white/90 hover:bg-white text-espresso shadow-sm border border-line/80 flex items-center justify-center transition-transform hover:scale-105">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/></svg>
+              </button>
+            </div>
+          ` : ""}
+        </div>
+
+        <!-- Clean Docked Info Bar Below Image (Zero Overlap) -->
+        <div class="pt-3.5 pb-1.5 px-2 flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <div class="text-sm sm:text-[15px] font-semibold text-espresso truncate">${escapeHtml(item.name)}</div>
+            <div class="flex items-baseline gap-2 mt-0.5">
+              <span class="text-sm sm:text-base font-bold text-rosedeep">${formatVND(price)}</span>
+              ${orig > price ? `<span class="text-xs text-mutedbrown line-through">${formatVND(orig)}</span>` : ""}
+            </div>
+          </div>
+          <button type="button" data-qv-id="${escapeHtml(item.id)}" class="shrink-0 px-4 py-2 rounded-full bg-cream border border-espresso/20 text-espresso text-xs font-semibold hover:bg-espresso hover:text-cream transition-colors">
+            Xem chi tiết
           </button>
         </div>
+
+        ${hasMulti ? `<div class="px-2 pt-2 pb-1 flex items-center justify-between border-t border-line/70 mt-2">
+          <span class="text-[10px] uppercase tracking-[0.18em] text-mutedbrown">Lookbook nổi bật</span>
+          ${dotsHtml}
+        </div>` : ""}
       `;
     }
+
+    const heroBoxEl = document.getElementById("heroShowcase");
+    heroBoxEl.addEventListener("mouseenter", () => { heroPaused = true; });
+    heroBoxEl.addEventListener("mouseleave", () => { heroPaused = false; });
 
     function getFilteredProducts() {
       let list = [...products];
@@ -1200,7 +1293,7 @@
       syncBodyScrollLock();
     }
 
-    // Standalone Size Guide Modal (keeps Quick View open underneath)
+    // Size Recommendation Logic
     function computeSizeRecommendation(len, shape) {
       let effective = len;
       if (shape === "be") effective += 0.35;
@@ -1260,8 +1353,10 @@
         tr.classList.toggle("bg-blush/55", tr.dataset.mRowSize === rec);
       });
 
+      const qvOpen = !document.getElementById("quickViewModal").classList.contains("hidden");
       const applyBtn = document.getElementById("mApplySizeBtn");
       const canApply =
+        qvOpen &&
         qvProduct &&
         qvProduct.inStock !== false &&
         Array.isArray(qvProduct.sizes) &&
@@ -1272,10 +1367,10 @@
       } else {
         applyBtn.classList.add("hidden");
       }
+      document.getElementById("backToProductBtn").textContent = qvOpen ? "← Quay lại sản phẩm" : "Đóng bảng size";
     }
 
     function openSizeGuideModal() {
-      // Sync current on-page calculator value into modal
       document.getElementById("mFootLengthInput").value = document.getElementById("footLengthInput").value;
       modalSelectedShape = selectedShape;
       document.querySelectorAll(".m-shape-btn").forEach((b) => {
@@ -1497,6 +1592,26 @@
 
     // Delegated Click Events
     document.addEventListener("click", (e) => {
+      // Hero lookbook nav & dots
+      const heroNav = e.target.closest("[data-hero-nav]");
+      if (heroNav) {
+        e.stopPropagation();
+        const delta = Number(heroNav.dataset.heroNav);
+        heroSlideIdx = (heroSlideIdx + delta + heroSlides.length) % heroSlides.length;
+        renderHeroShowcase();
+        startHeroAutoplay();
+        return;
+      }
+
+      const heroDot = e.target.closest("[data-hero-dot]");
+      if (heroDot) {
+        e.stopPropagation();
+        heroSlideIdx = Number(heroDot.dataset.heroDot);
+        renderHeroShowcase();
+        startHeroAutoplay();
+        return;
+      }
+
       const qvTrigger = e.target.closest("[data-qv-id]");
       if (qvTrigger && !e.target.closest("[data-fav-id]")) {
         toggleDrawer("wishlistDrawer", false);
@@ -1584,6 +1699,17 @@
         cart.splice(Number(cRemove.dataset.cartRemove), 1);
         saveCart();
         showToast("Đã xóa sản phẩm khỏi giỏ");
+      }
+    });
+
+    // Hero Quick Interactions
+    document.getElementById("heroOpenSizeBtn").addEventListener("click", openSizeGuideModal);
+    document.getElementById("heroCopyCouponBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText("MIRA10");
+        showToast("Đã sao chép mã MIRA10 (giảm 10%) 🎀");
+      } catch {
+        showToast("Mã ưu đãi của nàng: MIRA10");
       }
     });
 
@@ -1839,7 +1965,7 @@
     document.getElementById("footLengthInput").addEventListener("input", updateSizeCalc);
 
     // Initial render
-    renderHeroShowcase();
+    setupHeroSlides();
     renderProducts();
     renderWishlistBadge();
     renderWishlistDrawer();
