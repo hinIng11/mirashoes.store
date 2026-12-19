@@ -2,7 +2,8 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FDF9F6" />
   <title>Mira.shoes — Giày bệt Coquette nhẹ nhàng từng bước chân</title>
   <meta name="description" content="Mira.shoes (Mira.shop) — Chuyên giày bệt nữ xinh xắn tại Hà Nội. Hàng sẵn & Order 10–15 ngày, size 35–39, ảnh tự chụp 100%, ship COD toàn quốc." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -36,8 +37,19 @@
     };
   </script>
   <style>
-    html { scroll-behavior: smooth; }
-    body { background: #FDF9F6; color: #261D1E; font-family: "Be Vietnam Pro", system-ui, sans-serif; }
+    html {
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      background: #FDF9F6;
+      color: #261D1E;
+      font-family: "Be Vietnam Pro", system-ui, sans-serif;
+      overflow-x: clip;
+    }
+    button, a, input, select, textarea {
+      touch-action: manipulation;
+    }
     @keyframes marquee {
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
@@ -59,13 +71,19 @@
       to { opacity: 1; transform: scale(1); }
     }
     .hero-img-fade { animation: heroFade 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes sheetUp {
+      from { opacity: 0.7; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .sheet-animate { animation: sheetUp 0.24s cubic-bezier(0.22, 1, 0.36, 1); }
+    .pb-safe { padding-bottom: max(0.85rem, env(safe-area-inset-bottom)); }
   </style>
 </head>
 <body class="antialiased selection:bg-blush selection:text-espresso">
 
   <!-- Announcement Marquee -->
-  <div class="bg-espresso text-cream/95 text-[11px] py-2 overflow-hidden tracking-[0.06em]">
-    <div class="marquee-track flex items-center gap-8 whitespace-nowrap">
+  <div class="bg-espresso text-cream/95 text-[10px] sm:text-[11px] py-1.5 sm:py-2 overflow-hidden tracking-[0.06em]">
+    <div class="marquee-track flex items-center gap-6 sm:gap-8 whitespace-nowrap">
       <span>GIÀY BỆT MIRA.SHOES — ẢNH TỰ CHỤP 100%</span>
       <span class="opacity-40">•</span>
       <span>SHIP COD TOÀN QUỐC — ĐẶT CỌC 50.000₫ GIỮ HÀNG</span>
@@ -89,19 +107,27 @@
   </div>
 
   <!-- Sticky Header -->
-  <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-line/80">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[74px] flex items-center justify-between gap-4">
-      <!-- Brand Logo -->
-      <a href="#top" class="flex items-center gap-3 shrink-0 group">
-        <div class="border border-espresso px-2.5 py-1 bg-white relative leading-none transition-transform group-hover:scale-[1.02]">
-          <div class="font-serif tracking-[0.22em] text-sm sm:text-base font-semibold text-espresso">MIRA</div>
-          <div class="text-[7px] sm:text-[8px] tracking-[0.24em] text-rosedeep uppercase font-semibold text-right -mt-0.5 pl-4 border-t border-line pt-0.5">shoes</div>
-        </div>
-        <div class="hidden sm:block leading-tight">
-          <div class="text-sm font-semibold text-espresso tracking-tight">Mira.shoes</div>
-          <div class="text-[11px] text-mutedbrown">Giày bệt • Hà Nội</div>
-        </div>
-      </a>
+  <header class="sticky top-0 z-40 bg-cream/92 backdrop-blur-md border-b border-line/80">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 sm:h-[74px] flex items-center justify-between gap-2 sm:gap-4">
+      <!-- Left: Mobile Menu Button + Brand Logo -->
+      <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+        <button id="openMobileMenuBtn" aria-label="Mở menu điều hướng" class="md:hidden -ml-1 p-2 rounded-full hover:bg-soft active:bg-blush/70 text-espresso transition-colors shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25H12"/>
+          </svg>
+        </button>
+
+        <a href="#top" class="flex items-center gap-2.5 sm:gap-3 shrink-0 group">
+          <div class="border border-espresso px-2 sm:px-2.5 py-0.5 sm:py-1 bg-white relative leading-none transition-transform group-hover:scale-[1.02]">
+            <div class="font-serif tracking-[0.2em] sm:tracking-[0.22em] text-xs sm:text-base font-semibold text-espresso">MIRA</div>
+            <div class="text-[6.5px] sm:text-[8px] tracking-[0.22em] text-rosedeep uppercase font-semibold text-right -mt-0.5 pl-3 sm:pl-4 border-t border-line pt-0.5">shoes</div>
+          </div>
+          <div class="hidden sm:block leading-tight">
+            <div class="text-sm font-semibold text-espresso tracking-tight">Mira.shoes</div>
+            <div class="text-[11px] text-mutedbrown">Giày bệt • Hà Nội</div>
+          </div>
+        </a>
+      </div>
 
       <!-- Desktop Nav -->
       <nav class="hidden md:flex items-center gap-8 text-[13px] font-medium text-mutedbrown tracking-wide">
@@ -112,34 +138,34 @@
       </nav>
 
       <!-- Header Actions -->
-      <div class="flex items-center gap-1.5 sm:gap-2">
-        <button id="openSearchBtn" aria-label="Tìm kiếm" class="p-2.5 rounded-full hover:bg-soft text-espresso transition-colors">
+      <div class="flex items-center gap-1 sm:gap-2 shrink-0">
+        <button id="openSearchBtn" aria-label="Tìm kiếm" class="p-2 sm:p-2.5 rounded-full hover:bg-soft text-espresso transition-colors">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M17 11a6 6 0 1 1-12 0 6 6 0 0 1 12 0Z"/>
           </svg>
         </button>
 
-        <button id="openWishlistBtn" aria-label="Yêu thích" class="relative p-2.5 rounded-full hover:bg-soft text-espresso transition-colors">
+        <button id="openWishlistBtn" aria-label="Yêu thích" class="relative p-2 sm:p-2.5 rounded-full hover:bg-soft text-espresso transition-colors">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"/>
           </svg>
-          <span id="wishlistBadge" class="hidden absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-rosedeep text-white text-[10px] font-bold flex items-center justify-center">0</span>
+          <span id="wishlistBadge" class="hidden absolute top-0 right-0 min-w-[17px] h-[17px] px-1 rounded-full bg-rosedeep text-white text-[10px] font-bold flex items-center justify-center">0</span>
         </button>
 
-        <button id="openCartBtn" class="relative inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-espresso text-cream text-xs sm:text-sm font-medium hover:bg-rosedeep transition-colors">
+        <button id="openCartBtn" class="relative inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-2 rounded-full bg-espresso text-cream text-xs sm:text-sm font-medium hover:bg-rosedeep transition-colors">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007Z"/>
           </svg>
           <span class="hidden sm:inline">Giỏ hàng</span>
-          <span id="cartBadge" class="min-w-[20px] h-5 px-1.5 rounded-full bg-blush text-espresso text-[11px] font-bold flex items-center justify-center">0</span>
+          <span id="cartBadge" class="min-w-[19px] h-[19px] sm:min-w-[20px] sm:h-5 px-1 sm:px-1.5 rounded-full bg-blush text-espresso text-[10px] sm:text-[11px] font-bold flex items-center justify-center">0</span>
         </button>
       </div>
     </div>
 
     <!-- Collapsible Search Bar -->
-    <div id="searchBarWrap" class="hidden border-t border-line bg-white/95 px-4 py-3">
+    <div id="searchBarWrap" class="hidden border-t border-line bg-white/95 px-3 sm:px-4 py-2.5 sm:py-3">
       <div class="max-w-2xl mx-auto relative">
-        <input id="headerSearchInput" type="search" placeholder="Tìm mẫu giày bệt (VD: chấm bi, nơ, kim tuyến, M01...)" class="w-full pl-10 pr-4 py-2.5 rounded-full border border-line bg-cream text-sm focus:outline-none focus:border-rosedeep" />
+        <input id="headerSearchInput" type="search" placeholder="Tìm mẫu giày bệt (VD: chấm bi, nơ, M01...)" class="w-full pl-10 pr-4 py-2.5 rounded-full border border-line bg-cream text-[16px] sm:text-sm focus:outline-none focus:border-rosedeep" />
         <svg class="w-4 h-4 text-mutedbrown absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M17 11a6 6 0 1 1-12 0 6 6 0 0 1 12 0Z"/>
         </svg>
@@ -147,77 +173,117 @@
     </div>
   </header>
 
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobileMenuDrawer" class="hidden fixed inset-0 z-50 md:hidden">
+    <div id="mobileMenuBackdrop" class="drawer-backdrop absolute inset-0 bg-espresso/45 backdrop-blur-[2px]"></div>
+    <aside class="drawer-panel absolute top-0 left-0 h-[100dvh] w-[82%] max-w-xs bg-cream shadow-2xl flex flex-col">
+      <div class="px-5 py-4 border-b border-line bg-white flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="border border-espresso px-2 py-0.5 bg-cream leading-none">
+            <div class="font-serif tracking-[0.2em] text-xs font-semibold text-espresso">MIRA</div>
+            <div class="text-[6.5px] tracking-[0.22em] text-rosedeep uppercase font-semibold text-right border-t border-line pt-0.5 pl-3">shoes</div>
+          </div>
+          <span class="text-xs font-semibold text-espresso">Mira.shoes</span>
+        </div>
+        <button id="closeMobileMenuBtn" aria-label="Đóng menu" class="w-9 h-9 rounded-full hover:bg-blush flex items-center justify-center text-espresso">✕</button>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto p-4 space-y-1.5">
+        <a href="#san-pham" data-mobile-link class="flex items-center justify-between px-4 py-3.5 rounded-2xl bg-white border border-line/70 text-sm font-semibold text-espresso active:bg-blush/60">
+          <span>🩰 Bộ sưu tập giày</span><span class="text-mutedbrown">›</span>
+        </a>
+        <button type="button" id="mobileMenuSizeBtn" class="w-full flex items-center justify-between px-4 py-3.5 rounded-2xl bg-white border border-line/70 text-sm font-semibold text-espresso active:bg-blush/60">
+          <span>📏 Tính size chuẩn 35–39</span><span class="text-mutedbrown">›</span>
+        </button>
+        <a href="#noi-quy" data-mobile-link class="flex items-center justify-between px-4 py-3.5 rounded-2xl bg-white border border-line/70 text-sm font-semibold text-espresso active:bg-blush/60">
+          <span>🎀 Nội quy đặt hàng &amp; đổi trả</span><span class="text-mutedbrown">›</span>
+        </a>
+        <a href="#lien-he" data-mobile-link class="flex items-center justify-between px-4 py-3.5 rounded-2xl bg-white border border-line/70 text-sm font-semibold text-espresso active:bg-blush/60">
+          <span>💬 Liên hệ &amp; tư vấn</span><span class="text-mutedbrown">›</span>
+        </a>
+
+        <div class="pt-4 mt-2 border-t border-line space-y-2.5 px-1">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-mutedbrown">Kết nối nhanh</div>
+          <a id="mobMenuIG" href="https://www.instagram.com/mira.ashoes/" target="_blank" rel="noopener noreferrer" class="block w-full py-2.5 px-4 rounded-xl bg-blush/70 text-espresso text-xs font-semibold text-center">Instagram @mira.ashoes</a>
+          <a id="mobMenuFB" href="https://www.facebook.com/search/top?q=Mira.shoes" target="_blank" rel="noopener noreferrer" class="block w-full py-2.5 px-4 rounded-xl bg-white border border-line text-espresso text-xs font-semibold text-center">Facebook Mira.shoes</a>
+          <a id="mobMenuPhone" href="tel:0783229966" class="block w-full py-2.5 px-4 rounded-xl bg-espresso text-cream text-xs font-semibold text-center">📞 Gọi 078 322 9966</a>
+        </div>
+      </nav>
+
+      <div class="p-4 border-t border-line bg-white pb-safe flex items-center justify-between text-[11px] text-mutedbrown">
+        <span>mirashoes.store</span>
+        <a href="admin.html" class="underline hover:text-rosedeep">Quản trị shop</a>
+      </div>
+    </aside>
+  </div>
+
   <main id="top">
     <!-- Minimalist Editorial Hero Section -->
     <section class="relative overflow-hidden bg-gradient-to-b from-[#FAF3F0] via-cream to-cream">
-      <!-- Ultra-subtle ambient light -->
-      <div class="pointer-events-none absolute -top-40 right-0 w-[480px] h-[480px] rounded-full bg-blush/50 blur-[110px]"></div>
-      <div class="pointer-events-none absolute bottom-0 -left-32 w-[360px] h-[360px] rounded-full bg-[#F3E5DE]/60 blur-[100px]"></div>
+      <div class="pointer-events-none absolute -top-40 right-0 w-[340px] sm:w-[480px] h-[340px] sm:h-[480px] rounded-full bg-blush/50 blur-[100px]"></div>
+      <div class="pointer-events-none absolute bottom-0 -left-32 w-[280px] sm:w-[360px] h-[280px] sm:h-[360px] rounded-full bg-[#F3E5DE]/60 blur-[90px]"></div>
 
-      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-12 sm:pt-14 sm:pb-16 lg:pt-16 lg:pb-20">
-        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8 sm:pt-14 sm:pb-16 lg:pt-16 lg:pb-20">
+        <div class="grid lg:grid-cols-12 gap-7 sm:gap-10 lg:gap-12 items-center">
 
           <!-- Left Column: Editorial Copy -->
           <div class="lg:col-span-7 flex flex-col items-start">
-            <!-- Minimalist Kicker -->
-            <div class="inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-rosedeep mb-5">
-              <span class="w-7 h-px bg-rosedeep/70"></span>
+            <div class="inline-flex items-center gap-2.5 sm:gap-3 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.2em] sm:tracking-[0.22em] text-rosedeep mb-3 sm:mb-5">
+              <span class="w-5 sm:w-7 h-px bg-rosedeep/70"></span>
               <span>Coquette &amp; Balletcore • Hà Nội</span>
             </div>
 
-            <!-- Clean 2-line Balanced Headline (no orphan word) -->
-            <h1 class="font-serif text-[34px] sm:text-5xl xl:text-[56px] font-semibold text-espresso leading-[1.12] tracking-[-0.015em]">
+            <h1 class="font-serif text-[29px] sm:text-5xl xl:text-[56px] font-semibold text-espresso leading-[1.15] sm:leading-[1.12] tracking-[-0.015em]">
               <span class="block">Nhẹ nhàng từng bước,</span>
-              <span class="block italic font-medium text-rosedeep mt-1.5">xinh yêu chuẩn nàng thơ.</span>
+              <span class="block italic font-medium text-rosedeep mt-1 sm:mt-1.5">xinh yêu chuẩn nàng thơ.</span>
             </h1>
 
-            <!-- Concise Subtitle -->
-            <p class="mt-5 text-sm sm:text-[15px] text-mutedbrown max-w-lg leading-[1.75]">
+            <p class="mt-3.5 sm:mt-5 text-[13px] sm:text-[15px] text-mutedbrown max-w-lg leading-[1.68] sm:leading-[1.75]">
               Bộ sưu tập giày bệt nơ tiểu thư, chấm bi và lưới kim tuyến êm chân tại <strong class="font-semibold text-espresso">Mira.shoes</strong> — ảnh tự chụp 100%, dễ phối đi học hay dạo phố, ship COD toàn quốc.
             </p>
 
-            <!-- Action Buttons -->
-            <div class="mt-8 flex flex-wrap items-center gap-3">
-              <a href="#san-pham" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-espresso text-cream text-sm font-medium tracking-wide hover:bg-rosedeep transition-all duration-300 shadow-soft">
-                <span>Khám phá bộ sưu tập</span>
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+            <!-- Action Buttons (Balanced 2-col on mobile, inline flex on sm+) -->
+            <div class="mt-5 sm:mt-8 w-full sm:w-auto grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3">
+              <a href="#san-pham" class="inline-flex items-center justify-center gap-1.5 sm:gap-2.5 px-4 sm:px-7 py-3 sm:py-3.5 rounded-full bg-espresso text-cream text-xs sm:text-sm font-medium tracking-wide hover:bg-rosedeep transition-all duration-300 shadow-soft">
+                <span>Xem mẫu giày</span>
+                <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/>
                 </svg>
               </a>
-              <button type="button" id="heroOpenSizeBtn" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white/90 border border-line text-espresso text-sm font-medium hover:border-espresso transition-all duration-300">
-                <span>Bảng tính size 35–39</span>
+              <button type="button" id="heroOpenSizeBtn" class="inline-flex items-center justify-center gap-1.5 px-4 sm:px-6 py-3 sm:py-3.5 rounded-full bg-white/95 border border-line text-espresso text-xs sm:text-sm font-medium hover:border-espresso transition-all duration-300">
+                <span>Tính size 35–39</span>
               </button>
             </div>
 
             <!-- Discreet Copyable Offer Line -->
-            <button type="button" id="heroCopyCouponBtn" class="mt-5 group inline-flex items-center gap-2 text-xs text-mutedbrown hover:text-espresso transition-colors">
-              <span class="w-1.5 h-1.5 rounded-full bg-rosedeep"></span>
-              <span>Ưu đãi đơn mới: nhập mã</span>
+            <button type="button" id="heroCopyCouponBtn" class="mt-4 sm:mt-5 group inline-flex items-center flex-wrap gap-1.5 sm:gap-2 text-[11px] sm:text-xs text-mutedbrown hover:text-espresso transition-colors text-left">
+              <span class="w-1.5 h-1.5 rounded-full bg-rosedeep shrink-0"></span>
+              <span>Ưu đãi đơn mới: mã</span>
               <span class="px-2 py-0.5 rounded-md bg-white border border-line font-mono text-[11px] font-bold text-espresso tracking-wider group-hover:border-rosedeep group-hover:text-rosedeep transition-colors">MIRA10</span>
               <span class="text-rosedeep font-medium underline underline-offset-2">Sao chép</span>
             </button>
 
             <!-- Editorial Metrics Strip -->
-            <div class="mt-9 pt-6 border-t border-line/90 w-full max-w-lg grid grid-cols-3 gap-4 sm:gap-6">
+            <div class="mt-6 sm:mt-9 pt-4 sm:pt-6 border-t border-line/90 w-full max-w-lg grid grid-cols-3 gap-3 sm:gap-6">
               <div>
-                <div class="font-serif text-xl sm:text-2xl font-semibold text-espresso">100%</div>
-                <div class="text-[11px] sm:text-xs text-mutedbrown mt-0.5">Ảnh thật tự chụp</div>
+                <div class="font-serif text-lg sm:text-2xl font-semibold text-espresso">100%</div>
+                <div class="text-[10.5px] sm:text-xs text-mutedbrown mt-0.5 leading-snug">Ảnh thật tự chụp</div>
               </div>
               <div>
-                <div class="font-serif text-xl sm:text-2xl font-semibold text-espresso">35 – 39</div>
-                <div class="text-[11px] sm:text-xs text-mutedbrown mt-0.5">Hàng sẵn &amp; Order</div>
+                <div class="font-serif text-lg sm:text-2xl font-semibold text-espresso">35 – 39</div>
+                <div class="text-[10.5px] sm:text-xs text-mutedbrown mt-0.5 leading-snug">Hàng sẵn &amp; Order</div>
               </div>
               <div>
-                <div class="font-serif text-xl sm:text-2xl font-semibold text-espresso">50K</div>
-                <div class="text-[11px] sm:text-xs text-mutedbrown mt-0.5">Cọc giữ hàng • COD</div>
+                <div class="font-serif text-lg sm:text-2xl font-semibold text-espresso">50K</div>
+                <div class="text-[10.5px] sm:text-xs text-mutedbrown mt-0.5 leading-snug">Cọc giữ hàng</div>
               </div>
             </div>
           </div>
 
-          <!-- Right Column: Clean Interactive Lookbook Spotlight (Zero Overlap) -->
+          <!-- Right Column: Clean Interactive Lookbook Spotlight -->
           <div class="lg:col-span-5">
-            <div id="heroShowcase" class="mx-auto max-w-[440px] lg:max-w-none bg-white rounded-[28px] p-3 border border-line/90 shadow-soft">
-              <div class="aspect-[4/4.6] rounded-[20px] bg-soft flex items-center justify-center text-sm text-mutedbrown">
+            <div id="heroShowcase" class="mx-auto max-w-[440px] lg:max-w-none bg-white rounded-[24px] sm:rounded-[28px] p-2.5 sm:p-3 border border-line/90 shadow-soft">
+              <div class="aspect-square sm:aspect-[4/4.6] rounded-[18px] sm:rounded-[20px] bg-soft flex items-center justify-center text-sm text-mutedbrown">
                 Đang tải bộ sưu tập...
               </div>
             </div>
@@ -227,36 +293,36 @@
       </div>
     </section>
 
-    <!-- Minimalist 4-Point Service Bar (Seamless, Hairline Divided) -->
-    <section class="border-y border-line/85 bg-white/80 backdrop-blur-sm">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-line/80">
-          <div class="py-4 sm:py-5 pr-4 flex items-center gap-3">
-            <span class="w-9 h-9 rounded-full bg-cream border border-line flex items-center justify-center text-sm shrink-0">📏</span>
+    <!-- Minimalist 4-Point Service Bar (Readable 2x2 on mobile, hairline 4-col on desktop) -->
+    <section class="border-y border-line/85 bg-white/85 backdrop-blur-sm">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3.5 sm:py-0">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-0 lg:divide-x divide-line/80">
+          <div class="bg-cream/70 sm:bg-transparent rounded-xl sm:rounded-none p-2.5 sm:py-5 sm:pr-4 flex items-start sm:items-center gap-2.5 sm:gap-3 border border-line/60 sm:border-0">
+            <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white sm:bg-cream border border-line flex items-center justify-center text-sm shrink-0">📏</span>
             <div class="min-w-0">
-              <h3 class="text-xs font-semibold text-espresso">Size chuẩn 35 – 39</h3>
-              <p class="text-[11px] text-mutedbrown truncate">Kiểm tra mẫu &amp; size trước chốt</p>
+              <h3 class="text-[11.5px] sm:text-xs font-semibold text-espresso leading-snug">Size chuẩn 35 – 39</h3>
+              <p class="text-[10.5px] sm:text-[11px] text-mutedbrown leading-snug mt-0.5">Kiểm tra mẫu &amp; size trước chốt</p>
             </div>
           </div>
-          <div class="py-4 sm:py-5 lg:px-5 flex items-center gap-3">
-            <span class="w-9 h-9 rounded-full bg-cream border border-line flex items-center justify-center text-sm shrink-0">🔐</span>
+          <div class="bg-cream/70 sm:bg-transparent rounded-xl sm:rounded-none p-2.5 sm:py-5 lg:px-5 flex items-start sm:items-center gap-2.5 sm:gap-3 border border-line/60 sm:border-0">
+            <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white sm:bg-cream border border-line flex items-center justify-center text-sm shrink-0">🔐</span>
             <div class="min-w-0">
-              <h3 class="text-xs font-semibold text-espresso">Cọc 50K giữ hàng</h3>
-              <p class="text-[11px] text-mutedbrown truncate">Trừ trực tiếp vào tiền COD</p>
+              <h3 class="text-[11.5px] sm:text-xs font-semibold text-espresso leading-snug">Cọc 50K giữ hàng</h3>
+              <p class="text-[10.5px] sm:text-[11px] text-mutedbrown leading-snug mt-0.5">Trừ trực tiếp vào tiền COD</p>
             </div>
           </div>
-          <div class="py-4 sm:py-5 pr-4 lg:px-5 flex items-center gap-3">
-            <span class="w-9 h-9 rounded-full bg-cream border border-line flex items-center justify-center text-sm shrink-0">🔄</span>
+          <div class="bg-cream/70 sm:bg-transparent rounded-xl sm:rounded-none p-2.5 sm:py-5 sm:pr-4 lg:px-5 flex items-start sm:items-center gap-2.5 sm:gap-3 border border-line/60 sm:border-0">
+            <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white sm:bg-cream border border-line flex items-center justify-center text-sm shrink-0">🔄</span>
             <div class="min-w-0">
-              <h3 class="text-xs font-semibold text-espresso">Đổi size trong 1 ngày</h3>
-              <p class="text-[11px] text-mutedbrown truncate">Nguyên vẹn, chưa qua sử dụng</p>
+              <h3 class="text-[11.5px] sm:text-xs font-semibold text-espresso leading-snug">Đổi size trong 1 ngày</h3>
+              <p class="text-[10.5px] sm:text-[11px] text-mutedbrown leading-snug mt-0.5">Nguyên vẹn, chưa sử dụng</p>
             </div>
           </div>
-          <div class="py-4 sm:py-5 lg:pl-5 flex items-center gap-3">
-            <span class="w-9 h-9 rounded-full bg-cream border border-line flex items-center justify-center text-sm shrink-0">🎥</span>
+          <div class="bg-cream/70 sm:bg-transparent rounded-xl sm:rounded-none p-2.5 sm:py-5 lg:pl-5 flex items-start sm:items-center gap-2.5 sm:gap-3 border border-line/60 sm:border-0">
+            <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white sm:bg-cream border border-line flex items-center justify-center text-sm shrink-0">🎥</span>
             <div class="min-w-0">
-              <h3 class="text-xs font-semibold text-espresso">Quay video mở hàng</h3>
-              <p class="text-[11px] text-mutedbrown truncate">Căn cứ hỗ trợ đổi trả nhanh</p>
+              <h3 class="text-[11.5px] sm:text-xs font-semibold text-espresso leading-snug">Quay video mở hàng</h3>
+              <p class="text-[10.5px] sm:text-[11px] text-mutedbrown leading-snug mt-0.5">Căn cứ hỗ trợ đổi trả nhanh</p>
             </div>
           </div>
         </div>
@@ -264,31 +330,31 @@
     </section>
 
     <!-- Product Catalog -->
-    <section id="san-pham" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+    <section id="san-pham" class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-9 sm:py-16 scroll-mt-16">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-3.5 sm:gap-4 mb-5 sm:mb-6">
         <div>
-          <span class="text-xs font-semibold uppercase tracking-[0.2em] text-rosedeep">Bộ sưu tập</span>
-          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-espresso mt-1">Giày bệt nhà Mira</h2>
-          <p class="text-xs sm:text-sm text-mutedbrown mt-1">Dữ liệu mẫu &amp; tồn size được cập nhật trực tiếp từ cửa hàng.</p>
+          <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-rosedeep">Bộ sưu tập</span>
+          <h2 class="font-serif text-2xl sm:text-4xl font-semibold text-espresso mt-0.5 sm:mt-1">Giày bệt nhà Mira</h2>
+          <p class="text-xs sm:text-sm text-mutedbrown mt-1">Mẫu mới &amp; size còn hàng được cập nhật trực tiếp từ cửa hàng.</p>
         </div>
 
-        <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
-          <div class="relative flex-1 sm:flex-none min-w-[200px]">
-            <input id="catalogSearchInput" type="search" placeholder="Tìm tên hoặc mã giày..." class="w-full pl-9 pr-3 py-2 rounded-full border border-line bg-white text-xs sm:text-sm focus:outline-none focus:border-rosedeep" />
+        <div class="grid grid-cols-12 sm:flex items-center gap-2 sm:gap-3">
+          <div class="relative col-span-7 sm:w-60">
+            <input id="catalogSearchInput" type="search" placeholder="Tìm mẫu, mã giày..." class="w-full pl-9 pr-3 py-2.5 sm:py-2 rounded-full border border-line bg-white text-[16px] sm:text-sm focus:outline-none focus:border-rosedeep" />
             <svg class="w-4 h-4 text-mutedbrown absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M17 11a6 6 0 1 1-12 0 6 6 0 0 1 12 0Z"/>
             </svg>
           </div>
-          <select id="sortSelect" class="px-3.5 py-2 rounded-full border border-line bg-white text-xs sm:text-sm text-espresso focus:outline-none focus:border-rosedeep cursor-pointer">
+          <select id="sortSelect" class="col-span-5 sm:w-auto px-3 sm:px-3.5 py-2.5 sm:py-2 rounded-full border border-line bg-white text-[13px] sm:text-sm text-espresso focus:outline-none focus:border-rosedeep cursor-pointer">
             <option value="newest">Mới nhất</option>
-            <option value="price_asc">Giá: Thấp → Cao</option>
-            <option value="price_desc">Giá: Cao → Thấp</option>
+            <option value="price_asc">Giá tăng dần</option>
+            <option value="price_desc">Giá giảm dần</option>
           </select>
         </div>
       </div>
 
       <!-- Filter Pills -->
-      <div id="filterPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-7">
+      <div id="filterPills" class="-mx-3 px-3 sm:mx-0 sm:px-0 flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-5 sm:mb-7">
         <button data-filter="all" class="filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all bg-espresso text-cream">Tất cả</button>
         <button data-filter="san" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all bg-white border border-line text-espresso hover:border-rosedeep">Hàng sẵn</button>
         <button data-filter="order" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all bg-white border border-line text-espresso hover:border-rosedeep">Order 10–15 ngày</button>
@@ -298,113 +364,113 @@
       </div>
 
       <!-- Product Grid -->
-      <div id="productGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-6"></div>
+      <div id="productGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-6"></div>
 
-      <div id="emptyProducts" class="hidden text-center py-16 bg-white rounded-3xl border border-line">
+      <div id="emptyProducts" class="hidden text-center py-14 sm:py-16 bg-white rounded-3xl border border-line px-4">
         <div class="text-4xl mb-3">🩰</div>
         <h3 class="font-semibold text-espresso">Chưa tìm thấy mẫu giày phù hợp</h3>
         <p class="text-xs sm:text-sm text-mutedbrown mt-1">Thử xóa từ khóa hoặc chuyển bộ lọc sang “Tất cả” nhé.</p>
-        <button id="resetFilterBtn" class="mt-4 px-5 py-2 rounded-full bg-blush text-espresso text-xs font-semibold hover:bg-rosebrand hover:text-white transition-colors">Xem tất cả mẫu</button>
+        <button id="resetFilterBtn" class="mt-4 px-5 py-2.5 rounded-full bg-blush text-espresso text-xs font-semibold hover:bg-rosebrand hover:text-white transition-colors">Xem tất cả mẫu</button>
       </div>
     </section>
 
     <!-- Smart Size Calculator (On-page section) -->
-    <section id="bang-size" class="py-12 sm:py-16 bg-white border-y border-line">
+    <section id="bang-size" class="py-10 sm:py-16 bg-white border-y border-line scroll-mt-16">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-10">
-          <span class="text-xs font-semibold uppercase tracking-[0.2em] text-rosedeep">Tư vấn thông minh</span>
-          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-espresso mt-1">Tính size giày chuẩn (35 – 39)</h2>
-          <p class="text-xs sm:text-sm text-mutedbrown mt-2">Đo từ gót chân đến đầu ngón chân dài nhất khi đặt trên giấy phẳng để chọn đúng size ngay từ lần đầu.</p>
+        <div class="text-center max-w-2xl mx-auto mb-7 sm:mb-10">
+          <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-rosedeep">Tư vấn thông minh</span>
+          <h2 class="font-serif text-2xl sm:text-4xl font-semibold text-espresso mt-1">Tính size giày chuẩn (35 – 39)</h2>
+          <p class="text-xs sm:text-sm text-mutedbrown mt-1.5 sm:mt-2">Đo từ gót chân đến đầu ngón chân dài nhất khi đặt trên giấy phẳng để chọn đúng size ngay từ lần đầu.</p>
         </div>
 
-        <div class="grid lg:grid-cols-12 gap-6 items-start">
-          <div class="lg:col-span-5 bg-cream rounded-3xl border border-line p-6 shadow-card space-y-5">
+        <div class="grid lg:grid-cols-12 gap-5 sm:gap-6 items-start">
+          <div class="lg:col-span-5 bg-cream rounded-2xl sm:rounded-3xl border border-line p-4 sm:p-6 shadow-card space-y-4 sm:space-y-5">
             <div>
-              <label for="footLengthInput" class="flex items-center justify-between text-sm font-semibold text-espresso mb-2">
+              <label for="footLengthInput" class="flex items-center justify-between text-xs sm:text-sm font-semibold text-espresso mb-2">
                 <span>Chiều dài bàn chân (cm)</span>
-                <span id="footLengthDisplay" class="text-rosedeep">23.5 cm</span>
+                <span id="footLengthDisplay" class="text-rosedeep font-bold">23.5 cm</span>
               </label>
-              <input id="footLengthRange" type="range" min="21.5" max="25.5" step="0.1" value="23.5" class="w-full accent-[#B95E7C]" />
-              <div class="mt-2 flex items-center gap-2">
-                <input id="footLengthInput" type="number" min="21" max="26" step="0.1" value="23.5" class="w-28 px-3 py-2 rounded-xl border border-line bg-white text-sm font-medium focus:outline-none focus:border-rosedeep" />
-                <span class="text-xs text-mutedbrown">cm (có thể nhập số trực tiếp)</span>
+              <input id="footLengthRange" type="range" min="21.5" max="25.5" step="0.1" value="23.5" class="w-full h-2 accent-[#B95E7C]" />
+              <div class="mt-2.5 flex items-center gap-2">
+                <input id="footLengthInput" type="number" min="21" max="26" step="0.1" value="23.5" class="w-24 px-3 py-2 rounded-xl border border-line bg-white text-[16px] sm:text-sm font-medium focus:outline-none focus:border-rosedeep" />
+                <span class="text-xs text-mutedbrown">cm (nhập trực tiếp)</span>
               </div>
             </div>
 
             <div>
-              <div class="text-sm font-semibold text-espresso mb-2">Dáng bàn chân của nàng</div>
+              <div class="text-xs sm:text-sm font-semibold text-espresso mb-2">Dáng bàn chân của nàng</div>
               <div class="grid grid-cols-3 gap-2">
-                <button type="button" data-shape="thon" class="shape-btn px-3 py-2.5 rounded-xl border border-line bg-white text-xs font-medium text-espresso hover:border-rosedeep transition-all">Chân thon</button>
-                <button type="button" data-shape="vua" class="shape-btn active px-3 py-2.5 rounded-xl border border-rosedeep bg-blush/60 text-xs font-semibold text-espresso transition-all">Bình thường</button>
-                <button type="button" data-shape="be" class="shape-btn px-3 py-2.5 rounded-xl border border-line bg-white text-xs font-medium text-espresso hover:border-rosedeep transition-all">Chân bè / đầy</button>
+                <button type="button" data-shape="thon" class="shape-btn px-2 sm:px-3 py-2.5 rounded-xl border border-line bg-white text-xs font-medium text-espresso hover:border-rosedeep transition-all">Chân thon</button>
+                <button type="button" data-shape="vua" class="shape-btn active px-2 sm:px-3 py-2.5 rounded-xl border border-rosedeep bg-blush/60 text-xs font-semibold text-espresso transition-all">Bình thường</button>
+                <button type="button" data-shape="be" class="shape-btn px-2 sm:px-3 py-2.5 rounded-xl border border-line bg-white text-xs font-medium text-espresso hover:border-rosedeep transition-all">Chân bè</button>
               </div>
             </div>
 
-            <div class="rounded-2xl bg-white border border-line p-5 text-center space-y-1.5">
-              <div class="text-xs uppercase tracking-wider text-mutedbrown">Size gợi ý cho nàng</div>
-              <div id="recommendedSize" class="font-serif text-4xl font-bold text-rosedeep">Size 37</div>
+            <div class="rounded-2xl bg-white border border-line p-4 sm:p-5 text-center space-y-1.5">
+              <div class="text-[11px] uppercase tracking-wider text-mutedbrown">Size gợi ý cho nàng</div>
+              <div id="recommendedSize" class="font-serif text-3xl sm:text-4xl font-bold text-rosedeep">Size 37</div>
               <p id="recommendedNote" class="text-xs text-mutedbrown leading-relaxed">Vừa vặn thoải mái. Phom giày bệt Mira ôm nhẹ theo dáng chân.</p>
             </div>
           </div>
 
-          <div class="lg:col-span-7 bg-cream rounded-3xl border border-line p-6 overflow-hidden">
-            <h3 class="text-sm font-semibold text-espresso mb-4">Bảng quy đổi size giày bệt Mira.shop</h3>
-            <div class="overflow-x-auto">
-              <table class="w-full text-sm text-left">
+          <div class="lg:col-span-7 bg-cream rounded-2xl sm:rounded-3xl border border-line p-4 sm:p-6 overflow-hidden">
+            <h3 class="text-sm font-semibold text-espresso mb-3 sm:mb-4">Bảng quy đổi size giày bệt Mira.shop</h3>
+            <div class="overflow-x-auto -mx-1 px-1">
+              <table class="w-full text-xs sm:text-sm text-left">
                 <thead>
-                  <tr class="border-b border-line text-xs text-mutedbrown uppercase tracking-wider">
-                    <th class="py-3 pr-4">Size</th>
-                    <th class="py-3 pr-4">Chiều dài chân (cm)</th>
-                    <th class="py-3">Gợi ý chọn size</th>
+                  <tr class="border-b border-line text-[11px] sm:text-xs text-mutedbrown uppercase tracking-wider">
+                    <th class="py-2.5 pr-3">Size</th>
+                    <th class="py-2.5 pr-3 whitespace-nowrap">Dài chân</th>
+                    <th class="py-2.5">Gợi ý chọn size</th>
                   </tr>
                 </thead>
-                <tbody class="divide-y divide-line/70 text-xs sm:text-sm">
+                <tbody class="divide-y divide-line/70">
                   <tr data-row-size="35" class="size-row transition-colors">
-                    <td class="py-3.5 pr-4 font-bold text-espresso">35</td>
-                    <td class="py-3.5 pr-4">22.0 – 22.4 cm</td>
-                    <td class="py-3.5 text-mutedbrown">Chân bè hoặc mu cao cân nhắc lên 36</td>
+                    <td class="py-3 pr-3 font-bold text-espresso">35</td>
+                    <td class="py-3 pr-3 whitespace-nowrap">22.0 – 22.4 cm</td>
+                    <td class="py-3 text-mutedbrown">Chân bè / mu cao lên 36</td>
                   </tr>
                   <tr data-row-size="36" class="size-row transition-colors">
-                    <td class="py-3.5 pr-4 font-bold text-espresso">36</td>
-                    <td class="py-3.5 pr-4">22.5 – 22.9 cm</td>
-                    <td class="py-3.5 text-mutedbrown">Vừa chuẩn phom, êm chân</td>
+                    <td class="py-3 pr-3 font-bold text-espresso">36</td>
+                    <td class="py-3 pr-3 whitespace-nowrap">22.5 – 22.9 cm</td>
+                    <td class="py-3 text-mutedbrown">Vừa chuẩn phom, êm chân</td>
                   </tr>
                   <tr data-row-size="37" class="size-row transition-colors">
-                    <td class="py-3.5 pr-4 font-bold text-espresso">37</td>
-                    <td class="py-3.5 pr-4">23.0 – 23.5 cm</td>
-                    <td class="py-3.5 text-mutedbrown">Size phổ biến nhất</td>
+                    <td class="py-3 pr-3 font-bold text-espresso">37</td>
+                    <td class="py-3 pr-3 whitespace-nowrap">23.0 – 23.5 cm</td>
+                    <td class="py-3 text-mutedbrown">Size phổ biến nhất</td>
                   </tr>
                   <tr data-row-size="38" class="size-row transition-colors">
-                    <td class="py-3.5 pr-4 font-bold text-espresso">38</td>
-                    <td class="py-3.5 pr-4">23.6 – 24.0 cm</td>
-                    <td class="py-3.5 text-mutedbrown">Chân bè sát 24.1cm nên tăng lên 39</td>
+                    <td class="py-3 pr-3 font-bold text-espresso">38</td>
+                    <td class="py-3 pr-3 whitespace-nowrap">23.6 – 24.0 cm</td>
+                    <td class="py-3 text-mutedbrown">Chân bè sát 24.1cm lên 39</td>
                   </tr>
                   <tr data-row-size="39" class="size-row transition-colors">
-                    <td class="py-3.5 pr-4 font-bold text-espresso">39</td>
-                    <td class="py-3.5 pr-4">24.1 – 24.6 cm</td>
-                    <td class="py-3.5 text-mutedbrown">Chân lớn hơn inbox shop tư vấn thêm</td>
+                    <td class="py-3 pr-3 font-bold text-espresso">39</td>
+                    <td class="py-3 pr-3 whitespace-nowrap">24.1 – 24.6 cm</td>
+                    <td class="py-3 text-mutedbrown">Lớn hơn inbox shop tư vấn</td>
                   </tr>
                 </tbody>
               </table>
             </div>
-            <p class="mt-4 text-xs text-mutedbrown">💡 Tip: Nếu bàn chân lệch nhau nhẹ, hãy đo bàn chân lớn hơn và đo vào buổi chiều tối để có số đo chuẩn nhất.</p>
+            <p class="mt-3.5 text-[11px] sm:text-xs text-mutedbrown leading-relaxed">💡 Tip: Nếu 2 bàn chân lệch nhau nhẹ, hãy đo bàn chân lớn hơn vào buổi chiều tối để có số đo chuẩn nhất.</p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Exact Order & Return Policy Section -->
-    <section id="noi-quy" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
-      <div class="text-center max-w-2xl mx-auto mb-10">
-        <span class="text-xs font-semibold uppercase tracking-[0.2em] text-rosedeep">MIRA.SHOP</span>
-        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-espresso mt-1">🎀 Nội quy đặt hàng &amp; đổi trả 🎀</h2>
-        <p class="text-xs sm:text-sm text-mutedbrown mt-2">Khách yêu vui lòng đọc kỹ trước khi đặt hàng để trải nghiệm mua sắm được trọn vẹn nhất nhé.</p>
+    <section id="noi-quy" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-11 sm:py-16 scroll-mt-16">
+      <div class="text-center max-w-2xl mx-auto mb-7 sm:mb-10">
+        <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-rosedeep">MIRA.SHOP</span>
+        <h2 class="font-serif text-2xl sm:text-4xl font-semibold text-espresso mt-1">🎀 Nội quy đặt hàng &amp; đổi trả 🎀</h2>
+        <p class="text-xs sm:text-sm text-mutedbrown mt-1.5 sm:mt-2">Khách yêu vui lòng đọc kỹ trước khi đặt hàng để trải nghiệm mua sắm được trọn vẹn nhất nhé.</p>
       </div>
 
-      <div class="grid md:grid-cols-2 gap-4 sm:gap-5">
-        <div class="rounded-3xl bg-blush/50 border border-pink-200/70 p-6 space-y-3">
-          <h3 class="text-base font-bold text-espresso flex items-center gap-2">🎀 QUY ĐỊNH ĐẶT HÀNG 🛒</h3>
-          <ul class="space-y-2 text-sm text-espresso/85 list-disc pl-5 leading-relaxed">
+      <div class="grid md:grid-cols-2 gap-3.5 sm:gap-5">
+        <div class="rounded-2xl sm:rounded-3xl bg-blush/50 border border-pink-200/70 p-5 sm:p-6 space-y-2.5 sm:space-y-3">
+          <h3 class="text-sm sm:text-base font-bold text-espresso flex items-center gap-2">🎀 QUY ĐỊNH ĐẶT HÀNG 🛒</h3>
+          <ul class="space-y-1.5 sm:space-y-2 text-[13px] sm:text-sm text-espresso/85 list-disc pl-5 leading-relaxed">
             <li>Khách vui lòng kiểm tra kỹ mẫu giày, màu sắc và size trước khi chốt đơn.</li>
             <li>Shop hiện có size từ <strong>35 – 39</strong>.</li>
             <li>Đơn hàng chỉ được xác nhận khi shop đã phản hồi chốt đơn thành công.</li>
@@ -413,9 +479,9 @@
           </ul>
         </div>
 
-        <div class="rounded-3xl bg-soft border border-line p-6 space-y-3">
-          <h3 class="text-base font-bold text-espresso flex items-center gap-2">🎀 QUY ĐỊNH ĐỔI HÀNG 🔄</h3>
-          <ul class="space-y-2 text-sm text-espresso/85 list-disc pl-5 leading-relaxed">
+        <div class="rounded-2xl sm:rounded-3xl bg-soft border border-line p-5 sm:p-6 space-y-2.5 sm:space-y-3">
+          <h3 class="text-sm sm:text-base font-bold text-espresso flex items-center gap-2">🎀 QUY ĐỊNH ĐỔI HÀNG 🔄</h3>
+          <ul class="space-y-1.5 sm:space-y-2 text-[13px] sm:text-sm text-espresso/85 list-disc pl-5 leading-relaxed">
             <li>Shop hỗ trợ đổi size trong vòng <strong>1 ngày kể từ ngày nhận hàng</strong>.</li>
             <li>Sản phẩm đổi phải còn nguyên vẹn, chưa qua sử dụng, không bị bẩn, trầy xước.</li>
             <li>Shop không hỗ trợ đổi hàng với sản phẩm đã qua sử dụng hoặc bị hư hỏng do lỗi từ phía khách hàng.</li>
@@ -423,25 +489,25 @@
           </ul>
         </div>
 
-        <div class="rounded-3xl bg-white border border-line p-6 space-y-3 shadow-card">
-          <h3 class="text-base font-bold text-espresso flex items-center gap-2">🎀 QUY ĐỊNH HOÀN HÀNG / HOÀN TIỀN 💗</h3>
-          <ul class="space-y-2 text-sm text-espresso/85 list-disc pl-5 leading-relaxed">
+        <div class="rounded-2xl sm:rounded-3xl bg-white border border-line p-5 sm:p-6 space-y-2.5 sm:space-y-3 shadow-card">
+          <h3 class="text-sm sm:text-base font-bold text-espresso flex items-center gap-2">🎀 QUY ĐỊNH HOÀN HÀNG / HOÀN TIỀN 💗</h3>
+          <ul class="space-y-1.5 sm:space-y-2 text-[13px] sm:text-sm text-espresso/85 list-disc pl-5 leading-relaxed">
             <li>Shop không hỗ trợ trả hàng chỉ vì khách đổi ý hoặc không còn nhu cầu mua.</li>
             <li>Trường hợp shop giao sai mẫu, sai size hoặc sản phẩm bị lỗi từ phía shop, shop sẽ hỗ trợ đổi hoặc hoàn tiền phù hợp.</li>
             <li><strong>Khách vui lòng quay video mở hàng</strong> để làm căn cứ xử lý khi có vấn đề phát sinh.</li>
           </ul>
         </div>
 
-        <div class="rounded-3xl bg-rose-50/70 border border-rose-200/70 p-6 space-y-3 flex flex-col justify-between">
-          <div class="space-y-3">
-            <h3 class="text-base font-bold text-espresso flex items-center gap-2">🎀 LƯU Ý ❤️</h3>
-            <ul class="space-y-2 text-sm text-espresso/85 list-disc pl-5 leading-relaxed">
+        <div class="rounded-2xl sm:rounded-3xl bg-rose-50/70 border border-rose-200/70 p-5 sm:p-6 space-y-2.5 sm:space-y-3 flex flex-col justify-between">
+          <div class="space-y-2.5 sm:space-y-3">
+            <h3 class="text-sm sm:text-base font-bold text-espresso flex items-center gap-2">🎀 LƯU Ý ❤️</h3>
+            <ul class="space-y-1.5 sm:space-y-2 text-[13px] sm:text-sm text-espresso/85 list-disc pl-5 leading-relaxed">
               <li>Khách vui lòng đọc kỹ nội quy trước khi đặt hàng.</li>
               <li>Nếu có bất kỳ thắc mắc nào, hãy nhắn tin trực tiếp cho shop để được tư vấn.</li>
               <li>Shop luôn cố gắng mang đến những sản phẩm chất lượng và trải nghiệm mua sắm tốt nhất!</li>
             </ul>
           </div>
-          <p class="mt-4 pt-3 border-t border-rose-200/70 text-center text-sm font-semibold text-rosedeep tracking-wide">
+          <p class="mt-3 pt-3 border-t border-rose-200/70 text-center text-xs sm:text-sm font-semibold text-rosedeep tracking-wide">
             CẢM ƠN KHÁCH YÊU ĐÃ TIN TƯỞNG VÀ ỦNG HỘ SHOP! 💗
           </p>
         </div>
@@ -449,24 +515,24 @@
     </section>
 
     <!-- Contact / Social Banner -->
-    <section id="lien-he" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-      <div class="rounded-[32px] bg-espresso text-cream p-8 sm:p-12 grid md:grid-cols-12 gap-8 items-center relative overflow-hidden">
+    <section id="lien-he" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 sm:pb-16 scroll-mt-16">
+      <div class="rounded-[24px] sm:rounded-[32px] bg-espresso text-cream p-6 sm:p-12 grid md:grid-cols-12 gap-6 sm:gap-8 items-center relative overflow-hidden">
         <div class="absolute -right-20 -bottom-20 w-72 h-72 rounded-full bg-rosebrand/25 blur-3xl"></div>
-        <div class="md:col-span-7 space-y-3 relative z-10">
-          <div class="text-xs uppercase tracking-[0.22em] text-blush">Tư vấn &amp; Chốt đơn nhanh</div>
-          <h2 class="font-serif text-3xl sm:text-4xl font-semibold">Cần shop đo chân hoặc xem ảnh thật thêm?</h2>
-          <p class="text-sm text-cream/75 max-w-lg leading-relaxed">
+        <div class="md:col-span-7 space-y-2.5 sm:space-y-3 relative z-10">
+          <div class="text-[11px] sm:text-xs uppercase tracking-[0.22em] text-blush">Tư vấn &amp; Chốt đơn nhanh</div>
+          <h2 class="font-serif text-2xl sm:text-4xl font-semibold leading-snug">Cần shop đo chân hoặc xem ảnh thật thêm?</h2>
+          <p class="text-[13px] sm:text-sm text-cream/75 max-w-lg leading-relaxed">
             Nhắn ngay cho Mira.shoes qua Instagram <strong class="text-white">@mira.ashoes</strong>, Facebook <strong class="text-white">Mira.shoes</strong> hoặc gọi trực tiếp để shop gửi ảnh cận chất và hỗ trợ chọn size nha!
           </p>
         </div>
-        <div class="md:col-span-5 flex flex-col sm:flex-row md:flex-col gap-3 relative z-10">
-          <a id="ctaInstagram" href="https://www.instagram.com/mira.ashoes/" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-6 rounded-full bg-blush text-espresso font-semibold text-sm text-center hover:bg-white transition-colors">
+        <div class="md:col-span-5 flex flex-col gap-2.5 sm:gap-3 relative z-10">
+          <a id="ctaInstagram" href="https://www.instagram.com/mira.ashoes/" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-6 rounded-full bg-blush text-espresso font-semibold text-xs sm:text-sm text-center hover:bg-white transition-colors">
             Nhắn Instagram @mira.ashoes
           </a>
-          <a id="ctaFacebook" href="https://www.facebook.com/search/top?q=Mira.shoes" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-6 rounded-full border border-cream/25 text-cream font-medium text-sm text-center hover:bg-white/10 transition-colors">
+          <a id="ctaFacebook" href="https://www.facebook.com/search/top?q=Mira.shoes" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-6 rounded-full border border-cream/25 text-cream font-medium text-xs sm:text-sm text-center hover:bg-white/10 transition-colors">
             Fanpage Facebook Mira.shoes
           </a>
-          <a id="ctaPhone" href="tel:0783229966" class="w-full py-3 px-6 rounded-full text-cream/85 text-sm text-center hover:text-white transition-colors">
+          <a id="ctaPhone" href="tel:0783229966" class="w-full py-2.5 px-6 rounded-full text-cream/85 text-xs sm:text-sm text-center hover:text-white transition-colors">
             📞 Hotline / Zalo: 078 322 9966
           </a>
         </div>
@@ -476,8 +542,8 @@
 
   <!-- Footer -->
   <footer class="bg-white border-t border-line">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-8 text-sm">
-      <div class="space-y-3">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-9 sm:py-10 grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 text-sm">
+      <div class="col-span-2 lg:col-span-1 space-y-3">
         <div class="inline-block border border-espresso px-3 py-1 bg-cream leading-none">
           <div class="font-serif tracking-[0.22em] text-base font-semibold text-espresso">MIRA</div>
           <div class="text-[8px] tracking-[0.24em] text-rosedeep uppercase font-semibold text-right pt-0.5 border-t border-line pl-5">shoes</div>
@@ -491,7 +557,7 @@
         <h4 class="text-xs font-bold uppercase tracking-wider text-espresso">Liên hệ</h4>
         <p class="text-xs text-mutedbrown">📍 Hà Nội, 13022</p>
         <p class="text-xs text-mutedbrown">📞 <a href="tel:0783229966" class="hover:text-rosedeep">078 322 9966</a></p>
-        <p class="text-xs text-mutedbrown">✉️ <a href="mailto:contact@mirashoes.store" class="hover:text-rosedeep">contact@mirashoes.store</a></p>
+        <p class="text-xs text-mutedbrown break-all">✉️ <a href="mailto:contact@mirashoes.store" class="hover:text-rosedeep">contact@mirashoes.store</a></p>
         <p class="text-xs text-mutedbrown">🌐 mirashoes.store</p>
       </div>
 
@@ -499,33 +565,33 @@
         <h4 class="text-xs font-bold uppercase tracking-wider text-espresso">Điều hướng</h4>
         <div class="flex flex-col gap-1.5 text-xs text-mutedbrown">
           <a href="#san-pham" class="hover:text-rosedeep">Bộ sưu tập giày</a>
-          <a href="#bang-size" class="hover:text-rosedeep">Công cụ tính size 35–39</a>
-          <a href="#noi-quy" class="hover:text-rosedeep">Nội quy đặt hàng &amp; đổi trả</a>
-          <a href="admin.html" class="hover:text-rosedeep pt-1 text-espresso/60">🔐 Trang quản trị shop</a>
+          <a href="#bang-size" class="hover:text-rosedeep">Tính size 35–39</a>
+          <a href="#noi-quy" class="hover:text-rosedeep">Nội quy đặt hàng</a>
+          <a href="admin.html" class="hover:text-rosedeep pt-1 text-espresso/60">🔐 Trang quản trị</a>
         </div>
       </div>
 
-      <div class="space-y-2">
-        <h4 class="text-xs font-bold uppercase tracking-wider text-espresso">Mạng xã hội</h4>
-        <div class="flex flex-col gap-1.5 text-xs text-mutedbrown">
+      <div class="col-span-2 lg:col-span-1 space-y-2">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-espresso">Mạng xã hội &amp; Ưu đãi</h4>
+        <div class="flex flex-wrap lg:flex-col gap-x-4 gap-y-1.5 text-xs text-mutedbrown">
           <a id="footInstagram" href="https://www.instagram.com/mira.ashoes/" target="_blank" rel="noopener noreferrer" class="hover:text-rosedeep">Instagram: @mira.ashoes</a>
           <a id="footFacebook" href="https://www.facebook.com/search/top?q=Mira.shoes" target="_blank" rel="noopener noreferrer" class="hover:text-rosedeep">Facebook: Mira.shoes</a>
         </div>
-        <div class="pt-2 text-[11px] text-mutedbrown">
-          Mã ưu đãi: <span class="px-1.5 py-0.5 rounded bg-blush text-espresso font-semibold">MIRA10</span> <span class="px-1.5 py-0.5 rounded bg-blush text-espresso font-semibold">FREESHIP</span>
+        <div class="pt-1.5 text-[11px] text-mutedbrown">
+          Mã giảm: <span class="px-1.5 py-0.5 rounded bg-blush text-espresso font-semibold">MIRA10</span> <span class="px-1.5 py-0.5 rounded bg-blush text-espresso font-semibold">FREESHIP</span>
         </div>
       </div>
     </div>
-    <div class="border-t border-line py-4 text-center text-[11px] text-mutedbrown">
+    <div class="border-t border-line py-4 px-4 pb-safe text-center text-[11px] text-mutedbrown">
       © 2026 Mira.shoes (mirashoes.store) • Cảm ơn khách yêu đã tin tưởng và ủng hộ shop! 💗
     </div>
   </footer>
 
-  <!-- Floating Quick Contact -->
-  <div class="fixed bottom-5 right-4 z-30 flex flex-col gap-2">
-    <a id="floatPhone" href="tel:0783229966" title="Gọi 078 322 9966" class="w-11 h-11 rounded-full bg-white border border-line shadow-soft flex items-center justify-center text-lg hover:scale-105 transition-transform">📞</a>
-    <a id="floatIG" href="https://www.instagram.com/mira.ashoes/" target="_blank" rel="noopener noreferrer" title="Instagram @mira.ashoes" class="w-11 h-11 rounded-full bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#8134AF] text-white shadow-soft flex items-center justify-center hover:scale-105 transition-transform">
-      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+  <!-- Floating Quick Contact (Compact on mobile, safe bottom offset) -->
+  <div class="fixed bottom-4 right-3 sm:bottom-5 sm:right-4 z-30 flex flex-col gap-2">
+    <a id="floatPhone" href="tel:0783229966" title="Gọi 078 322 9966" class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white border border-line shadow-soft flex items-center justify-center text-base sm:text-lg hover:scale-105 transition-transform">📞</a>
+    <a id="floatIG" href="https://www.instagram.com/mira.ashoes/" target="_blank" rel="noopener noreferrer" title="Instagram @mira.ashoes" class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#8134AF] text-white shadow-soft flex items-center justify-center hover:scale-105 transition-transform">
+      <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
         <rect x="2" y="2" width="20" height="20" rx="5"/>
         <circle cx="12" cy="12" r="4"/>
         <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
@@ -533,118 +599,140 @@
     </a>
   </div>
 
-  <!-- Enlarged Quick View Modal with Image Carousel Arrows -->
-  <div id="quickViewModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-espresso/55 backdrop-blur-sm">
-    <div class="bg-white rounded-[28px] sm:rounded-[32px] max-w-5xl w-full max-h-[94vh] overflow-y-auto md:overflow-hidden shadow-2xl border border-line grid md:grid-cols-12 relative">
-      <button id="closeQuickViewBtn" aria-label="Đóng" class="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-white/95 border border-line shadow-sm flex items-center justify-center text-espresso text-base hover:bg-blush transition-colors">✕</button>
-
-      <!-- Left: Enlarged Image Viewer + Prev/Next Arrows -->
-      <div class="md:col-span-6 lg:col-span-7 bg-soft p-4 sm:p-6 flex flex-col gap-3.5 justify-center">
-        <div id="qvImgStage" class="relative aspect-[4/5] w-full max-h-[56vh] md:max-h-[68vh] rounded-2xl overflow-hidden bg-white shadow-sm select-none group">
-          <img id="qvMainImg" src="" alt="" class="w-full h-full object-cover" />
-
-          <!-- Prev / Next Buttons -->
-          <button type="button" id="qvPrevImgBtn" aria-label="Ảnh trước" class="hidden absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/90 hover:bg-white text-espresso shadow-md border border-line flex items-center justify-center transition-all hover:scale-105 active:scale-95">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5"/>
-            </svg>
-          </button>
-          <button type="button" id="qvNextImgBtn" aria-label="Ảnh tiếp theo" class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/90 hover:bg-white text-espresso shadow-md border border-line flex items-center justify-center transition-all hover:scale-105 active:scale-95">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/>
-            </svg>
-          </button>
-
-          <!-- Image Index Pill -->
-          <div id="qvImgCounter" class="hidden absolute bottom-3 right-3 px-3 py-1 rounded-full bg-espresso/75 backdrop-blur-sm text-white text-xs font-semibold tracking-wider">1 / 1</div>
-        </div>
-
-        <!-- Thumbnail Strip -->
-        <div id="qvThumbs" class="flex gap-2.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+  <!-- Enlarged Quick View Modal (Native Bottom Sheet on Mobile, Spacious Modal on Desktop) -->
+  <div id="quickViewModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-6 bg-espresso/55 backdrop-blur-sm">
+    <div class="sheet-animate bg-white rounded-t-[28px] sm:rounded-[32px] max-w-5xl w-full max-h-[92dvh] sm:max-h-[90dvh] flex flex-col md:grid md:grid-cols-12 overflow-hidden shadow-2xl border border-line relative">
+      <!-- Mobile Bottom-Sheet Drag Pill -->
+      <div class="md:hidden pt-2.5 pb-1 bg-soft flex justify-center shrink-0">
+        <span class="w-10 h-1 rounded-full bg-espresso/20"></span>
       </div>
 
-      <!-- Right: Product Details -->
-      <div class="md:col-span-6 lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-6 md:max-h-[94vh] md:overflow-y-auto">
-        <div class="space-y-4">
-          <div class="flex items-center gap-2.5 flex-wrap pr-10">
-            <span id="qvStockBadge" class="px-3 py-1 rounded-full text-xs font-semibold"></span>
-            <span id="qvCode" class="text-xs text-mutedbrown font-mono"></span>
+      <!-- Close Button -->
+      <button id="closeQuickViewBtn" aria-label="Đóng" class="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/95 border border-line shadow-sm flex items-center justify-center text-espresso text-base hover:bg-blush transition-colors">✕</button>
+
+      <!-- Mobile Scrollable Wrapper / Desktop Transparent Grid Wrapper -->
+      <div class="flex-1 overflow-y-auto md:overflow-hidden md:contents">
+        <!-- Left: Image Viewer + Prev/Next Arrows -->
+        <div class="md:col-span-6 lg:col-span-7 bg-soft px-3.5 pt-2 pb-3.5 sm:p-6 flex flex-col gap-3 justify-center">
+          <div id="qvImgStage" class="relative aspect-[4/4.3] sm:aspect-[4/5] w-full max-h-[46dvh] md:max-h-[68vh] rounded-2xl overflow-hidden bg-white shadow-sm select-none group">
+            <img id="qvMainImg" src="" alt="" class="w-full h-full object-cover" />
+
+            <!-- Prev / Next Buttons -->
+            <button type="button" id="qvPrevImgBtn" aria-label="Ảnh trước" class="hidden absolute left-2.5 sm:left-3 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/90 hover:bg-white text-espresso shadow-md border border-line flex items-center justify-center transition-all active:scale-95">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5"/>
+              </svg>
+            </button>
+            <button type="button" id="qvNextImgBtn" aria-label="Ảnh tiếp theo" class="hidden absolute right-2.5 sm:right-3 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/90 hover:bg-white text-espresso shadow-md border border-line flex items-center justify-center transition-all active:scale-95">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/>
+              </svg>
+            </button>
+
+            <!-- Image Index Pill -->
+            <div id="qvImgCounter" class="hidden absolute bottom-2.5 right-2.5 sm:bottom-3 sm:right-3 px-2.5 sm:px-3 py-1 rounded-full bg-espresso/75 backdrop-blur-sm text-white text-[11px] sm:text-xs font-semibold tracking-wider">1 / 1</div>
           </div>
 
-          <h3 id="qvTitle" class="font-serif text-2xl sm:text-3xl font-semibold text-espresso leading-snug"></h3>
-
-          <div class="flex items-baseline gap-3">
-            <span id="qvPrice" class="text-2xl sm:text-[26px] font-bold text-rosedeep"></span>
-            <span id="qvOrigPrice" class="text-sm sm:text-base text-mutedbrown line-through"></span>
-          </div>
-
-          <p id="qvDesc" class="text-sm sm:text-[15px] text-mutedbrown leading-relaxed whitespace-pre-line"></p>
-          <p id="qvMaterial" class="text-xs sm:text-sm text-espresso/80 bg-soft rounded-xl px-3.5 py-2.5"></p>
-
-          <div class="pt-1">
-            <div class="flex items-center justify-between gap-2 mb-2.5">
-              <span class="text-sm font-semibold text-espresso">Chọn size (35 – 39)</span>
-              <button type="button" id="qvSizeGuideBtn" class="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-rosedeep hover:text-espresso underline underline-offset-2 transition-colors">
-                <span>📏 Xem bảng tính size</span>
-              </button>
-            </div>
-            <div id="qvSizeOptions" class="flex flex-wrap gap-2.5"></div>
-          </div>
-
-          <div class="flex items-center gap-4 pt-1">
-            <span class="text-sm font-semibold text-espresso">Số lượng</span>
-            <div class="inline-flex items-center rounded-full border border-line bg-cream">
-              <button type="button" id="qvQtyMinus" class="w-10 h-10 text-base font-bold hover:text-rosedeep">−</button>
-              <span id="qvQtyVal" class="w-10 text-center text-sm font-semibold">1</span>
-              <button type="button" id="qvQtyPlus" class="w-10 h-10 text-base font-bold hover:text-rosedeep">+</button>
-            </div>
-          </div>
+          <!-- Thumbnail Strip -->
+          <div id="qvThumbs" class="flex gap-2 sm:gap-2.5 overflow-x-auto no-scrollbar pb-0.5"></div>
         </div>
 
-        <div class="space-y-3.5 pt-2">
-          <div class="text-xs text-mutedbrown bg-blush/55 border border-pink-200/70 rounded-2xl px-4 py-3 leading-relaxed">
-            🎀 Cọc trước <strong>50.000₫</strong> giữ hàng • Đổi size trong vòng <strong>1 ngày</strong> • Vui lòng <strong>quay video mở hàng</strong>.
+        <!-- Right: Product Details -->
+        <div class="md:col-span-6 lg:col-span-5 flex flex-col justify-between md:max-h-[90dvh] md:overflow-y-auto">
+          <div class="p-4 sm:p-8 pb-5 space-y-3.5 sm:space-y-4">
+            <div class="flex items-center gap-2 flex-wrap md:pr-10">
+              <span id="qvStockBadge" class="px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold"></span>
+              <span id="qvCode" class="text-xs text-mutedbrown font-mono"></span>
+            </div>
+
+            <h3 id="qvTitle" class="font-serif text-xl sm:text-3xl font-semibold text-espresso leading-snug"></h3>
+
+            <div class="flex items-baseline gap-2.5 sm:gap-3">
+              <span id="qvPrice" class="text-xl sm:text-[26px] font-bold text-rosedeep"></span>
+              <span id="qvOrigPrice" class="text-sm sm:text-base text-mutedbrown line-through"></span>
+            </div>
+
+            <p id="qvDesc" class="text-[13.5px] sm:text-[15px] text-mutedbrown leading-relaxed whitespace-pre-line"></p>
+            <p id="qvMaterial" class="text-xs sm:text-sm text-espresso/80 bg-soft rounded-xl px-3.5 py-2.5"></p>
+
+            <div class="pt-1">
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="text-xs sm:text-sm font-semibold text-espresso">Chọn size (35 – 39)</span>
+                <button type="button" id="qvSizeGuideBtn" class="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-rosedeep hover:text-espresso underline underline-offset-2 transition-colors">
+                  <span>📏 Xem bảng tính size</span>
+                </button>
+              </div>
+              <div id="qvSizeOptions" class="grid grid-cols-5 sm:flex sm:flex-wrap gap-2 sm:gap-2.5"></div>
+            </div>
+
+            <div class="flex items-center justify-between sm:justify-start gap-4 pt-1">
+              <span class="text-xs sm:text-sm font-semibold text-espresso">Số lượng</span>
+              <div class="inline-flex items-center rounded-full border border-line bg-cream">
+                <button type="button" id="qvQtyMinus" class="w-10 h-10 text-base font-bold hover:text-rosedeep">−</button>
+                <span id="qvQtyVal" class="w-10 text-center text-sm font-semibold">1</span>
+                <button type="button" id="qvQtyPlus" class="w-10 h-10 text-base font-bold hover:text-rosedeep">+</button>
+              </div>
+            </div>
+
+            <div class="text-[11.5px] sm:text-xs text-mutedbrown bg-blush/55 border border-pink-200/70 rounded-2xl px-3.5 sm:px-4 py-2.5 sm:py-3 leading-relaxed">
+              🎀 Cọc trước <strong>50.000₫</strong> giữ hàng • Đổi size trong vòng <strong>1 ngày</strong> • Vui lòng <strong>quay video mở hàng</strong>.
+            </div>
           </div>
-          <button id="qvAddToCartBtn" class="w-full py-4 rounded-full bg-espresso text-cream text-sm sm:text-base font-semibold hover:bg-rosedeep transition-colors disabled:bg-stone-300 disabled:cursor-not-allowed shadow-sm">
-            Thêm vào giỏ hàng
-          </button>
+
+          <!-- Desktop Inline CTA -->
+          <div class="hidden md:block px-8 pb-8 pt-1">
+            <button data-qv-add-btn class="w-full py-4 rounded-full bg-espresso text-cream text-base font-semibold hover:bg-rosedeep transition-colors disabled:bg-stone-300 disabled:cursor-not-allowed shadow-sm">
+              Thêm vào giỏ hàng
+            </button>
+          </div>
         </div>
+      </div>
+
+      <!-- Mobile Sticky Bottom CTA Bar -->
+      <div class="md:hidden shrink-0 bg-white/95 backdrop-blur-md border-t border-line px-4 pt-3 pb-safe flex items-center gap-3">
+        <div class="min-w-0">
+          <div class="text-[10px] text-mutedbrown uppercase tracking-wider">Giá bán</div>
+          <div id="qvMobilePrice" class="text-base font-bold text-rosedeep leading-tight"></div>
+        </div>
+        <button data-qv-add-btn class="flex-1 py-3.5 px-4 rounded-full bg-espresso text-cream text-sm font-semibold active:bg-rosedeep transition-colors disabled:bg-stone-300 disabled:cursor-not-allowed shadow-sm">
+          Thêm vào giỏ hàng
+        </button>
       </div>
     </div>
   </div>
 
-  <!-- Standalone Size Guide & Calculator Modal -->
-  <div id="sizeGuideModal" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-6 bg-espresso/60 backdrop-blur-sm">
-    <div class="bg-white rounded-[28px] max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-line relative">
-      <div class="sticky top-0 z-10 bg-white/95 backdrop-blur px-6 py-4 border-b border-line flex items-center justify-between gap-3">
+  <!-- Standalone Size Guide & Calculator Modal (Bottom Sheet on Mobile) -->
+  <div id="sizeGuideModal" class="hidden fixed inset-0 z-[60] flex items-end sm:items-center justify-center p-0 sm:p-6 bg-espresso/60 backdrop-blur-sm">
+    <div class="sheet-animate bg-white rounded-t-[28px] sm:rounded-[28px] max-w-3xl w-full max-h-[90dvh] flex flex-col overflow-hidden shadow-2xl border border-line relative">
+      <div class="shrink-0 bg-white/95 backdrop-blur px-5 sm:px-6 py-3.5 sm:py-4 border-b border-line flex items-center justify-between gap-3">
         <div>
-          <h3 class="font-serif text-xl sm:text-2xl font-semibold text-espresso">📏 Bảng tính size giày bệt (35 – 39)</h3>
-          <p id="sizeGuideModalSub" class="text-xs text-mutedbrown mt-0.5">Đóng cửa sổ này (✕) để quay lại ngay nơi bạn đang xem.</p>
+          <h3 class="font-serif text-lg sm:text-2xl font-semibold text-espresso">📏 Bảng tính size (35 – 39)</h3>
+          <p class="text-[11px] sm:text-xs text-mutedbrown mt-0.5">Bấm ✕ để quay lại ngay nơi bạn đang xem.</p>
         </div>
         <button type="button" id="closeSizeGuideModalBtn" aria-label="Đóng bảng size" class="w-9 h-9 shrink-0 rounded-full bg-soft hover:bg-blush text-espresso flex items-center justify-center transition-colors">✕</button>
       </div>
 
-      <div class="p-5 sm:p-6 space-y-6">
+      <div class="flex-1 overflow-y-auto p-4 sm:p-6 pb-safe space-y-5 sm:space-y-6">
         <div class="grid sm:grid-cols-12 gap-4 items-center bg-cream rounded-2xl border border-line p-4 sm:p-5">
-          <div class="sm:col-span-7 space-y-4">
+          <div class="sm:col-span-7 space-y-3.5 sm:space-y-4">
             <div>
               <label for="mFootLengthInput" class="flex items-center justify-between text-xs sm:text-sm font-semibold text-espresso mb-1.5">
                 <span>Chiều dài bàn chân (cm)</span>
-                <span id="mFootLengthDisplay" class="text-rosedeep">23.5 cm</span>
+                <span id="mFootLengthDisplay" class="text-rosedeep font-bold">23.5 cm</span>
               </label>
-              <input id="mFootLengthRange" type="range" min="21.5" max="25.5" step="0.1" value="23.5" class="w-full accent-[#B95E7C]" />
+              <input id="mFootLengthRange" type="range" min="21.5" max="25.5" step="0.1" value="23.5" class="w-full h-2 accent-[#B95E7C]" />
               <div class="mt-2 flex items-center gap-2">
-                <input id="mFootLengthInput" type="number" min="21" max="26" step="0.1" value="23.5" class="w-24 px-3 py-1.5 rounded-xl border border-line bg-white text-sm font-medium focus:outline-none focus:border-rosedeep" />
-                <span class="text-xs text-mutedbrown">cm (đo gót → đầu ngón dài nhất)</span>
+                <input id="mFootLengthInput" type="number" min="21" max="26" step="0.1" value="23.5" class="w-24 px-3 py-1.5 rounded-xl border border-line bg-white text-[16px] sm:text-sm font-medium focus:outline-none focus:border-rosedeep" />
+                <span class="text-xs text-mutedbrown">cm (gót → đầu ngón dài nhất)</span>
               </div>
             </div>
 
             <div>
               <div class="text-xs sm:text-sm font-semibold text-espresso mb-1.5">Dáng bàn chân</div>
               <div class="grid grid-cols-3 gap-2">
-                <button type="button" data-m-shape="thon" class="m-shape-btn px-2.5 py-2 rounded-xl border border-line bg-white text-xs font-medium text-espresso hover:border-rosedeep transition-all">Chân thon</button>
-                <button type="button" data-m-shape="vua" class="m-shape-btn active px-2.5 py-2 rounded-xl border border-rosedeep bg-blush/60 text-xs font-semibold text-espresso transition-all">Bình thường</button>
-                <button type="button" data-m-shape="be" class="m-shape-btn px-2.5 py-2 rounded-xl border border-line bg-white text-xs font-medium text-espresso hover:border-rosedeep transition-all">Chân bè / đầy</button>
+                <button type="button" data-m-shape="thon" class="m-shape-btn px-2 py-2.5 rounded-xl border border-line bg-white text-xs font-medium text-espresso hover:border-rosedeep transition-all">Chân thon</button>
+                <button type="button" data-m-shape="vua" class="m-shape-btn active px-2 py-2.5 rounded-xl border border-rosedeep bg-blush/60 text-xs font-semibold text-espresso transition-all">Bình thường</button>
+                <button type="button" data-m-shape="be" class="m-shape-btn px-2 py-2.5 rounded-xl border border-line bg-white text-xs font-medium text-espresso hover:border-rosedeep transition-all">Chân bè</button>
               </div>
             </div>
           </div>
@@ -664,36 +752,36 @@
             <table class="w-full text-xs sm:text-sm text-left">
               <thead class="bg-soft">
                 <tr class="border-b border-line text-[11px] sm:text-xs text-mutedbrown uppercase tracking-wider">
-                  <th class="py-3 px-4">Size</th>
-                  <th class="py-3 px-4">Chiều dài chân (cm)</th>
-                  <th class="py-3 px-4">Gợi ý chọn size</th>
+                  <th class="py-2.5 px-3 sm:px-4">Size</th>
+                  <th class="py-2.5 px-3 sm:px-4 whitespace-nowrap">Dài chân</th>
+                  <th class="py-2.5 px-3 sm:px-4">Gợi ý chọn size</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-line/70 bg-white">
                 <tr data-m-row-size="35" class="m-size-row transition-colors">
-                  <td class="py-3 px-4 font-bold text-espresso">35</td>
-                  <td class="py-3 px-4">22.0 – 22.4 cm</td>
-                  <td class="py-3 px-4 text-mutedbrown">Chân bè hoặc mu cao cân nhắc lên 36</td>
+                  <td class="py-2.5 px-3 sm:px-4 font-bold text-espresso">35</td>
+                  <td class="py-2.5 px-3 sm:px-4 whitespace-nowrap">22.0 – 22.4 cm</td>
+                  <td class="py-2.5 px-3 sm:px-4 text-mutedbrown">Chân bè / mu cao lên 36</td>
                 </tr>
                 <tr data-m-row-size="36" class="m-size-row transition-colors">
-                  <td class="py-3 px-4 font-bold text-espresso">36</td>
-                  <td class="py-3 px-4">22.5 – 22.9 cm</td>
-                  <td class="py-3 px-4 text-mutedbrown">Vừa chuẩn phom, êm chân</td>
+                  <td class="py-2.5 px-3 sm:px-4 font-bold text-espresso">36</td>
+                  <td class="py-2.5 px-3 sm:px-4 whitespace-nowrap">22.5 – 22.9 cm</td>
+                  <td class="py-2.5 px-3 sm:px-4 text-mutedbrown">Vừa chuẩn phom, êm chân</td>
                 </tr>
                 <tr data-m-row-size="37" class="m-size-row transition-colors">
-                  <td class="py-3 px-4 font-bold text-espresso">37</td>
-                  <td class="py-3 px-4">23.0 – 23.5 cm</td>
-                  <td class="py-3 px-4 text-mutedbrown">Size phổ biến nhất</td>
+                  <td class="py-2.5 px-3 sm:px-4 font-bold text-espresso">37</td>
+                  <td class="py-2.5 px-3 sm:px-4 whitespace-nowrap">23.0 – 23.5 cm</td>
+                  <td class="py-2.5 px-3 sm:px-4 text-mutedbrown">Size phổ biến nhất</td>
                 </tr>
                 <tr data-m-row-size="38" class="m-size-row transition-colors">
-                  <td class="py-3 px-4 font-bold text-espresso">38</td>
-                  <td class="py-3 px-4">23.6 – 24.0 cm</td>
-                  <td class="py-3 px-4 text-mutedbrown">Chân bè sát 24.1cm nên tăng lên 39</td>
+                  <td class="py-2.5 px-3 sm:px-4 font-bold text-espresso">38</td>
+                  <td class="py-2.5 px-3 sm:px-4 whitespace-nowrap">23.6 – 24.0 cm</td>
+                  <td class="py-2.5 px-3 sm:px-4 text-mutedbrown">Chân bè sát 24.1cm lên 39</td>
                 </tr>
                 <tr data-m-row-size="39" class="m-size-row transition-colors">
-                  <td class="py-3 px-4 font-bold text-espresso">39</td>
-                  <td class="py-3 px-4">24.1 – 24.6 cm</td>
-                  <td class="py-3 px-4 text-mutedbrown">Chân lớn hơn inbox shop tư vấn thêm</td>
+                  <td class="py-2.5 px-3 sm:px-4 font-bold text-espresso">39</td>
+                  <td class="py-2.5 px-3 sm:px-4 whitespace-nowrap">24.1 – 24.6 cm</td>
+                  <td class="py-2.5 px-3 sm:px-4 text-mutedbrown">Lớn hơn inbox shop tư vấn</td>
                 </tr>
               </tbody>
             </table>
@@ -702,7 +790,7 @@
 
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
           <p class="text-xs text-mutedbrown">💡 Mẹo: Đo chân vào buổi chiều tối và lấy số đo bàn chân lớn hơn nếu 2 chân lệch nhẹ.</p>
-          <button type="button" id="backToProductBtn" class="shrink-0 px-5 py-2.5 rounded-full border border-espresso/25 text-xs font-semibold text-espresso hover:bg-soft transition-colors">
+          <button type="button" id="backToProductBtn" class="w-full sm:w-auto shrink-0 px-5 py-3 sm:py-2.5 rounded-full border border-espresso/25 text-xs font-semibold text-espresso hover:bg-soft transition-colors">
             Đóng bảng size
           </button>
         </div>
@@ -713,29 +801,29 @@
   <!-- Wishlist Drawer -->
   <div id="wishlistDrawer" class="hidden fixed inset-0 z-50">
     <div id="wishlistBackdrop" class="drawer-backdrop absolute inset-0 bg-espresso/45 backdrop-blur-[2px]"></div>
-    <aside class="drawer-panel absolute top-0 right-0 h-full w-full max-w-sm bg-cream shadow-2xl flex flex-col">
-      <div class="p-5 border-b border-line flex items-center justify-between bg-white">
+    <aside class="drawer-panel absolute top-0 right-0 h-[100dvh] w-full max-w-sm bg-cream shadow-2xl flex flex-col">
+      <div class="p-4 sm:p-5 border-b border-line flex items-center justify-between bg-white">
         <h3 class="font-serif text-xl font-semibold text-espresso">💗 Yêu thích</h3>
-        <button id="closeWishlistBtn" class="w-8 h-8 rounded-full hover:bg-blush flex items-center justify-center">✕</button>
+        <button id="closeWishlistBtn" class="w-9 h-9 rounded-full hover:bg-blush flex items-center justify-center">✕</button>
       </div>
-      <div id="wishlistItems" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+      <div id="wishlistItems" class="flex-1 overflow-y-auto p-4 pb-safe space-y-3"></div>
     </aside>
   </div>
 
   <!-- Cart & Checkout Drawer -->
   <div id="cartDrawer" class="hidden fixed inset-0 z-50">
     <div id="cartBackdrop" class="drawer-backdrop absolute inset-0 bg-espresso/45 backdrop-blur-[2px]"></div>
-    <aside class="drawer-panel absolute top-0 right-0 h-full w-full max-w-md bg-cream shadow-2xl flex flex-col">
-      <div class="px-5 py-4 border-b border-line flex items-center justify-between bg-white shrink-0">
+    <aside class="drawer-panel absolute top-0 right-0 h-[100dvh] w-full max-w-md bg-cream shadow-2xl flex flex-col">
+      <div class="px-4 sm:px-5 py-3.5 sm:py-4 border-b border-line flex items-center justify-between bg-white shrink-0">
         <div>
-          <h3 class="font-serif text-xl font-semibold text-espresso">Giỏ hàng của nàng</h3>
+          <h3 class="font-serif text-lg sm:text-xl font-semibold text-espresso">Giỏ hàng của nàng</h3>
           <p id="cartHeaderSubtitle" class="text-[11px] text-mutedbrown">0 sản phẩm</p>
         </div>
-        <button id="closeCartBtn" class="w-8 h-8 rounded-full hover:bg-blush flex items-center justify-center">✕</button>
+        <button id="closeCartBtn" class="w-9 h-9 rounded-full hover:bg-blush flex items-center justify-center">✕</button>
       </div>
 
       <!-- Free shipping progress -->
-      <div class="px-5 py-3 bg-blush/50 border-b border-line shrink-0">
+      <div class="px-4 sm:px-5 py-2.5 sm:py-3 bg-blush/50 border-b border-line shrink-0">
         <div id="freeshipText" class="text-[11px] sm:text-xs font-medium text-espresso mb-1.5">Mua thêm 500.000₫ để được Freeship</div>
         <div class="h-1.5 w-full bg-white rounded-full overflow-hidden">
           <div id="freeshipBar" class="h-full bg-rosedeep transition-all duration-300" style="width:0%"></div>
@@ -743,20 +831,20 @@
       </div>
 
       <!-- Scrollable Cart Body -->
-      <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4">
+      <div class="flex-1 overflow-y-auto p-4 sm:p-5 pb-safe space-y-4">
         <div id="cartItemsList" class="space-y-3"></div>
 
         <!-- Promo Code Box -->
-        <div id="cartControls" class="hidden space-y-4">
+        <div id="cartControls" class="hidden space-y-4 pb-4">
           <div class="bg-white rounded-2xl border border-line p-3.5 space-y-2">
             <div class="text-xs font-semibold text-espresso">Mã giảm giá</div>
             <div class="flex gap-2">
-              <input id="couponInput" type="text" placeholder="Nhập MIRA10 hoặc FREESHIP" class="flex-1 px-3 py-2 rounded-xl border border-line bg-cream text-xs uppercase focus:outline-none focus:border-rosedeep" />
-              <button id="applyCouponBtn" type="button" class="px-4 py-2 rounded-xl bg-espresso text-cream text-xs font-semibold hover:bg-rosedeep transition-colors">Áp dụng</button>
+              <input id="couponInput" type="text" placeholder="Nhập MIRA10 hoặc FREESHIP" class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-line bg-cream text-[16px] sm:text-xs uppercase focus:outline-none focus:border-rosedeep" />
+              <button id="applyCouponBtn" type="button" class="px-4 py-2 rounded-xl bg-espresso text-cream text-xs font-semibold hover:bg-rosedeep transition-colors shrink-0">Áp dụng</button>
             </div>
             <div class="flex items-center gap-1.5 flex-wrap pt-0.5">
-              <button type="button" data-quick-coupon="MIRA10" class="text-[10px] px-2 py-0.5 rounded-full bg-blush text-espresso font-medium hover:bg-rosebrand hover:text-white transition-colors">MIRA10 (-10%)</button>
-              <button type="button" data-quick-coupon="FREESHIP" class="text-[10px] px-2 py-0.5 rounded-full bg-blush text-espresso font-medium hover:bg-rosebrand hover:text-white transition-colors">FREESHIP</button>
+              <button type="button" data-quick-coupon="MIRA10" class="text-[11px] px-2.5 py-1 rounded-full bg-blush text-espresso font-medium hover:bg-rosebrand hover:text-white transition-colors">MIRA10 (-10%)</button>
+              <button type="button" data-quick-coupon="FREESHIP" class="text-[11px] px-2.5 py-1 rounded-full bg-blush text-espresso font-medium hover:bg-rosebrand hover:text-white transition-colors">FREESHIP</button>
               <span id="couponStatusMsg" class="text-[11px] ml-1"></span>
             </div>
           </div>
@@ -794,15 +882,15 @@
           <!-- Customer Order Form -->
           <form id="checkoutForm" class="bg-white rounded-2xl border border-line p-4 space-y-3">
             <div class="text-xs font-bold text-espresso uppercase tracking-wider">Thông tin nhận hàng</div>
-            <input id="custName" type="text" required placeholder="Họ và tên người nhận *" class="w-full px-3.5 py-2.5 rounded-xl border border-line bg-cream text-xs sm:text-sm focus:outline-none focus:border-rosedeep" />
-            <input id="custPhone" type="tel" required placeholder="Số điện thoại (VD: 0912345678) *" class="w-full px-3.5 py-2.5 rounded-xl border border-line bg-cream text-xs sm:text-sm focus:outline-none focus:border-rosedeep" />
-            <textarea id="custAddress" rows="2" required placeholder="Địa chỉ nhận hàng chi tiết (Số nhà, đường, phường/xã, quận/huyện, tỉnh/TP) *" class="w-full px-3.5 py-2.5 rounded-xl border border-line bg-cream text-xs sm:text-sm focus:outline-none focus:border-rosedeep resize-none"></textarea>
-            <input id="custNote" type="text" placeholder="Ghi chú thêm (tùy chọn — VD: giờ nhận hàng)" class="w-full px-3.5 py-2.5 rounded-xl border border-line bg-cream text-xs sm:text-sm focus:outline-none focus:border-rosedeep" />
+            <input id="custName" type="text" required placeholder="Họ và tên người nhận *" class="w-full px-3.5 py-2.5 rounded-xl border border-line bg-cream text-[16px] sm:text-sm focus:outline-none focus:border-rosedeep" />
+            <input id="custPhone" type="tel" required placeholder="Số điện thoại (VD: 0912345678) *" class="w-full px-3.5 py-2.5 rounded-xl border border-line bg-cream text-[16px] sm:text-sm focus:outline-none focus:border-rosedeep" />
+            <textarea id="custAddress" rows="2" required placeholder="Địa chỉ nhận hàng chi tiết (Số nhà, đường, phường/xã, quận/huyện, tỉnh/TP) *" class="w-full px-3.5 py-2.5 rounded-xl border border-line bg-cream text-[16px] sm:text-sm focus:outline-none focus:border-rosedeep resize-none"></textarea>
+            <input id="custNote" type="text" placeholder="Ghi chú thêm (tùy chọn — VD: giờ nhận hàng)" class="w-full px-3.5 py-2.5 rounded-xl border border-line bg-cream text-[16px] sm:text-sm focus:outline-none focus:border-rosedeep" />
 
             <!-- Mandatory Policy Checkbox -->
             <label class="flex items-start gap-2.5 pt-1 cursor-pointer select-none">
               <input id="policyAcceptCheckbox" type="checkbox" class="mt-0.5 w-4 h-4 accent-[#B95E7C] shrink-0" />
-              <span class="text-[11px] sm:text-xs text-espresso/85 leading-relaxed">
+              <span class="text-xs text-espresso/85 leading-relaxed">
                 Tôi đã đọc kỹ <button type="button" id="openPolicyModalLink" class="text-rosedeep font-semibold underline">Nội quy đặt hàng &amp; đổi trả</button> của Mira.shop và đồng ý <strong>đặt cọc trước 50.000₫</strong> để giữ hàng.
               </span>
             </label>
@@ -812,7 +900,7 @@
             <button id="submitOrderBtn" type="submit" disabled class="w-full py-3.5 rounded-full bg-espresso text-cream text-sm font-semibold hover:bg-rosedeep transition-colors disabled:bg-stone-300 disabled:cursor-not-allowed shadow-sm">
               Đặt hàng trực tiếp
             </button>
-            <button id="copyOrderChatBtn" type="button" disabled class="w-full py-2.5 rounded-full border border-espresso/25 bg-white text-espresso text-xs font-semibold hover:border-rosedeep hover:text-rosedeep transition-colors disabled:opacity-45 disabled:cursor-not-allowed">
+            <button id="copyOrderChatBtn" type="button" disabled class="w-full py-3 rounded-full border border-espresso/25 bg-white text-espresso text-xs font-semibold hover:border-rosedeep hover:text-rosedeep transition-colors disabled:opacity-45 disabled:cursor-not-allowed">
               Sao chép đơn &amp; Gửi qua Messenger / IG
             </button>
           </form>
@@ -821,14 +909,14 @@
     </aside>
   </div>
 
-  <!-- Quick Policy Modal -->
-  <div id="policyModal" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-4 bg-espresso/55 backdrop-blur-sm">
-    <div class="bg-white rounded-3xl max-w-lg w-full max-h-[85vh] overflow-y-auto p-6 shadow-2xl border border-line space-y-4">
+  <!-- Quick Policy Modal (Bottom Sheet on Mobile) -->
+  <div id="policyModal" class="hidden fixed inset-0 z-[60] flex items-end sm:items-center justify-center p-0 sm:p-4 bg-espresso/55 backdrop-blur-sm">
+    <div class="sheet-animate bg-white rounded-t-[28px] sm:rounded-3xl max-w-lg w-full max-h-[85dvh] overflow-y-auto p-5 sm:p-6 pb-safe shadow-2xl border border-line space-y-4">
       <div class="flex items-center justify-between border-b border-line pb-3">
         <h3 class="font-serif text-xl font-semibold text-espresso">🎀 Nội quy Mira.shop</h3>
-        <button id="closePolicyModalBtn" class="w-8 h-8 rounded-full hover:bg-blush flex items-center justify-center">✕</button>
+        <button id="closePolicyModalBtn" class="w-9 h-9 rounded-full hover:bg-blush flex items-center justify-center">✕</button>
       </div>
-      <div class="space-y-3 text-xs sm:text-sm text-espresso/85 leading-relaxed">
+      <div class="space-y-3 text-[13px] sm:text-sm text-espresso/85 leading-relaxed">
         <div>
           <strong class="text-espresso block mb-1">Đặt hàng:</strong>
           Kiểm tra kỹ mẫu, màu, size (35–39). Đơn chỉ xác nhận khi shop phản hồi chốt đơn thành công. Tất cả đơn đều <strong>cọc trước 50K</strong> giữ hàng. Hạn chế bom hàng/hủy đơn khi shop đã gửi.
@@ -842,13 +930,13 @@
           Không trả hàng vì đổi ý. Sai mẫu/size hoặc lỗi từ shop sẽ được đổi hoặc hoàn tiền. Bắt buộc <strong>quay video mở hàng</strong> làm căn cứ xử lý.
         </div>
       </div>
-      <button id="agreePolicyModalBtn" class="w-full py-3 rounded-full bg-espresso text-cream text-sm font-semibold hover:bg-rosedeep transition-colors">Tôi đã hiểu &amp; Đồng ý</button>
+      <button id="agreePolicyModalBtn" class="w-full py-3.5 rounded-full bg-espresso text-cream text-sm font-semibold hover:bg-rosedeep transition-colors">Tôi đã hiểu &amp; Đồng ý</button>
     </div>
   </div>
 
   <!-- Order Success Modal -->
-  <div id="orderSuccessModal" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-4 bg-espresso/55 backdrop-blur-sm">
-    <div class="bg-white rounded-[28px] max-w-md w-full p-6 sm:p-7 shadow-2xl border border-line text-center space-y-4">
+  <div id="orderSuccessModal" class="hidden fixed inset-0 z-[60] flex items-end sm:items-center justify-center p-0 sm:p-4 bg-espresso/55 backdrop-blur-sm">
+    <div class="sheet-animate bg-white rounded-t-[28px] sm:rounded-[28px] max-w-md w-full p-6 sm:p-7 pb-safe shadow-2xl border border-line text-center space-y-4">
       <div class="w-14 h-14 mx-auto rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center text-2xl">🎀</div>
       <div>
         <h3 class="font-serif text-2xl font-semibold text-espresso">Gửi đơn thành công!</h3>
@@ -864,7 +952,7 @@
         Đơn hàng đã được lưu vào hệ thống của shop. Nàng bấm nút bên dưới để sao chép thông tin và nhắn cho <strong>@mira.ashoes</strong> nhận QR <strong>cọc trước 50K</strong> giúp shop chốt đơn nhé!
       </p>
       <div class="space-y-2 pt-1">
-        <button id="successCopyBtn" class="w-full py-3 rounded-full bg-espresso text-cream text-xs sm:text-sm font-semibold hover:bg-rosedeep transition-colors">📋 Sao chép đơn gửi shop</button>
+        <button id="successCopyBtn" class="w-full py-3.5 rounded-full bg-espresso text-cream text-xs sm:text-sm font-semibold hover:bg-rosedeep transition-colors">📋 Sao chép đơn gửi shop</button>
         <div class="grid grid-cols-2 gap-2">
           <a id="successIGLink" href="https://www.instagram.com/mira.ashoes/" target="_blank" rel="noopener noreferrer" class="py-2.5 rounded-full border border-line bg-blush/50 text-espresso text-xs font-semibold hover:bg-blush transition-colors">Mở Instagram</a>
           <a id="successFBLink" href="https://www.facebook.com/search/top?q=Mira.shoes" target="_blank" rel="noopener noreferrer" class="py-2.5 rounded-full border border-line bg-white text-espresso text-xs font-semibold hover:bg-soft transition-colors">Mở Facebook</a>
@@ -875,8 +963,8 @@
   </div>
 
   <!-- Toast -->
-  <div id="toast" class="pointer-events-none fixed bottom-6 left-1/2 -translate-x-1/2 z-[70] opacity-0 translate-y-2 transition-all duration-300">
-    <div id="toastText" class="px-5 py-2.5 rounded-full bg-espresso text-cream text-xs sm:text-sm font-medium shadow-xl whitespace-nowrap"></div>
+  <div id="toast" class="pointer-events-none fixed bottom-6 left-1/2 -translate-x-1/2 z-[70] opacity-0 translate-y-2 transition-all duration-300 w-max max-w-[90vw]">
+    <div id="toastText" class="px-4 sm:px-5 py-2.5 rounded-full bg-espresso text-cream text-xs sm:text-sm font-medium shadow-xl text-center"></div>
   </div>
 
   <!-- Firebase App Logic -->
@@ -907,15 +995,15 @@
     const db = getFirestore(app);
 
     // Sync contact URLs
-    ["ctaInstagram", "footInstagram", "floatIG", "successIGLink"].forEach((id) => {
+    ["ctaInstagram", "footInstagram", "floatIG", "successIGLink", "mobMenuIG"].forEach((id) => {
       const el = document.getElementById(id);
       if (el) el.href = SHOP_INFO.instagramUrl;
     });
-    ["ctaFacebook", "footFacebook", "successFBLink"].forEach((id) => {
+    ["ctaFacebook", "footFacebook", "successFBLink", "mobMenuFB"].forEach((id) => {
       const el = document.getElementById(id);
       if (el) el.href = SHOP_INFO.facebookUrl;
     });
-    ["ctaPhone", "floatPhone"].forEach((id) => {
+    ["ctaPhone", "floatPhone", "mobMenuPhone"].forEach((id) => {
       const el = document.getElementById(id);
       if (el) el.href = `tel:${SHOP_INFO.phoneRaw}`;
     });
@@ -950,6 +1038,7 @@
     let lastCreatedOrderText = "";
 
     const OVERLAY_IDS = [
+      "mobileMenuDrawer",
       "quickViewModal",
       "sizeGuideModal",
       "policyModal",
@@ -1013,7 +1102,7 @@
       }
     );
 
-    // Editorial Hero Lookbook Showcase (Auto-cycling, Zero Overlap)
+    // Editorial Hero Lookbook Showcase
     function setupHeroSlides() {
       const available = products.filter((p) => p.inStock !== false);
       heroSlides = (available.length ? available : products).slice(0, 5);
@@ -1053,44 +1142,43 @@
         : "";
 
       box.innerHTML = `
-        <div class="relative aspect-[4/4.6] rounded-[20px] overflow-hidden bg-soft cursor-pointer group" data-qv-id="${escapeHtml(item.id)}">
+        <div class="relative aspect-square sm:aspect-[4/4.6] rounded-[18px] sm:rounded-[20px] overflow-hidden bg-soft cursor-pointer group" data-qv-id="${escapeHtml(item.id)}">
           <img src="${img}" alt="${escapeHtml(item.name)}" class="hero-img-fade w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
 
-          <div class="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between pointer-events-none">
-            <span class="px-3 py-1 rounded-full bg-white/90 backdrop-blur-md text-[11px] font-semibold text-espresso tracking-wide shadow-sm">
+          <div class="absolute top-3 left-3 right-3 sm:top-3.5 sm:left-3.5 sm:right-3.5 flex items-center justify-between pointer-events-none">
+            <span class="px-2.5 sm:px-3 py-1 rounded-full bg-white/90 backdrop-blur-md text-[10.5px] sm:text-[11px] font-semibold text-espresso tracking-wide shadow-sm">
               ${item.stockType === "order" ? "Order 10–15 ngày" : "Hàng sẵn"}
             </span>
             ${hasMulti ? `<span class="px-2.5 py-1 rounded-full bg-espresso/70 backdrop-blur-md text-white text-[10px] font-mono tracking-wider">${slideLabel}</span>` : ""}
           </div>
 
           ${hasMulti ? `
-            <div class="absolute bottom-3.5 right-3.5 flex items-center gap-1.5">
-              <button type="button" data-hero-nav="-1" aria-label="Mẫu trước" class="w-9 h-9 rounded-full bg-white/90 hover:bg-white text-espresso shadow-sm border border-line/80 flex items-center justify-center transition-transform hover:scale-105">
+            <div class="absolute bottom-3 right-3 sm:bottom-3.5 sm:right-3.5 flex items-center gap-1.5">
+              <button type="button" data-hero-nav="-1" aria-label="Mẫu trước" class="w-9 h-9 rounded-full bg-white/92 hover:bg-white text-espresso shadow-sm border border-line/80 flex items-center justify-center transition-transform active:scale-95">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5"/></svg>
               </button>
-              <button type="button" data-hero-nav="1" aria-label="Mẫu tiếp theo" class="w-9 h-9 rounded-full bg-white/90 hover:bg-white text-espresso shadow-sm border border-line/80 flex items-center justify-center transition-transform hover:scale-105">
+              <button type="button" data-hero-nav="1" aria-label="Mẫu tiếp theo" class="w-9 h-9 rounded-full bg-white/92 hover:bg-white text-espresso shadow-sm border border-line/80 flex items-center justify-center transition-transform active:scale-95">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/></svg>
               </button>
             </div>
           ` : ""}
         </div>
 
-        <!-- Clean Docked Info Bar Below Image (Zero Overlap) -->
-        <div class="pt-3.5 pb-1.5 px-2 flex items-center justify-between gap-3">
+        <div class="pt-3 pb-1 px-1.5 sm:px-2 flex items-center justify-between gap-2.5">
           <div class="min-w-0">
-            <div class="text-sm sm:text-[15px] font-semibold text-espresso truncate">${escapeHtml(item.name)}</div>
+            <div class="text-[13.5px] sm:text-[15px] font-semibold text-espresso truncate">${escapeHtml(item.name)}</div>
             <div class="flex items-baseline gap-2 mt-0.5">
               <span class="text-sm sm:text-base font-bold text-rosedeep">${formatVND(price)}</span>
-              ${orig > price ? `<span class="text-xs text-mutedbrown line-through">${formatVND(orig)}</span>` : ""}
+              ${orig > price ? `<span class="text-[11px] sm:text-xs text-mutedbrown line-through">${formatVND(orig)}</span>` : ""}
             </div>
           </div>
-          <button type="button" data-qv-id="${escapeHtml(item.id)}" class="shrink-0 px-4 py-2 rounded-full bg-cream border border-espresso/20 text-espresso text-xs font-semibold hover:bg-espresso hover:text-cream transition-colors">
-            Xem chi tiết
+          <button type="button" data-qv-id="${escapeHtml(item.id)}" class="shrink-0 px-3.5 sm:px-4 py-2 rounded-full bg-cream border border-espresso/20 text-espresso text-xs font-semibold hover:bg-espresso hover:text-cream transition-colors">
+            Xem mẫu
           </button>
         </div>
 
-        ${hasMulti ? `<div class="px-2 pt-2 pb-1 flex items-center justify-between border-t border-line/70 mt-2">
-          <span class="text-[10px] uppercase tracking-[0.18em] text-mutedbrown">Lookbook nổi bật</span>
+        ${hasMulti ? `<div class="px-1.5 sm:px-2 pt-2 pb-0.5 flex items-center justify-between border-t border-line/70 mt-2">
+          <span class="text-[10px] uppercase tracking-[0.16em] text-mutedbrown">Lookbook nổi bật</span>
           ${dotsHtml}
         </div>` : ""}
       `;
@@ -1137,45 +1225,45 @@
         const price = Number(p.price) || 0;
         const discountPct = orig > price ? Math.round(((orig - price) / orig) * 100) : 0;
         const statusBadge = !inStock
-          ? `<span class="px-2 py-0.5 rounded-full bg-stone-800/85 text-white text-[10px] font-semibold">Hết hàng</span>`
+          ? `<span class="px-2 py-0.5 rounded-full bg-stone-800/85 text-white text-[9.5px] sm:text-[10px] font-semibold">Hết hàng</span>`
           : p.stockType === "order"
-            ? `<span class="px-2 py-0.5 rounded-full bg-blush/95 text-espresso border border-pink-200 text-[10px] font-semibold">Order 10–15d</span>`
-            : `<span class="px-2 py-0.5 rounded-full bg-emerald-600/90 text-white text-[10px] font-semibold">Hàng sẵn</span>`;
+            ? `<span class="px-2 py-0.5 rounded-full bg-blush/95 text-espresso border border-pink-200 text-[9.5px] sm:text-[10px] font-semibold">Order 10–15d</span>`
+            : `<span class="px-2 py-0.5 rounded-full bg-emerald-600/90 text-white text-[9.5px] sm:text-[10px] font-semibold">Hàng sẵn</span>`;
 
         const sizeDots = ALL_SIZES.map((s) => {
           const ok = inStock && (p.sizes || []).includes(s);
-          return `<span class="text-[10px] px-1.5 py-0.5 rounded border ${ok ? "border-line text-espresso bg-cream" : "border-transparent text-stone-300 line-through"}">${s}</span>`;
+          return `<span class="text-[9.5px] sm:text-[10px] py-0.5 rounded border text-center ${ok ? "border-line text-espresso bg-cream font-medium" : "border-transparent text-stone-300 line-through"}">${s}</span>`;
         }).join("");
 
         return `
           <article class="product-card bg-white rounded-2xl sm:rounded-3xl border border-line overflow-hidden shadow-card flex flex-col">
-            <div class="relative aspect-[4/5] bg-soft overflow-hidden cursor-pointer" data-qv-id="${escapeHtml(p.id)}">
+            <div class="relative aspect-[4/4.6] sm:aspect-[4/5] bg-soft overflow-hidden cursor-pointer" data-qv-id="${escapeHtml(p.id)}">
               <img src="${safeUrl(p.image)}" alt="${escapeHtml(p.name)}" loading="lazy" class="product-img w-full h-full object-cover ${!inStock ? "opacity-65 grayscale-[30%]" : ""}" />
-              <div class="absolute top-2.5 left-2.5 flex flex-col gap-1 items-start">
+              <div class="absolute top-2 left-2 sm:top-2.5 sm:left-2.5 flex flex-col gap-1 items-start">
                 ${statusBadge}
-                ${discountPct > 0 ? `<span class="px-2 py-0.5 rounded-full bg-rosedeep text-white text-[10px] font-bold">-${discountPct}%</span>` : ""}
+                ${discountPct > 0 ? `<span class="px-1.5 sm:px-2 py-0.5 rounded-full bg-rosedeep text-white text-[9.5px] sm:text-[10px] font-bold">-${discountPct}%</span>` : ""}
               </div>
-              <button type="button" data-fav-id="${escapeHtml(p.id)}" aria-label="Yêu thích" class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-white/90 backdrop-blur border border-line flex items-center justify-center text-sm hover:scale-105 transition-transform">
+              <button type="button" data-fav-id="${escapeHtml(p.id)}" aria-label="Yêu thích" class="absolute top-2 right-2 sm:top-2.5 sm:right-2.5 w-8 h-8 rounded-full bg-white/92 backdrop-blur border border-line flex items-center justify-center text-sm active:scale-95 transition-transform">
                 ${isFav ? "💗" : "🤍"}
               </button>
             </div>
-            <div class="p-3 sm:p-4 flex flex-col flex-1 justify-between gap-2.5">
-              <div class="space-y-1.5">
+            <div class="p-2.5 sm:p-4 flex flex-col flex-1 justify-between gap-2 sm:gap-2.5">
+              <div class="space-y-1 sm:space-y-1.5">
                 <div class="flex items-center justify-between text-[10px] text-mutedbrown">
                   <span class="font-mono uppercase">${escapeHtml(p.code || "MIRA")}</span>
-                  <span>${p.tags?.includes("hot") ? "🔥 Bán chạy" : p.tags?.includes("new") ? "✨ Mẫu mới" : ""}</span>
+                  <span class="truncate ml-1">${p.tags?.includes("hot") ? "🔥 Hot" : p.tags?.includes("new") ? "✨ Mới" : ""}</span>
                 </div>
-                <h3 data-qv-id="${escapeHtml(p.id)}" class="cursor-pointer text-xs sm:text-sm font-semibold text-espresso leading-snug line-clamp-2 hover:text-rosedeep transition-colors">
+                <h3 data-qv-id="${escapeHtml(p.id)}" class="cursor-pointer text-[12.5px] sm:text-sm font-semibold text-espresso leading-snug line-clamp-2 hover:text-rosedeep transition-colors">
                   ${escapeHtml(p.name)}
                 </h3>
                 <div class="flex items-baseline gap-1.5 flex-wrap">
-                  <span class="text-sm sm:text-base font-bold text-rosedeep">${formatVND(price)}</span>
-                  ${orig > price ? `<span class="text-[11px] text-mutedbrown line-through">${formatVND(orig)}</span>` : ""}
+                  <span class="text-[13.5px] sm:text-base font-bold text-rosedeep">${formatVND(price)}</span>
+                  ${orig > price ? `<span class="text-[10.5px] sm:text-[11px] text-mutedbrown line-through">${formatVND(orig)}</span>` : ""}
                 </div>
               </div>
-              <div class="space-y-2 pt-1">
-                <div class="flex items-center gap-1 flex-wrap">${sizeDots}</div>
-                <button type="button" data-qv-id="${escapeHtml(p.id)}" class="w-full py-2 sm:py-2.5 rounded-full text-xs font-semibold transition-colors ${inStock ? "bg-espresso text-cream hover:bg-rosedeep" : "bg-stone-100 text-stone-400"}">
+              <div class="space-y-2 pt-0.5">
+                <div class="grid grid-cols-5 gap-1">${sizeDots}</div>
+                <button type="button" data-qv-id="${escapeHtml(p.id)}" class="w-full py-2 sm:py-2.5 rounded-full text-[11.5px] sm:text-xs font-semibold transition-colors ${inStock ? "bg-espresso text-cream hover:bg-rosedeep" : "bg-stone-100 text-stone-400"}">
                   ${inStock ? "Chọn size &amp; Mua" : "Tạm hết hàng"}
                 </button>
               </div>
@@ -1226,7 +1314,7 @@
       document.getElementById("qvMainImg").alt = p.name || "";
       document.getElementById("qvThumbs").innerHTML = qvImages.length > 1
         ? qvImages.map((src, i) => `
-            <button type="button" data-thumb-idx="${i}" class="w-16 h-20 sm:w-[74px] sm:h-[90px] shrink-0 rounded-xl overflow-hidden border-2 transition-all bg-white">
+            <button type="button" data-thumb-idx="${i}" class="w-14 h-[68px] sm:w-[74px] sm:h-[90px] shrink-0 rounded-xl overflow-hidden border-2 transition-all bg-white">
               <img src="${src}" alt="Ảnh ${i + 1}" class="w-full h-full object-cover" />
             </button>
           `).join("")
@@ -1235,19 +1323,21 @@
 
       const badge = document.getElementById("qvStockBadge");
       if (!availableSizes.length) {
-        badge.className = "px-3 py-1 rounded-full text-xs font-semibold bg-stone-200 text-stone-600";
+        badge.className = "px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-stone-200 text-stone-600";
         badge.textContent = "Tạm hết hàng";
       } else if (p.stockType === "order") {
-        badge.className = "px-3 py-1 rounded-full text-xs font-semibold bg-blush text-espresso border border-pink-200";
+        badge.className = "px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-blush text-espresso border border-pink-200";
         badge.textContent = "Order 10–15 ngày";
       } else {
-        badge.className = "px-3 py-1 rounded-full text-xs font-semibold bg-emerald-600 text-white";
+        badge.className = "px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-emerald-600 text-white";
         badge.textContent = "Hàng sẵn giao nhanh";
       }
 
       document.getElementById("qvCode").textContent = p.code ? `Mã: ${p.code}` : "";
       document.getElementById("qvTitle").textContent = p.name || "";
-      document.getElementById("qvPrice").textContent = formatVND(p.price);
+      const priceText = formatVND(p.price);
+      document.getElementById("qvPrice").textContent = priceText;
+      document.getElementById("qvMobilePrice").textContent = priceText;
       const orig = Number(p.originalPrice) || 0;
       document.getElementById("qvOrigPrice").textContent = orig > Number(p.price) ? formatVND(orig) : "";
       document.getElementById("qvDesc").textContent = p.description || "Giày bệt êm chân phong cách Coquette nhẹ nhàng từ Mira.shoes.";
@@ -1263,9 +1353,10 @@
       document.getElementById("qvQtyVal").textContent = "1";
       renderQvSizes(availableSizes);
 
-      const addBtn = document.getElementById("qvAddToCartBtn");
-      addBtn.disabled = !availableSizes.length;
-      addBtn.textContent = availableSizes.length ? "Thêm vào giỏ hàng" : "Tạm hết hàng";
+      document.querySelectorAll("[data-qv-add-btn]").forEach((btn) => {
+        btn.disabled = !availableSizes.length;
+        btn.textContent = availableSizes.length ? "Thêm vào giỏ hàng" : "Tạm hết hàng";
+      });
 
       document.getElementById("quickViewModal").classList.remove("hidden");
       syncBodyScrollLock();
@@ -1277,7 +1368,7 @@
         const ok = availableSizes.includes(s);
         const active = qvSelectedSize === s;
         return `
-          <button type="button" data-pick-size="${s}" ${!ok ? "disabled" : ""} class="min-w-[52px] h-11 px-3.5 rounded-xl border text-sm font-semibold transition-all ${
+          <button type="button" data-pick-size="${s}" ${!ok ? "disabled" : ""} class="h-11 sm:min-w-[52px] sm:px-3.5 rounded-xl border text-sm font-semibold transition-all ${
             !ok
               ? "border-line bg-stone-50 text-stone-300 line-through cursor-not-allowed"
               : active
@@ -1291,6 +1382,29 @@
     function closeQuickView() {
       document.getElementById("quickViewModal").classList.add("hidden");
       syncBodyScrollLock();
+    }
+
+    function addCurrentQvToCart() {
+      if (!qvProduct || !qvSelectedSize) return;
+      const existing = cart.find((it) => it.productId === qvProduct.id && it.size === qvSelectedSize);
+      if (existing) {
+        existing.quantity += qvQty;
+      } else {
+        cart.push({
+          productId: qvProduct.id,
+          code: qvProduct.code || "",
+          name: qvProduct.name,
+          price: Number(qvProduct.price) || 0,
+          stockType: qvProduct.stockType || "san",
+          image: qvProduct.image || "",
+          size: qvSelectedSize,
+          quantity: qvQty
+        });
+      }
+      saveCart();
+      closeQuickView();
+      toggleDrawer("cartDrawer", true);
+      showToast(`Đã thêm ${qvProduct.name} (Size ${qvSelectedSize})`);
     }
 
     // Size Recommendation Logic
@@ -1376,8 +1490,8 @@
       document.querySelectorAll(".m-shape-btn").forEach((b) => {
         const active = b.dataset.mShape === modalSelectedShape;
         b.className = active
-          ? "m-shape-btn active px-2.5 py-2 rounded-xl border border-rosedeep bg-blush/60 text-xs font-semibold text-espresso transition-all"
-          : "m-shape-btn px-2.5 py-2 rounded-xl border border-line bg-white text-xs font-medium text-espresso hover:border-rosedeep transition-all";
+          ? "m-shape-btn active px-2 py-2.5 rounded-xl border border-rosedeep bg-blush/60 text-xs font-semibold text-espresso transition-all"
+          : "m-shape-btn px-2 py-2.5 rounded-xl border border-line bg-white text-xs font-medium text-espresso hover:border-rosedeep transition-all";
       });
       updateModalSizeCalc();
       document.getElementById("sizeGuideModal").classList.remove("hidden");
@@ -1425,7 +1539,7 @@
             <div class="text-xs font-semibold text-espresso truncate">${escapeHtml(p.name)}</div>
             <div class="text-xs font-bold text-rosedeep mt-0.5">${formatVND(p.price)}</div>
             <div class="flex gap-2 mt-2">
-              <button type="button" data-qv-id="${escapeHtml(p.id)}" class="text-[11px] px-2.5 py-1 rounded-full bg-espresso text-cream font-medium">Chọn size</button>
+              <button type="button" data-qv-id="${escapeHtml(p.id)}" class="text-[11px] px-3 py-1 rounded-full bg-espresso text-cream font-medium">Chọn size</button>
               <button type="button" data-fav-id="${escapeHtml(p.id)}" class="text-[11px] text-mutedbrown hover:text-red-500">Xóa</button>
             </div>
           </div>
@@ -1493,7 +1607,7 @@
           <div class="flex-1 min-w-0">
             <div class="flex items-start justify-between gap-2">
               <div class="text-xs font-semibold text-espresso line-clamp-2 leading-snug">${escapeHtml(it.name)}</div>
-              <button type="button" data-cart-remove="${idx}" aria-label="Xóa" class="text-mutedbrown hover:text-red-500 text-xs shrink-0">✕</button>
+              <button type="button" data-cart-remove="${idx}" aria-label="Xóa" class="text-mutedbrown hover:text-red-500 text-xs p-1 shrink-0">✕</button>
             </div>
             <div class="text-[11px] text-mutedbrown mt-0.5">
               Size <strong>${escapeHtml(it.size)}</strong> • ${it.stockType === "order" ? "Order 10–15d" : "Hàng sẵn"}
@@ -1501,9 +1615,9 @@
             <div class="flex items-center justify-between mt-2">
               <span class="text-xs font-bold text-rosedeep">${formatVND(it.price * it.quantity)}</span>
               <div class="inline-flex items-center rounded-full border border-line bg-cream">
-                <button type="button" data-cart-minus="${idx}" class="w-6 h-6 text-xs font-bold hover:text-rosedeep">−</button>
+                <button type="button" data-cart-minus="${idx}" class="w-7 h-7 text-xs font-bold hover:text-rosedeep">−</button>
                 <span class="w-6 text-center text-xs font-semibold">${it.quantity}</span>
-                <button type="button" data-cart-plus="${idx}" class="w-6 h-6 text-xs font-bold hover:text-rosedeep">+</button>
+                <button type="button" data-cart-plus="${idx}" class="w-7 h-7 text-xs font-bold hover:text-rosedeep">+</button>
               </div>
             </div>
           </div>
@@ -1592,7 +1706,16 @@
 
     // Delegated Click Events
     document.addEventListener("click", (e) => {
-      // Hero lookbook nav & dots
+      if (e.target.closest("[data-mobile-link]")) {
+        toggleDrawer("mobileMenuDrawer", false);
+        return;
+      }
+
+      if (e.target.closest("[data-qv-add-btn]")) {
+        addCurrentQvToCart();
+        return;
+      }
+
       const heroNav = e.target.closest("[data-hero-nav]");
       if (heroNav) {
         e.stopPropagation();
@@ -1654,9 +1777,9 @@
       if (shapeBtn) {
         selectedShape = shapeBtn.dataset.shape;
         document.querySelectorAll(".shape-btn").forEach((b) => {
-          b.className = "shape-btn px-3 py-2.5 rounded-xl border border-line bg-white text-xs font-medium text-espresso hover:border-rosedeep transition-all";
+          b.className = "shape-btn px-2 sm:px-3 py-2.5 rounded-xl border border-line bg-white text-xs font-medium text-espresso hover:border-rosedeep transition-all";
         });
-        shapeBtn.className = "shape-btn active px-3 py-2.5 rounded-xl border border-rosedeep bg-blush/60 text-xs font-semibold text-espresso transition-all";
+        shapeBtn.className = "shape-btn active px-2 sm:px-3 py-2.5 rounded-xl border border-rosedeep bg-blush/60 text-xs font-semibold text-espresso transition-all";
         updateSizeCalc();
         return;
       }
@@ -1665,9 +1788,9 @@
       if (mShapeBtn) {
         modalSelectedShape = mShapeBtn.dataset.mShape;
         document.querySelectorAll(".m-shape-btn").forEach((b) => {
-          b.className = "m-shape-btn px-2.5 py-2 rounded-xl border border-line bg-white text-xs font-medium text-espresso hover:border-rosedeep transition-all";
+          b.className = "m-shape-btn px-2 py-2.5 rounded-xl border border-line bg-white text-xs font-medium text-espresso hover:border-rosedeep transition-all";
         });
-        mShapeBtn.className = "m-shape-btn active px-2.5 py-2 rounded-xl border border-rosedeep bg-blush/60 text-xs font-semibold text-espresso transition-all";
+        mShapeBtn.className = "m-shape-btn active px-2 py-2.5 rounded-xl border border-rosedeep bg-blush/60 text-xs font-semibold text-espresso transition-all";
         updateModalSizeCalc();
         return;
       }
@@ -1702,6 +1825,15 @@
       }
     });
 
+    // Mobile Menu Drawer Bindings
+    document.getElementById("openMobileMenuBtn").addEventListener("click", () => toggleDrawer("mobileMenuDrawer", true));
+    document.getElementById("closeMobileMenuBtn").addEventListener("click", () => toggleDrawer("mobileMenuDrawer", false));
+    document.getElementById("mobileMenuBackdrop").addEventListener("click", () => toggleDrawer("mobileMenuDrawer", false));
+    document.getElementById("mobileMenuSizeBtn").addEventListener("click", () => {
+      toggleDrawer("mobileMenuDrawer", false);
+      openSizeGuideModal();
+    });
+
     // Hero Quick Interactions
     document.getElementById("heroOpenSizeBtn").addEventListener("click", openSizeGuideModal);
     document.getElementById("heroCopyCouponBtn").addEventListener("click", async () => {
@@ -1725,7 +1857,7 @@
     qvStage.addEventListener("touchend", (e) => {
       if (qvImages.length <= 1) return;
       const diff = (e.changedTouches[0]?.clientX || 0) - touchStartX;
-      if (Math.abs(diff) > 40) {
+      if (Math.abs(diff) > 36) {
         setQuickViewImage(qvImgIndex + (diff < 0 ? 1 : -1));
       }
     }, { passive: true });
@@ -1745,6 +1877,10 @@
         if (!document.getElementById("orderSuccessModal").classList.contains("hidden")) {
           document.getElementById("orderSuccessModal").classList.add("hidden");
           syncBodyScrollLock();
+          return;
+        }
+        if (!document.getElementById("mobileMenuDrawer").classList.contains("hidden")) {
+          toggleDrawer("mobileMenuDrawer", false);
           return;
         }
         if (qvOpen) { closeQuickView(); return; }
@@ -1824,29 +1960,6 @@
     document.getElementById("qvQtyPlus").addEventListener("click", () => {
       qvQty++;
       document.getElementById("qvQtyVal").textContent = qvQty;
-    });
-
-    document.getElementById("qvAddToCartBtn").addEventListener("click", () => {
-      if (!qvProduct || !qvSelectedSize) return;
-      const existing = cart.find((it) => it.productId === qvProduct.id && it.size === qvSelectedSize);
-      if (existing) {
-        existing.quantity += qvQty;
-      } else {
-        cart.push({
-          productId: qvProduct.id,
-          code: qvProduct.code || "",
-          name: qvProduct.name,
-          price: Number(qvProduct.price) || 0,
-          stockType: qvProduct.stockType || "san",
-          image: qvProduct.image || "",
-          size: qvSelectedSize,
-          quantity: qvQty
-        });
-      }
-      saveCart();
-      closeQuickView();
-      toggleDrawer("cartDrawer", true);
-      showToast(`Đã thêm ${qvProduct.name} (Size ${qvSelectedSize})`);
     });
 
     document.getElementById("applyCouponBtn").addEventListener("click", () => {
