@@ -973,6 +973,7 @@
     import {
       firebaseConfig,
       SHOP_INFO,
+      ORDER_NOTIFY_URL,
       ALL_SIZES,
       COUPONS,
       DEFAULT_PRODUCTS,
@@ -2020,6 +2021,16 @@
           createdAt: serverTimestamp(),
           updatedAt: serverTimestamp()
         });
+
+        // Gửi thông báo Gmail qua Google Apps Script (không chặn quá trình chốt đơn nếu mạng chậm)
+        if (ORDER_NOTIFY_URL && ORDER_NOTIFY_URL.trim()) {
+          fetch(ORDER_NOTIFY_URL.trim(), {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ ...payload, customerPhone: phoneClean })
+          }).catch((notifyErr) => console.warn("Notify error:", notifyErr));
+        }
 
         lastCreatedOrderText = buildOrderMessage({ ...payload, customerPhone: phoneClean });
 
