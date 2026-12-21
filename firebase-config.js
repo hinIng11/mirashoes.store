@@ -35,7 +35,7 @@ export const SHOP_INFO = {
 // Tùy chọn: Dán API key miễn phí từ https://api.imgbb.com/ nếu muốn lưu ảnh trên ImgBB.
 // Để trống "" vẫn tải ảnh từ điện thoại/máy tính được bình thường (tự nén gọn JPEG).
 export const IMGBB_API_KEY = "87b54d9c99445b2fbafd729191b2d852";
-export const ORDER_NOTIFY_URL = "https://script.google.com/macros/s/DAN_LINK_WEB_APP_CUA_BAN/exec";
+export const ORDER_NOTIFY_URL = "https://script.google.com/macros/s/AKfycbwxFO4dgYAx1qJgWGdaJ29e3Fpx6SvB1wTL6mukOJFpvrojbKXvDeAeuI1JdX7phCmC/exec";
 
 export const ALL_SIZES = ["35", "36", "37", "38", "39"];
 
